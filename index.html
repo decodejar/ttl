@@ -118,6 +118,8 @@
     <!-- Decode Research brand accents (hand-written; layered over the compiled styles above) -->
     <style>
 .text-brand-orange{color:#e8550f}.text-brand-orange\/80{color:rgba(232,85,15,.8)}.hover\:text-brand-orange:hover,.focus\:text-brand-orange:focus,.group:hover .group-hover\:text-brand-orange{color:#e8550f}.focus\:ring-brand-orange\/30:focus,.peer:focus~.peer-focus\:ring-brand-orange\/30{--tw-ring-color:rgba(232,85,15,.3)}.peer:checked~.peer-checked\:bg-brand-orange{background-color:#e8550f}.peer:checked~.peer-checked\:border-brand-orange{border-color:#e8550f}.loader{border-left-color:#e8550f}.font-black{font-weight:900}.wordmark-light{font-weight:301}
+/* Footer data credit */
+.underline{text-decoration-line:underline}
 /* Header title */
 .w-px{width:1px}@media (min-width:800px){.md\:text-base{font-size:1rem;line-height:1.5rem}}
     </style>
@@ -376,7 +378,7 @@
 
     <!-- Footer -->
     <footer class="bg-slate-50 border-t border-slate-200 px-4 sm:px-6 py-2 pt-3 md:py-3 md:pt-4 space-y-1 w-full">
-        <p class="text-xs text-slate-500"><span class="font-sans">&copy;</span> <span id="footerYear">2026</span> Decode Research. All rights reserved.</p>
+        <p class="text-xs text-slate-500"><span class="font-sans">&copy;</span> <span id="footerYear">2026</span> Decode Research. All rights reserved. <a href="https://www.coingecko.com/en/api/" target="_blank" rel="noopener noreferrer" class="whitespace-nowrap underline hover:text-brand-orange transition-colors">Powered by CoinGecko API</a></p>
         <p class="text-[10px] text-slate-400 leading-relaxed">Disclaimer: TAO Tensor Law is an experimental research and educational tool. It describes historical price behaviour against a statistical trend. It does not value any asset, predict any price or recommend any action. Nothing here is financial, investment, trading, legal or tax advice, and nothing here takes into account your objectives, financial situation or needs. Data comes from third parties and may be delayed, incomplete or wrong. The author may hold TAO. Markets are volatile and you could lose some or all of your money. Past performance does not guarantee future results.</p>
     </footer>
 
@@ -1679,6 +1681,18 @@
             });
         }
 
+        // Credit strip under the copied chart, since the image leaves the page footer behind.
+        // Splits over two lines when the chart is too narrow for one (phones).
+        function getSnapshotCredit(ctx, cssWidth) {
+            const font = size => `500 ${size}px Inter, sans-serif`;
+            const oneLine = 'Decode Research \u00b7 Powered by CoinGecko API \u00b7 Not financial advice';
+            ctx.font = font(11);
+            const lines = ctx.measureText(oneLine).width <= cssWidth - 24
+                ? [oneLine]
+                : ['Decode Research \u00b7 Not financial advice', 'Powered by CoinGecko API'];
+            return { lines, font, height: lines.length * 16 + 10 };
+        }
+
         async function copyChartToClipboard() {
             const originalCanvas = document.getElementById('powerLawChart');
             if (!originalCanvas) return;
@@ -1694,10 +1708,14 @@
                 // Safari discards the user-activation token if clipboard.write() is first awaited
                 // inside the async toBlob callback, so the promise must be created up front.
                 const blobPromise = new Promise((resolve, reject) => {
+                    const canvasRect = originalCanvas.getBoundingClientRect();
+                    const scale = canvasRect.width > 0 ? originalCanvas.width / canvasRect.width : 1;
+
                     const tempCanvas = document.createElement('canvas');
-                    tempCanvas.width = originalCanvas.width;
-                    tempCanvas.height = originalCanvas.height;
                     const tempCtx = tempCanvas.getContext('2d');
+                    const credit = getSnapshotCredit(tempCtx, originalCanvas.width / scale);
+                    tempCanvas.width = originalCanvas.width;
+                    tempCanvas.height = originalCanvas.height + Math.round(credit.height * scale);
 
                     // White background so the transparent chart canvas copies cleanly.
                     tempCtx.fillStyle = '#ffffff';
@@ -1706,12 +1724,19 @@
 
                     // Overlay the Model Metrics panel when visible and expanded.
                     try {
-                        const canvasRect = originalCanvas.getBoundingClientRect();
-                        const scale = canvasRect.width > 0 ? tempCanvas.width / canvasRect.width : 1;
                         drawModelPanelOnto(tempCtx, canvasRect, scale);
                     } catch (e) {
                         console.error('Panel overlay failed:', e);
                     }
+
+                    // Credit strip below the chart.
+                    tempCtx.font = credit.font(11 * scale);
+                    tempCtx.fillStyle = '#64748b';
+                    tempCtx.textAlign = 'center';
+                    tempCtx.textBaseline = 'middle';
+                    credit.lines.forEach((line, i) => {
+                        tempCtx.fillText(line, tempCanvas.width / 2, originalCanvas.height + (i * 16 + 10) * scale);
+                    });
 
                     tempCanvas.toBlob((blob) => blob ? resolve(blob) : reject(new Error('toBlob returned null')), 'image/png');
                 });
