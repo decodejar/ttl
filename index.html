@@ -353,7 +353,6 @@
     <!-- Footer -->
     <footer class="bg-slate-50 border-t border-slate-200 px-4 sm:px-6 py-2 pt-3 md:py-3 md:pt-4 space-y-1 w-full">
         <div class="flex flex-wrap gap-x-3 gap-y-1 text-xs text-slate-500">
-            <span><span class="font-sans">&copy;</span> <span id="footerYear">2026</span> the author. All rights reserved.</span>
             <span class="flex gap-3 font-medium text-slate-700">
                 <a href="https://decodejar.com/disclaimer" target="_blank" rel="noopener noreferrer" class="underline hover:text-brand-orange transition-colors">Disclaimer</a>
                 <a href="https://decodejar.com/privacy" target="_blank" rel="noopener noreferrer" class="underline hover:text-brand-orange transition-colors">Privacy</a>
@@ -367,7 +366,6 @@
     <script>
         /*
          * TAO Tensor Law Model, by the author of the Decode Newsletter
-         * Copyright (c) 2025 the author. All rights reserved.
          */
 
         // --- SECTION: UTILS FOR COLOR ANIMATION ---
@@ -2165,10 +2163,6 @@
 
         // Initial load
         window.onload = () => {
-            // Keep the copyright year current.
-            const footerYear = document.getElementById('footerYear');
-            if (footerYear) footerYear.textContent = new Date().getFullYear();
-
             // Bind click listeners using variables
             autoFitCheckbox.addEventListener('change', createOrUpdateChart);
             const bandsDateSelect = document.getElementById('bandsDateSelect');
