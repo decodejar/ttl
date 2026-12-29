@@ -131,10 +131,10 @@
 .tb-title{align-items:center;display:flex;gap:.5rem}.tb-title h1{color:#0f172a;font-size:1.0625rem;font-weight:701;letter-spacing:0;white-space:nowrap}
 #topStatusBar{align-items:center;color:#64748b;display:flex;font-size:.8125rem;gap:.75rem;order:5;white-space:nowrap}#topStatusBar .hidden{display:none}#lastPriceDiv{font-size:0}#topStatusBar span{color:inherit;font-family:inherit;font-variant-numeric:tabular-nums;font-weight:500}#topStatusBar #lastPriceDiv span{color:#0f172a;font-size:.8125rem;margin:0}#priceZoneDiv,#dataStatusDiv{align-items:center;display:flex}#topStatusBar .status-dot{margin-right:.375rem}
 #dataStatusDiv:has(.bg-green-500:not(.animate-pulse)){display:none}
-.tb-switches{display:flex;gap:.25rem;margin-left:auto;order:6}.tb-switches .hidden{display:none}.tb-switches label{cursor:pointer;position:relative;-webkit-user-select:none;user-select:none}.tb-switches label>span{border:1px solid #e2e8f0;border-radius:.5rem;color:#64748b;display:block;font-size:.8125rem;font-weight:500;line-height:1;padding:.4375rem .625rem;transition:color .15s,background-color .15s,border-color .15s}.tb-switches label:hover>span{color:#0f172a}.tb-switches input:checked+span{background:rgba(232,85,15,.08);border-color:rgba(232,85,15,.55);color:#0f172a}.tb-switches input:focus-visible+span,.set-row input:focus-visible+.set-switch{box-shadow:0 0 0 2px rgba(232,85,15,.35)}
+.tb-switches{display:flex;gap:.25rem;margin-left:auto;order:6}.tb-switches .hidden{display:none}.tb-switches label{cursor:pointer;position:relative;-webkit-user-select:none;user-select:none}.tb-switches label>span{border:1px solid #e2e8f0;border-radius:.5rem;color:#64748b;display:block;font-size:.8125rem;font-weight:500;line-height:1;padding:.4375rem .625rem;transition:color .15s,background-color .15s,border-color .15s}.tb-switches label:hover>span{color:#0f172a}.tb-switches input:checked+span{background:rgba(232,85,15,.08);border-color:rgba(232,85,15,.55);color:#0f172a}.tb-switches input:focus-visible+span{box-shadow:0 0 0 2px rgba(232,85,15,.35)}
 .tb-tools{align-items:center;display:flex;margin-left:auto;position:relative}.tb-tools #snapshotBtn{margin-right:0}
 #aboutPanel{max-height:calc(100vh - 4rem);max-width:calc(100vw - 1rem);overflow-y:auto;padding:.75rem .875rem;width:20rem}#aboutPanel h2{color:#0f172a;font-weight:600;margin-bottom:.375rem}#aboutPanel p{line-height:1.55}#settingsMenu,#aboutPanel{background:#fafafa;border:1px solid #e2e8f0;border-radius:.5rem;box-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);color:#475569;font-size:.8125rem;position:absolute;right:0;top:calc(100% + .25rem);z-index:60}#settingsMenu{padding:.375rem .875rem .5rem;width:15.5rem}@media (max-width:359px){.tb-tools{position:static}#settingsMenu,#aboutPanel{right:.5rem}}#settingsMenu.hidden,#aboutPanel.hidden{display:none}
-.set-row{align-items:center;cursor:pointer;display:flex;font-weight:500;height:2.125rem;justify-content:space-between;position:relative}.set-switch{background:#e2e8f0;border-radius:.5rem;height:1.25rem;position:relative;transition:background-color .15s;width:2.25rem}.set-switch:after{background:#fff;border-radius:.25rem;content:"";height:.875rem;left:3px;position:absolute;top:3px;transition:transform .15s;width:.875rem}.set-row input:checked+.set-switch{background:#e8550f}.set-row input:checked+.set-switch:after{transform:translateX(1rem)}
+.set-row{align-items:center;display:flex;font-weight:500;height:2.125rem;justify-content:space-between;position:relative}
 .set-values{border-top:1px solid #e2e8f0;display:grid;gap:.375rem;margin-top:.375rem;padding:.625rem 0 .25rem}.set-values>div{align-items:center;display:flex}.set-values>div>span:last-child{margin-left:auto}
 #chartCard{padding:0 .25rem .25rem}#modelPanel{cursor:grab;left:.75rem;top:.75rem;touch-action:none;-webkit-user-select:none;user-select:none}#modelPanelHeader{cursor:grab}#modelPanel.dragging,#modelPanel.dragging *{cursor:grabbing}
 #readoutLine{border-left:1px dashed #94a3b8;pointer-events:none;position:absolute;width:0;z-index:10}#readoutDot{background:#0f172a;border:2px solid #fafafa;border-radius:50%;height:11px;margin:-5.5px 0 0 -5.5px;pointer-events:none;position:absolute;width:11px;z-index:11}#readout{background:#fafafa;border:1px solid #e2e8f0;border-radius:.5rem;box-shadow:0 4px 6px -1px rgba(0,0,0,.08);color:#64748b;font-size:.75rem;line-height:1.45;padding:.4375rem .625rem;pointer-events:none;position:absolute;white-space:nowrap;z-index:25}#readoutLine.hidden,#readoutDot.hidden,#readout.hidden{display:none}#readout b{color:#0f172a;display:block;font-size:.9375rem;font-weight:600}#readout .status-dot{height:7px;margin-right:.3125rem;width:7px}
@@ -154,14 +154,14 @@
 /* Light and dark: :where() keeps each rule as weak as the one it replaces, so hovers still win */
 .seg{background:#fff;border:1px solid #e5e7eb;border-radius:.5rem;display:inline-flex;gap:1px;padding:2px}.seg button{border-radius:.375rem;color:#6b7280;font-size:.75rem;font-weight:600;height:2rem;line-height:1;width:1.625rem}.seg button:hover{color:#111827}.seg button[aria-pressed=true]{background:#f3f4f6;color:#111827}.seg button:focus-visible{box-shadow:0 0 0 2px rgb(232 85 15 / 0.35);outline:none}
 .dark{color-scheme:dark}:where(.dark) .seg{background:#171717;border-color:#2e2e2e}:where(.dark) .seg button{color:#a3a3a3}:where(.dark) .seg button:hover{color:#fafafa}:where(.dark) .seg button[aria-pressed=true]{background:#303030;color:#fafafa}
-.seg-row{cursor:default}.seg button{height:1.375rem}.theme-switch button{align-items:center;display:inline-flex;justify-content:center;width:2rem}.theme-switch svg{height:.875rem;width:.875rem}.size-switch button{width:2.75rem}.offset-switch button{padding:0 .4375rem;width:auto}.seg button:disabled{opacity:.5}
+.seg-row{cursor:default}.seg button{height:1.375rem}.theme-switch button{align-items:center;display:inline-flex;justify-content:center;width:2rem}.theme-switch svg{height:.875rem;width:.875rem}.size-switch button,.linear-switch button{width:2.75rem}.offset-switch button{padding:0 .4375rem;width:auto}.seg button:disabled{opacity:.5}
 .dark .tb-wordmark.wordmark-light,.tb-wordmark.wordmark-dark{display:none}@media (min-width:1024px){.dark .tb-wordmark.wordmark-dark{display:block}}
 :where(.dark) body{background-color:#0a0a0a}:where(.dark) body:has(#mainContainer:fullscreen){background:#0a0a0a}:where(.dark) #mainContainer:fullscreen,:where(.dark) #mainContainer.fake-fullscreen{background:#0a0a0a}
 :where(.dark) .bg-neutral-50{background-color:#0a0a0a}:where(.dark) .bg-neutral-50\/80{background-color:rgba(10,10,10,.8)}:where(.dark) .bg-neutral-50\/95{background-color:rgba(10,10,10,.95)}:where(.dark) .bg-slate-50{background-color:#111}:where(.dark) .bg-slate-800{background-color:#262626}
 :where(.dark) .text-slate-900,:where(.dark) .text-slate-800{color:#f5f5f5}:where(.dark) .text-slate-700{color:#d4d4d4}:where(.dark) .text-slate-600{color:#bdbdbd}:where(.dark) .text-slate-500{color:#a3a3a3}:where(.dark) .text-slate-400{color:#8f8f8f}:where(.dark) .border-slate-200{border-color:#2e2e2e}:where(.dark) .border-slate-300{border-color:#454545}:where(.dark) .hover\:bg-slate-50:hover,:where(.dark) .hover\:bg-slate-100:hover{background-color:#1f1f1f}
 :where(.dark) .status-dot{box-shadow:none}:where(.dark) #topBar{background:#0a0a0a;border-color:#262626}:where(.dark) .tb-rule{background:#404040}:where(.dark) .tb-title h1,:where(.dark) #topStatusBar #lastPriceDiv span{color:#fafafa}:where(.dark) #topStatusBar{color:#a3a3a3}
 :where(.dark) .tb-switches label>span{border-color:#2e2e2e;color:#a3a3a3}:where(.dark) .tb-switches label:hover>span{color:#fafafa}:where(.dark) .tb-switches input:checked+span{background:rgba(232,85,15,.18);border-color:rgba(232,85,15,.7);color:#fafafa}
-:where(.dark) #aboutPanel h2,:where(.dark) .notice-card h2{color:#fafafa}:where(.dark) .notice-card{background:#171717;border-color:#2e2e2e;color:#d4d4d4}:where(.dark) .notice-card svg,:where(.dark) #loader p{color:#a3a3a3}:where(.dark) .notice-btn{border-color:#454545;color:#d4d4d4}:where(.dark) .notice-btn:hover{color:#e8550f}:where(.dark) .notice-main{background:rgba(232,85,15,.18);border-color:rgba(232,85,15,.7);color:#fafafa}:where(.dark) #settingsMenu,:where(.dark) #aboutPanel,:where(.dark) #modelPanel,:where(.dark) #readout,:where(.dark) #autoBtn{background:#171717;border-color:#2e2e2e}:where(.dark) #settingsMenu,:where(.dark) #aboutPanel,:where(.dark) #modelPanel,:where(.dark) #autoBtn{color:#d4d4d4}:where(.dark) #autoBtn:hover{color:#e8550f}:where(.dark) .set-switch{background:#404040}:where(.dark) .set-row input:checked+.set-switch{background:#e8550f}:where(.dark) .set-values{border-color:#2e2e2e}
+:where(.dark) #aboutPanel h2,:where(.dark) .notice-card h2{color:#fafafa}:where(.dark) .notice-card{background:#171717;border-color:#2e2e2e;color:#d4d4d4}:where(.dark) .notice-card svg,:where(.dark) #loader p{color:#a3a3a3}:where(.dark) .notice-btn{border-color:#454545;color:#d4d4d4}:where(.dark) .notice-btn:hover{color:#e8550f}:where(.dark) .notice-main{background:rgba(232,85,15,.18);border-color:rgba(232,85,15,.7);color:#fafafa}:where(.dark) #settingsMenu,:where(.dark) #aboutPanel,:where(.dark) #modelPanel,:where(.dark) #readout,:where(.dark) #autoBtn{background:#171717;border-color:#2e2e2e}:where(.dark) #settingsMenu,:where(.dark) #aboutPanel,:where(.dark) #modelPanel,:where(.dark) #autoBtn{color:#d4d4d4}:where(.dark) #autoBtn:hover{color:#e8550f}:where(.dark) .set-values{border-color:#2e2e2e}
 :where(.dark) #modelPanelHeader{color:#fafafa}:where(.dark) #modelPanelBody h3{border-color:#2e2e2e;color:#d4d4d4}:where(.dark) #bandsDateSelect{background:#171717;border-color:#2e2e2e;color:#d4d4d4}:where(.dark) #bandsData>div span:first-child,:where(.dark) #projectionData>div span:first-child{color:#a3a3a3}:where(.dark) #bandsData>div span:last-child,:where(.dark) #projectionData>div span:last-child{color:#fafafa}
 :where(.dark) #chartLegend button{color:#bdbdbd}:where(.dark) #readoutLine{border-color:#6b6b6b}:where(.dark) #readoutDot{background:#fafafa;border-color:#0a0a0a}:where(.dark) #readout{color:#a3a3a3}:where(.dark) #readout b{color:#fafafa}.dark #disclaimerOverlay{background-color:rgba(10,10,10,.45)!important}
     </style>
@@ -235,7 +235,12 @@
                             <button type="button" value="small" aria-pressed="false" title="Portrait, for phones">Small</button>
                         </div>
                     </div>
-                    <label class="set-row"><span>Log-Linear</span><input type="checkbox" id="linearTimeCheckbox" class="sr-only"><i class="set-switch"></i></label>
+                    <div class="set-row seg-row"><span>Log-Linear</span>
+                        <div class="seg linear-switch" role="group" aria-label="Log-Linear">
+                            <button type="button" value="off" aria-pressed="true" title="Logarithmic time">Off</button>
+                            <button type="button" value="on" aria-pressed="false" title="Linear time">On</button>
+                        </div>
+                    </div>
                     <div class="set-row seg-row"><span>Offset</span>
                         <div class="seg offset-switch" role="group" aria-label="Day the model counts from">
                             <button type="button" value="F" aria-pressed="false" title="Counts from the Finney launch, 20 March 2023">Finney</button>
@@ -467,7 +472,8 @@
         const modelPanel = document.getElementById('modelPanel');
         const projectionData = document.getElementById('projectionData');
         const bandsSection = document.getElementById('bandsSection');
-        const linearTimeCheckbox = document.getElementById('linearTimeCheckbox');
+        const linearButtons = document.querySelectorAll('.linear-switch button');
+        let linearTime = false;
         const offsetButtons = document.querySelectorAll('.offset-switch button');
         const legendCheckbox = document.getElementById('legendCheckbox');
         const metricsCheckbox = document.getElementById('metricsCheckbox');
@@ -808,7 +814,7 @@
             // Enable Buttons
             offsetButtons.forEach(b => { b.disabled = false; });
 
-            const isLinearTime = linearTimeCheckbox.checked;
+            const isLinearTime = linearTime;
 
             let slope, meanIntercept, rSquared;
             let activeDayOffset;
@@ -1406,7 +1412,12 @@
             showBandsCheckbox.removeEventListener('change', handleBandToggle);
             showBandsCheckbox.addEventListener('change', handleBandToggle);
 
-            linearTimeCheckbox.addEventListener('change', createOrUpdateChart);
+            linearButtons.forEach(button => button.addEventListener('click', () => {
+                if (linearTime === (button.value === 'on')) return;
+                linearTime = !linearTime;
+                linearButtons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+                createOrUpdateChart();
+            }));
 
             applyBandVisibility(showBandsCheckbox.checked);
             if(chart) chart.update('none');
@@ -1986,31 +1997,23 @@
             ctx.restore();
         }
 
-        // If the panel was dragged, the same place in the picture. Otherwise the
-        // corner of the plot where the Model Metrics panel hides least of the price line. Bottom right comes first
-        // because the plot is usually empty there, below the bands.
-        function getSnapshotPanelSpot(panelWidth, panelHeight) {
-            const { left, right, top, bottom } = chart.chartArea;
-            const gap = 12;
-            const labels = 52; // room for the price labels on the right
-            if (modelPanelSpot) {
-                const wrapper = modelPanel.parentElement;
-                const share = (pos, room) => room > 0 ? Math.min(1, pos / room) : 0;
-                return [
-                    left + gap + share(modelPanel.offsetLeft, wrapper.clientWidth - modelPanel.offsetWidth) * (right - left - gap * 2 - panelWidth),
-                    top + gap + share(modelPanel.offsetTop, wrapper.clientHeight - modelPanel.offsetHeight) * (bottom - top - gap * 2 - panelHeight)
-                ];
-            }
-            const spots = [
-                [right - labels - panelWidth, bottom - gap - panelHeight],
-                [left + gap, top + gap],
-                [left + gap, bottom - gap - panelHeight],
-                [right - labels - panelWidth, top + gap]
+        // The Model Metrics panel goes in the same place in the picture as on screen. The picture has its own
+        // shape, so the place is kept as a share of the free room: 0 is left or top, 1 is right or bottom.
+        const PANEL_GAP = 12;
+        function getPanelShare() {
+            const wrapper = modelPanel.parentElement;
+            const share = (pos, room) => room > PANEL_GAP * 2 ? Math.max(0, Math.min(1, (pos - PANEL_GAP) / (room - PANEL_GAP * 2))) : 0;
+            return [
+                share(modelPanel.offsetLeft, wrapper.clientWidth - modelPanel.offsetWidth),
+                share(modelPanel.offsetTop, wrapper.clientHeight - modelPanel.offsetHeight)
             ];
-            const points = chart.getDatasetMeta(5).data;
-            const hidden = ([x, y]) => points.filter(p => p.x > x - 8 && p.x < x + panelWidth + 8 && p.y > y - 8 && p.y < y + panelHeight + 8).length;
-            const counts = spots.map(hidden);
-            return spots[counts.indexOf(Math.min(...counts))];
+        }
+        function getSnapshotPanelSpot([shareX, shareY], panelWidth, panelHeight) {
+            const { left, right, top, bottom } = chart.chartArea;
+            return [
+                left + PANEL_GAP + shareX * (right - left - PANEL_GAP * 2 - panelWidth),
+                top + PANEL_GAP + shareY * (bottom - top - PANEL_GAP * 2 - panelHeight)
+            ];
         }
 
         // Redraws the live chart at another size, hands it to draw(), then puts it back.
@@ -2048,13 +2051,14 @@
                     const scale = SNAPSHOT_SCALE;
                     const [frameWidth, frameHeight] = SNAPSHOT_SIZES[size];
                     const pad = 24;
+                    const padRight = 12; // the same small gap as on the page
                     const headerHeight = 64;
                     const footerHeight = 58;
 
                     const tempCanvas = document.createElement('canvas');
                     const tempCtx = tempCanvas.getContext('2d');
                     const legend = getSnapshotLegend(tempCtx, frameWidth - pad * 2);
-                    const chartTop = headerHeight + 12 + legend.length * 18;
+                    const chartTop = headerHeight + 2 + (legend.length ? legend.length * 18 + 4 : 0);
                     tempCanvas.width = frameWidth * scale;
                     tempCanvas.height = frameHeight * scale;
 
@@ -2072,7 +2076,8 @@
                     tempCtx.restore();
 
                     const panelRect = document.getElementById('modelPanel').getBoundingClientRect();
-                    withChartSize(frameWidth - pad * 2, frameHeight - chartTop - footerHeight, scale, () => {
+                    const panelShare = getPanelShare();
+                    withChartSize(frameWidth - pad - padRight, frameHeight - chartTop - footerHeight, scale, () => {
                         tempCtx.save();
                         tempCtx.translate(pad * scale, chartTop * scale);
                         tempCtx.drawImage(originalCanvas, 0, 0);
@@ -2080,7 +2085,7 @@
                         // Overlay the Model Metrics panel when visible and expanded.
                         try {
                             const shrink = size === 'small' ? 0.72 : 0.85; // smaller than on screen, so it covers less of the chart
-                            const [x, y] = getSnapshotPanelSpot(panelRect.width * shrink, panelRect.height * shrink);
+                            const [x, y] = getSnapshotPanelSpot(panelShare, panelRect.width * shrink, panelRect.height * shrink);
                             drawModelPanelOnto(tempCtx, { left: panelRect.left - x / shrink, top: panelRect.top - y / shrink }, scale * shrink);
                         } catch (e) {
                             console.error('Panel overlay failed:', e);
