@@ -485,10 +485,10 @@
         const OFFSET_NAKAMOTO = 486; // 2 November 2021
         const OFFSET_FINNEY = -17; // 20 March 2023, the date stamped on Finney's first block
         const MAX_OFFSET_SEARCH_LIMIT = 789;
-        const X_AXIS_PROJECTION_PADDING = 0.40;
+        const X_AXIS_PROJECTION_PADDING = 0.25;
         const Y_AXIS_BOTTOM_PADDING = 0.1;
         const Y_AXIS_TOP_PADDING_MIN = 0.1;
-        const Y_AXIS_TOP_PADDING_MAX = 0.40;
+        const Y_AXIS_TOP_PADDING_MAX = 0.25;
 
         // --- SWITCH LABELS & MODES ---
         const MODE_N = 'N';
@@ -667,7 +667,7 @@
                 const { slope, p1Intercept, p20Intercept, medianIntercept, p80Intercept, p99Intercept } = activeModelParams;
                 if (!legendCheckbox.checked || p1Intercept === undefined) return;
                 const { ctx, chartArea: { left, right, top, bottom }, scales: { x: xAxis, y: yAxis } } = chart;
-                const word = right - left < 480 ? '' : ' Percentile'; // on phones just the number, which clears the metrics box
+                const word = right - left < 760 ? '' : ' Percentile'; // just the number on narrow charts, which clears the metrics box and the price line
                 ctx.save();
                 ctx.font = "500 12px Inter, sans-serif";
                 ctx.fillStyle = ink().legend;
@@ -681,7 +681,7 @@
                     const text = rank + word;
                     const half = ctx.measureText(text).width / 2;
                     const lineY = px => yAxis.getPixelForValue(Math.pow(10, slope * Math.log10(xAxis.getValueForPixel(px)) + intercept));
-                    for (let px = right - 56 - half; px > left + half; px -= 4) { // 56 clears the price figures
+                    for (let px = right - (word ? 56 : 42) - half; px > left + half; px -= 4) { // clears the price figures, and on narrow charts the end of the price line
                         const start = lineY(px - half), end = lineY(px + half);
                         if (!(Math.min(start, end) > top + 20 && Math.max(start, end) < bottom)) continue;
                         ctx.translate(px, (start + end) / 2);
@@ -1123,7 +1123,8 @@
                  axis.ticks.length = 0;
                  const validTicks = newTicks.filter(tick => !isNaN(tick.value) && tick.label);
 
-                 // Leave out any label that would touch the one before it; its gridline stays.
+                 // Leave out any label that would touch the one before it, or hang over the right edge, which would
+                 // shrink the chart to make room. Its gridline stays.
                  const isLog = axis.type === 'logarithmic';
                  const toPx = v => axis.width * (isLog
                      ? Math.log(v / axisMinDay) / Math.log(axisMaxDay / axisMinDay)
@@ -1134,7 +1135,7 @@
                  validTicks.forEach(tick => {
                      const half = axis.ctx.measureText(tick.label).width / 2;
                      const x = toPx(tick.value);
-                     if (x - half < lastRight + 6) tick.label = '';
+                     if (x - half < lastRight + 6 || x + half > axis.width) tick.label = '';
                      else lastRight = x + half;
                  });
                  axis.ctx.restore();
