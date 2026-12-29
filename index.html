@@ -135,7 +135,7 @@
 #dataStatusDiv:has(.bg-green-500:not(.animate-pulse)){display:none}
 .tb-switches{display:flex;gap:.25rem;margin-left:auto;order:6}.tb-switches .hidden{display:none}.tb-switches label{cursor:pointer;position:relative;-webkit-user-select:none;user-select:none}.tb-switches label>span{border:1px solid #e5e7eb;border-radius:.5rem;color:#6b7280;display:block;font-size:.8125rem;font-weight:500;line-height:1;padding:.4375rem .625rem;transition:color .15s,background-color .15s,border-color .15s}.tb-switches label:hover>span{color:#111827}.tb-switches input:checked+span{background:rgba(26,115,255,.08);border-color:rgba(26,115,255,.55);color:#111827}.tb-switches input:focus-visible+span{box-shadow:0 0 0 2px rgba(26,115,255,.35)}
 .tb-tools{align-items:center;display:flex;margin-left:auto;position:relative}.tb-tools #snapshotBtn{margin-right:0}
-#aboutPanel{max-height:calc(100vh - 4rem);max-width:calc(100vw - 1rem);overflow-y:auto;padding:.75rem .875rem;width:20rem}#aboutPanel h2{color:#111827;font-weight:600;margin-bottom:.375rem}#aboutPanel p{line-height:1.55}#settingsMenu,#aboutPanel{background:#fafafa;border:1px solid #e5e7eb;border-radius:.5rem;box-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);color:#4b5563;font-size:.8125rem;position:absolute;right:0;top:calc(100% + .25rem);z-index:60}#settingsMenu{padding:.375rem .875rem .5rem;width:15.5rem}@media (max-width:359px){.tb-tools{position:static}#settingsMenu,#aboutPanel{right:.5rem}}#settingsMenu.hidden,#aboutPanel.hidden{display:none}
+#aboutPanel{max-height:calc(100vh - 4rem);max-width:calc(100vw - 1rem);overflow-y:auto;padding:.75rem .875rem;width:20rem}#aboutPanel h2{color:#111827;font-weight:600;margin-bottom:.375rem}#aboutPanel p{line-height:1.55}#aboutPanel h3{color:#111827;font-weight:600;margin:.625rem 0 .125rem}:where(.dark) #aboutPanel h3{color:#fafafa}#settingsMenu,#aboutPanel{background:#fafafa;border:1px solid #e5e7eb;border-radius:.5rem;box-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);color:#4b5563;font-size:.8125rem;position:absolute;right:0;top:calc(100% + .25rem);z-index:60}#settingsMenu{padding:.375rem .875rem .5rem;width:15.5rem}@media (max-width:359px){.tb-tools{position:static}#settingsMenu,#aboutPanel{right:.5rem}}#settingsMenu.hidden,#aboutPanel.hidden{display:none}
 .set-row{align-items:center;display:flex;font-weight:500;height:2.125rem;justify-content:space-between;position:relative}
 .set-values{border-top:1px solid #e5e7eb;display:grid;gap:.375rem;margin-top:.375rem;padding:.625rem 0 .25rem}.set-values>div{align-items:center;display:flex}.set-values>div>span:last-child{margin-left:auto}.set-values>div:empty,.set-row.hidden{display:none}#settingsMenu{max-height:calc(100dvh - 4rem);overflow-y:auto}
 #chartCard{padding:0 .25rem .25rem}#modelPanel{cursor:grab;left:.75rem;top:.75rem;touch-action:none;-webkit-user-select:none;user-select:none}#modelPanelHeader{cursor:grab}#modelPanel.dragging,#modelPanel.dragging *{cursor:grabbing}
@@ -179,7 +179,7 @@
 
     <!-- SEO text -->
     <div class="sr-only">
-        TAO Tensor Law is an experimental research tool. It charts the price history of TAO against a logarithmic power-law regression (Price = C * (Time + Offset)^α) and shows trend bands describing where price has historically sat relative to that fitted trend. By default, time is counted from the launch of Bittensor's Nakamoto network in November 2021. The settings also offer the Finney launch in March 2023, or Auto, which picks the offset with the best fit. A second model in the settings compares TAO with Bitcoin instead of time: its trend is Bitcoin's price multiplied by TAO's usual share of it, so it stops at the latest price. The bands are a description of past behaviour, not a valuation, a forecast or a signal to buy or sell. Extending the trend beyond the present shows only what the fitted line implies and is not a prediction of future price. Created by the author of the Decode Newsletter (decodejar.com, x.com/decodejar).
+        TAO Tensor Law is an experimental research tool. It charts the price history of TAO against one of two models, chosen in the settings, and shows trend bands describing where price has historically sat relative to the trend. Power law: the trend is a logarithmic power-law regression over time (Price = C * (Time + Offset)^α). By default, time is counted from the launch of Bittensor's Nakamoto network in November 2021. The settings also offer the Finney launch in March 2023, or Auto, which picks the offset with the best fit. Extending the trend beyond the present shows only what the fitted line implies and is not a prediction of future price. Bitcoin ratio: the trend is Bitcoin's price each day multiplied by TAO's usual share of it, which is the median since March 2023. It stops at the latest price, because it needs a Bitcoin price for each day. The bands are a description of past behaviour, not a valuation, a forecast or a signal to buy or sell. Created by the author of the Decode Newsletter (decodejar.com, x.com/decodejar).
     </div>
 
     <!-- Main application container -->
@@ -226,7 +226,17 @@
                 </button>
                 <div id="aboutPanel" class="hidden" role="region" aria-label="About the TAO Tensor Law model">
                     <h2>About TAO Tensor Law</h2>
-                    <p>TAO Tensor Law is an experimental research tool. It charts the price history of TAO against a logarithmic power-law regression (Price = C * (Time + Offset)^α) and shows trend bands describing where price has historically sat relative to that fitted trend. By default, time is counted from the launch of Bittensor's Nakamoto network in November 2021. The settings also offer the Finney launch in March 2023, or Auto, which picks the offset with the best fit. A second model in the settings compares TAO with Bitcoin instead of time: its trend is Bitcoin's price multiplied by TAO's usual share of it, so it stops at the latest price. The bands are a description of past behaviour, not a valuation, a forecast or a signal to buy or sell. Extending the trend beyond the present shows only what the fitted line implies and is not a prediction of future price. Created by the author of the Decode Newsletter (decodejar.com, x.com/decodejar).</p>
+                    <p>TAO Tensor Law is an experimental research tool. It charts the price history of TAO against one of two models, chosen in the settings, and shows trend bands describing where price has historically sat relative to the trend.</p>
+                    <div id="aboutPower">
+                        <h3>Power law</h3>
+                        <p>The trend is a logarithmic power-law regression over time (Price = C * (Time + Offset)^α). By default, time is counted from the launch of Bittensor's Nakamoto network in November 2021. The settings also offer the Finney launch in March 2023, or Auto, which picks the offset with the best fit. Extending the trend beyond the present shows only what the fitted line implies and is not a prediction of future price.</p>
+                    </div>
+                    <div id="aboutBitcoin">
+                        <h3>Bitcoin ratio</h3>
+                        <p>The trend is Bitcoin's price each day multiplied by TAO's usual share of it, which is the median since March 2023. It stops at the latest price, because it needs a Bitcoin price for each day.</p>
+                    </div>
+                    <h3>Both models</h3>
+                    <p>The bands are a description of past behaviour, not a valuation, a forecast or a signal to buy or sell. Created by the author of the Decode Newsletter (decodejar.com, x.com/decodejar).</p>
                 </div>
                 <!-- Settings Button -->
                 <button id="settingsBtn" type="button" onclick="togglePanel('settingsMenu')" aria-haspopup="true" aria-expanded="false" aria-controls="settingsMenu" class="text-slate-400 hover:text-brand-blue transition-colors p-2 rounded-lg hover:bg-slate-50" title="Settings">
@@ -2703,6 +2713,9 @@
                 if (bitcoinModel === (button.value === 'B')) return;
                 bitcoinModel = !bitcoinModel;
                 modelButtons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+                const about = ['aboutPower', 'aboutBitcoin'].map(id => document.getElementById(id));
+                if (bitcoinModel) about.reverse();
+                about[0].after(about[1]); // the ? starts with the model on screen
                 document.getElementById('modelName').textContent = bitcoinModel ? 'TAO Bitcoin Ratio' : 'Bittensor Price Model';
                 createOrUpdateChart();
             }));
