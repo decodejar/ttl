@@ -184,7 +184,7 @@
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 3.75h5.25a1.5 1.5 0 0 1 1.5 1.5v3M4.5 3.75A1.5 1.5 0 0 0 3 5.25v13.5a1.5 1.5 0 0 0 1.5 1.5h1.5M9.75 12h9.75a1.5 1.5 0 0 1 1.5 1.5v5.25a1.5 1.5 0 0 1-1.5 1.5H9.75a1.5 1.5 0 0 1-1.5-1.5V13.5a1.5 1.5 0 0 1 1.5-1.5ZM15 3.75a4.5 4.5 0 0 1 4.5 4.5m0 0 1.5-1.5m-1.5 1.5L18 6.75" />
                 </svg>
-                <h2>Please Rotate Device</h2>
+                <h2>Please rotate device</h2>
                 <button type="button" onclick="toggleFullScreen()" class="notice-btn">Cancel</button>
             </div>
         </div>
@@ -238,8 +238,8 @@
                             <button type="button" value="small" aria-pressed="false" title="Portrait, for phones">Small</button>
                         </div>
                     </div>
-                    <div class="set-row seg-row"><span>Log-Linear</span>
-                        <div class="seg linear-switch" role="group" aria-label="Log-Linear">
+                    <div class="set-row seg-row"><span>Log-linear</span>
+                        <div class="seg linear-switch" role="group" aria-label="Log-linear">
                             <button type="button" value="off" aria-pressed="true" title="Logarithmic time">Off</button>
                             <button type="button" value="on" aria-pressed="false" title="Linear time">On</button>
                         </div>
@@ -258,7 +258,7 @@
                     </div>
                 </div>
                 <!-- Snapshot Button -->
-                <button id="snapshotBtn" onclick="copyChartToClipboard()" class="text-slate-400 hover:text-brand-blue transition-colors p-2 rounded-lg hover:bg-slate-50 mr-1" title="Copy Chart Image">
+                <button id="snapshotBtn" onclick="copyChartToClipboard()" class="text-slate-400 hover:text-brand-blue transition-colors p-2 rounded-lg hover:bg-slate-50 mr-1" title="Copy chart image">
                     <!-- Default Camera Icon -->
                     <span id="snapIconDefault">
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
@@ -275,7 +275,7 @@
                 </button>
 
                 <!-- Fullscreen Button -->
-                <button id="fullscreenBtn" onclick="toggleFullScreen()" class="text-slate-400 hover:text-brand-blue transition-colors p-2 rounded-lg hover:bg-slate-50" title="Toggle Fullscreen">
+                <button id="fullscreenBtn" onclick="toggleFullScreen()" class="text-slate-400 hover:text-brand-blue transition-colors p-2 rounded-lg hover:bg-slate-50" title="Toggle full screen">
                     <svg id="fsIconEnter" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m4.5 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
                     </svg>
@@ -299,17 +299,17 @@
                 <!-- Model Panel (Model Trend + Trend Bands) -->
                 <div id="modelPanel" class="hidden metrics-off">
                     <button id="modelPanelHeader" type="button" aria-expanded="true" aria-controls="modelPanelBody" onclick="toggleModelPanel()">
-                        <span>Model Metrics</span>
+                        <span>Model metrics</span>
                         <svg id="modelPanelChevron" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-3.5 h-3.5">
                             <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
                         </svg>
                     </button>
                     <div id="modelPanelBody">
-                        <h3>Model Trend</h3>
+                        <h3>Model trend</h3>
                         <div id="projectionData" class="flex flex-col"></div>
                         <div id="bandsSection" class="hidden">
                             <h3 class="flex items-center justify-between gap-4">
-                                <span>Trend Bands</span>
+                                <span>Trend bands</span>
                                 <select id="bandsDateSelect" aria-label="Trend bands date">
                                     <option value="0" selected>Today</option>
                                     <option value="1">+1y</option>
@@ -355,9 +355,9 @@
             <!-- Disclaimer: dims only the chart; the rest of the page stays as-is but cannot be used until accepted -->
             <div id="disclaimerOverlay" class="absolute inset-0 z-50 flex items-center justify-center" style="background-color: rgba(248, 250, 252, 0.35); padding: 1rem;">
                 <div role="dialog" aria-modal="true" aria-labelledby="disclaimerTitle" aria-describedby="disclaimerBody" class="notice-card">
-                    <h2 id="disclaimerTitle">Before You Continue</h2>
+                    <h2 id="disclaimerTitle">Before you continue</h2>
                     <p id="disclaimerBody">TAO Tensor Law is an experimental research tool. It charts TAO's price history against a power-law regression and shows where price has historically sat relative to that trend. It does not value TAO, predict its price or recommend any action, and nothing here is financial advice.</p>
-                    <button id="disclaimerAccept" type="button" class="notice-btn notice-main">I Understand</button>
+                    <button id="disclaimerAccept" type="button" class="notice-btn notice-main">I understand</button>
                 </div>
             </div>
         </div>
@@ -667,7 +667,7 @@
                 const { slope, p1Intercept, p20Intercept, medianIntercept, p80Intercept, p99Intercept } = activeModelParams;
                 if (!legendCheckbox.checked || p1Intercept === undefined) return;
                 const { ctx, chartArea: { left, right, top, bottom }, scales: { x: xAxis, y: yAxis } } = chart;
-                const word = right - left < 760 ? '' : ' Percentile'; // just the number on narrow charts, which clears the metrics box and the price line
+                const word = right - left < 760 ? '' : ' percentile'; // just the number on narrow charts, which clears the metrics box and the price line
                 ctx.save();
                 ctx.font = "500 12px Inter, sans-serif";
                 ctx.fillStyle = ink().legend;
@@ -862,7 +862,7 @@
             } else {
                 activeDayOffset = currentOffsetMode === MODE_F ? OFFSET_FINNEY : OFFSET_NAKAMOTO;
             }
-            labelText = `${activeDayOffset} Days`;
+            labelText = `${activeDayOffset} days`;
 
             // Calculation - Filter out x <= 0 for valid chart data
             priceData = baseData.map(p => ({ ...p, x: p.dayIndex + activeDayOffset })).filter(p => p.x > 0);
@@ -2105,7 +2105,7 @@
                 if (isInFullscreen) {
                     fsIconEnter.classList.add('hidden');
                     fsIconExit.classList.remove('hidden');
-                    fullscreenBtn.setAttribute('title', 'Exit Fullscreen');
+                    fullscreenBtn.setAttribute('title', 'Exit full screen');
 
                     // Auto-exit logic (real Fullscreen API only; the iOS fake mode is toggled manually)
                     if (!fakeFullscreen) {
@@ -2123,7 +2123,7 @@
                 } else {
                     fsIconEnter.classList.remove('hidden');
                     fsIconExit.classList.add('hidden');
-                    fullscreenBtn.setAttribute('title', 'Enter Fullscreen');
+                    fullscreenBtn.setAttribute('title', 'Enter full screen');
                     wasInLandscapeFullscreen = false;
                 }
 
