@@ -125,7 +125,7 @@
 .w-px{width:1px}@media (min-width:800px){.md\:text-base{font-size:1rem;line-height:1.5rem}}
 #modelPanel.metrics-off{display:none}
 /* The footer Disclaimer link glides down to the text and back, because the chart takes swipes and the wheel */
-#disclaimer{padding-bottom:1.5rem;scroll-margin-bottom:1rem}#disclaimerLink svg{display:inline-block;height:.625rem;margin-left:.1875rem;transition:transform .2s;width:.625rem}#disclaimerLink.is-down svg{transform:rotate(180deg)}@media (max-width:339px){#disclaimerLink svg{display:none}}@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+#disclaimer{padding-bottom:1.5rem;padding-top:1.5rem;scroll-margin-bottom:1rem}#disclaimerLink svg{display:inline-block;height:.625rem;margin-left:.1875rem;transition:transform .2s;width:.625rem}#disclaimerLink.is-down svg{transform:rotate(180deg)}@media (max-width:339px){#disclaimerLink svg{display:none}}@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 /* Slim layout */
 #mainContainer{flex:none;height:calc(100vh - 2.5rem);height:calc(100dvh - 2.5rem);min-height:420px}
 #topBar{align-items:center;background:#fafafa;border-bottom:1px solid #e5e7eb;column-gap:.75rem;display:flex;flex-wrap:wrap;padding:.5rem .75rem;position:relative;row-gap:.375rem;z-index:50}
@@ -160,7 +160,7 @@
 /* Light and dark: :where() keeps each rule as weak as the one it replaces, so hovers still win */
 .seg{background:#fff;border:1px solid #e5e7eb;border-radius:.5rem;display:inline-flex;gap:1px;padding:2px}.seg button{border-radius:.375rem;color:#6b7280;font-size:.75rem;font-weight:500;height:2rem;line-height:1;width:1.625rem}.seg button:hover{color:#111827}.seg button[aria-pressed=true]{background:#f3f4f6;color:#111827}.seg button:focus-visible{box-shadow:0 0 0 2px rgb(26 115 255 / 0.35);outline:none}
 .dark{color-scheme:dark}:where(.dark) .seg{background:#171717;border-color:#2e2e2e}:where(.dark) .seg button{color:#a3a3a3}:where(.dark) .seg button:hover{color:#fafafa}:where(.dark) .seg button[aria-pressed=true]{background:#303030;color:#fafafa}
-.seg-row{cursor:default}.seg button{height:1.375rem}.theme-switch button{align-items:center;display:inline-flex;justify-content:center;width:2rem}.theme-switch svg{height:.875rem;width:.875rem}.linear-switch button{width:2.75rem}.offset-switch button{padding:0 .4375rem;width:auto}.seg button:disabled{opacity:.5}.tb-snap{display:flex;position:relative}#snapshotMenu{flex-direction:column;box-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);left:50%;position:absolute;top:calc(100% + .25rem);transform:translateX(-50%);z-index:60}#snapshotMenu.hidden{display:none}#snapshotMenu button{align-items:center;display:flex;gap:.5rem;height:2.25rem;padding:0 .625rem;width:5rem}#snapshotMenu svg{flex:none;height:1.25rem;width:1.25rem}#snapshotMenu [aria-current]{background:#f3f4f6;color:#111827}:where(.dark) #snapshotMenu [aria-current]{background:#303030;color:#fafafa}
+.seg-row{cursor:default}.seg button{height:1.375rem}.theme-switch button{align-items:center;display:inline-flex;justify-content:center;width:2rem}.theme-switch svg{height:.875rem;width:.875rem}.linear-switch button{width:2.75rem}.offset-switch button{padding:0 .4375rem;width:auto}.seg button:disabled{opacity:.5}.tb-snap{display:flex;position:relative}#snapshotMenu{flex-direction:column;gap:.375rem;padding:.375rem;box-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);left:50%;position:absolute;top:calc(100% + .25rem);transform:translateX(-50%);z-index:60}#snapshotMenu.hidden{display:none}#snapshotMenu button{align-items:center;display:flex;gap:.5rem;height:2.25rem;padding:0 .625rem;width:5rem}#snapshotMenu svg{flex:none;height:1.25rem;width:1.25rem}#snapshotMenu button{border:1px solid #d1d5db;border-radius:.5rem;color:#111827}:where(.dark) #snapshotMenu button{border-color:#454545;color:#fafafa}#snapshotMenu button:active{background:#f3f4f6}:where(.dark) #snapshotMenu button:active{background:#303030}@media (hover:hover){#snapshotMenu button:hover{background:#f3f4f6}:where(.dark) #snapshotMenu button:hover{background:#303030}}
 /* Any device with a touch screen, laptops included: bigger tap areas, about 44px high. In the top bar they are invisible, so nothing looks different */
 @media (any-pointer:coarse){.tb-tools>button,.tb-snap>button,.set-row .seg button{position:relative}.tb-tools>button::before,.tb-snap>button::before,.set-row .seg button::before{content:"";height:44px;left:0;position:absolute;right:0;top:calc(50% - 22px)}.tb-switches label::after{bottom:-8px;content:"";left:-1.5px;position:absolute;right:-1.5px;top:-2px}#snapshotMenu button{height:2.75rem}#settingsMenu{width:17rem}.set-row{height:2.875rem}.set-row .seg button{height:2.25rem}.theme-switch button{width:2.75rem}.theme-switch svg{height:1rem;width:1rem}.linear-switch button{width:3.25rem}.offset-switch button{padding:0 .625rem}#autoBtn::before{content:"";inset:-8px -6px;position:absolute}footer a{position:relative}footer a::before{content:"";inset:-14px -6px;position:absolute}#disclaimer a::before{inset:-8px -6px -20px}}
 @media (any-pointer:coarse) and (min-width:768px){.tb-switches label::after{top:-8px}}
@@ -261,7 +261,7 @@
                 </div>
                 <!-- Snapshot Button -->
                 <div class="tb-snap">
-                <button id="snapshotBtn" type="button" onclick="toggleSnapshotMenu()" aria-haspopup="true" aria-expanded="false" aria-controls="snapshotMenu" class="text-slate-400 hover:text-brand-blue transition-colors p-2 rounded-lg hover:bg-slate-50 mr-1" title="Copy chart image">
+                <button id="snapshotBtn" type="button" onclick="togglePanel('snapshotMenu')" aria-haspopup="true" aria-expanded="false" aria-controls="snapshotMenu" class="text-slate-400 hover:text-brand-blue transition-colors p-2 rounded-lg hover:bg-slate-50 mr-1" title="Copy chart image">
                     <!-- Default Camera Icon -->
                     <span id="snapIconDefault">
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
@@ -1913,18 +1913,7 @@
             document.getElementById('topBar').addEventListener('change', hideReadout);
         })();
 
-        // The camera button offers two shapes, with the one that matches the screen, upright or wide, highlighted.
-        function toggleSnapshotMenu() {
-            const menu = document.getElementById('snapshotMenu');
-            const match = window.innerHeight > window.innerWidth ? 'small' : 'large';
-            togglePanel('snapshotMenu');
-            menu.querySelectorAll('button').forEach(b => {
-                if (b.value !== match) { b.removeAttribute('aria-current'); return; }
-                b.setAttribute('aria-current', 'true');
-                if (!menu.classList.contains('hidden')) b.focus({ preventScroll: true });
-            });
-        }
-
+        // The camera menu copies the chart in the shape you press, 16:9 or 3:4
         function copySnapshotAs(size) {
             copyChartToClipboard(size);
             document.getElementById('snapshotBtn').focus({ preventScroll: true });
