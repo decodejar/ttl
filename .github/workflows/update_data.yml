@@ -43,5 +43,5 @@ jobs:
       - name: Commit and push if data changed
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
-          commit_message: "Automated update of price_data.json"
-          file_pattern: "price_data.json"
+          commit_message: "Automated update of price data"
+          file_pattern: "price_data.json bitcoin_price_data.json"

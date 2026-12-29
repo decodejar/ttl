@@ -3,7 +3,7 @@ import requests
 import json
 from datetime import datetime, timezone
 
-def fetch_and_save_data():
+def fetch_and_save_data(coin_id, filename):
     """
     Loads existing historical data, then fetches any new data from CoinGecko
     since the last entry and appends it.
@@ -19,7 +19,7 @@ def fetch_and_save_data():
         print("Successfully loaded COINGECKO secret.")
 
     script_dir = os.path.dirname(os.path.abspath(__file__))
-    data_filename = os.path.join(script_dir, "price_data.json")
+    data_filename = os.path.join(script_dir, filename)
 
     existing_data = []
     last_timestamp_sec = 0
@@ -69,7 +69,7 @@ def fetch_and_save_data():
         print("No existing data found. Fetching the last 365 days from CoinGecko...")
 
     
-    api_url = f"https://api.coingecko.com/api/v3/coins/bittensor/market_chart?vs_currency=usd&days={days_to_fetch}&interval=daily&x_cg_demo_api_key={api_key}"
+    api_url = f"https://api.coingecko.com/api/v3/coins/{coin_id}/market_chart?vs_currency=usd&days={days_to_fetch}&interval=daily&x_cg_demo_api_key={api_key}"
     
     try:
         response = requests.get(api_url, timeout=30)
@@ -142,4 +142,5 @@ def fetch_and_save_data():
         print(f"Error processing data from the API response. Error: {e}")
 
 if __name__ == "__main__":
-    fetch_and_save_data()
+    fetch_and_save_data("bittensor", "price_data.json")
+    fetch_and_save_data("bitcoin", "bitcoin_price_data.json")
