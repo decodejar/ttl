@@ -110,10 +110,11 @@
 #settingsMenu{background:#fafafa;border:1px solid #e2e8f0;border-radius:.5rem;box-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);color:#475569;font-size:.8125rem;padding:.5rem .875rem;position:absolute;right:0;top:calc(100% + .25rem);width:14rem;z-index:60}#settingsMenu.hidden{display:none}
 .set-row{align-items:center;cursor:pointer;display:flex;font-weight:500;justify-content:space-between;padding:.4375rem 0;position:relative}.set-switch{background:#e2e8f0;border-radius:.5rem;height:1.25rem;position:relative;transition:background-color .15s;width:2.25rem}.set-switch:after{background:#fff;border-radius:.25rem;content:"";height:.875rem;left:3px;position:absolute;top:3px;transition:transform .15s;width:.875rem}.set-row input:checked+.set-switch{background:#e8550f}.set-row input:checked+.set-switch:after{transform:translateX(1rem)}
 .set-values{border-top:1px solid #e2e8f0;display:grid;gap:.375rem;margin-top:.375rem;padding:.625rem 0 .25rem}.set-values>div{align-items:center;display:flex}.set-values>div>span:last-child{margin-left:auto}
-#chartCard{padding:.375rem .75rem .25rem}
+#chartCard{padding:0 .25rem .25rem}#modelPanel{cursor:grab;left:.75rem;top:.75rem;touch-action:none;-webkit-user-select:none;user-select:none}#modelPanelHeader{cursor:grab}#modelPanel.dragging,#modelPanel.dragging *{cursor:grabbing}
 #readoutLine{border-left:1px dashed #94a3b8;pointer-events:none;position:absolute;width:0;z-index:10}#readoutDot{background:#0f172a;border:2px solid #fafafa;border-radius:50%;height:11px;margin:-5.5px 0 0 -5.5px;pointer-events:none;position:absolute;width:11px;z-index:11}#readout{background:#fafafa;border:1px solid #e2e8f0;border-radius:.5rem;box-shadow:0 4px 6px -1px rgba(0,0,0,.08);color:#64748b;font-size:.75rem;line-height:1.45;padding:.4375rem .625rem;pointer-events:none;position:absolute;white-space:nowrap;z-index:25}#readoutLine.hidden,#readoutDot.hidden,#readout.hidden{display:none}#readout b{color:#0f172a;display:block;font-size:.9375rem;font-weight:600}#readout .status-dot{height:7px;margin-right:.3125rem;width:7px}
+#autoBtn{background:#fafafa;border:1px solid #e2e8f0;border-radius:.5rem;bottom:2.125rem;box-shadow:0 1px 2px 0 rgba(0,0,0,.05);color:#334155;font-size:.75rem;font-weight:500;line-height:1;padding:.5rem .75rem;position:absolute;right:3.25rem;z-index:16}#autoBtn:hover{color:#e8550f}#autoBtn:focus-visible{box-shadow:0 0 0 2px rgba(232,85,15,.35);outline:none}#autoBtn.hidden{display:none}
 #mainContainer:fullscreen{height:100vh}
-@media (min-width:768px){#topBar{flex-wrap:nowrap;padding:.5rem 1.25rem}.tb-rule{display:block}#topStatusBar{margin-left:.5rem;order:0}.tb-switches{order:0}.tb-tools{margin-left:0}.tb-title h1{font-size:1.125rem}#chartCard{padding:.5rem 1.25rem .375rem}}
+@media (min-width:768px){#topBar{flex-wrap:nowrap;padding:.5rem 1.25rem}.tb-rule{display:block}#topStatusBar{margin-left:.5rem;order:0}.tb-switches{order:0}.tb-tools{margin-left:0}.tb-title h1{font-size:1.125rem}#chartCard{padding:0 .75rem .375rem}}
 @media (min-width:1024px){.tb-wordmark{display:block}#topStatusBar{margin-left:1rem}}
 @media (min-width:1152px){#dataStatusDiv,#dataStatusDiv:has(.bg-green-500:not(.animate-pulse)){display:flex}#dataStatusDiv .bg-green-500{display:none}}
 @media (min-width:1360px){.tb-sub{display:inline}}
@@ -273,6 +274,9 @@
 
                 <!-- The Canvas -->
                 <canvas id="powerLawChart"></canvas>
+
+                <!-- Shown only when an axis has been moved or stretched -->
+                <button id="autoBtn" type="button" class="hidden" onclick="resetZoom()" title="Reset both axes">Auto</button>
 
                 <!-- Hover readout: a line, a dot on the price and one small card -->
                 <div id="readoutLine" class="hidden"></div>
@@ -443,6 +447,64 @@
             applyModelPanelState();
         }
 
+        // Where the visitor dragged the panel to, in pixels inside the chart; null = top left corner.
+        // Lasts until the page is reloaded; nothing is stored.
+        let modelPanelSpot = null;
+
+        // Puts the panel in its place and keeps it inside the chart. In the corner it moves below the
+        // legend when the two would overlap.
+        function placeModelPanel() {
+            if (!modelPanel || !modelPanel.offsetWidth) return;
+            const wrapper = modelPanel.parentElement;
+            const gap = 12;
+            let x = gap, y = gap;
+            if (modelPanelSpot) {
+                [x, y] = modelPanelSpot;
+            } else {
+                const legend = document.getElementById('chartLegend').getBoundingClientRect();
+                const box = wrapper.getBoundingClientRect();
+                if (legend.height && legend.left - box.left < gap + modelPanel.offsetWidth + 8) y = legend.bottom - box.top + 8;
+            }
+            const clamp = (v, max) => Math.max(0, Math.min(v, max));
+            modelPanel.style.left = `${clamp(x, wrapper.clientWidth - modelPanel.offsetWidth)}px`;
+            modelPanel.style.top = `${clamp(y, wrapper.clientHeight - modelPanel.offsetHeight)}px`;
+        }
+
+        (function () {
+            if (!modelPanel) return;
+            let start = null, moved = false;
+            modelPanel.addEventListener('pointerdown', e => {
+                moved = false;
+                if (e.button !== 0 || !e.isPrimary || e.target.closest('select')) return;
+                start = { x: e.clientX, y: e.clientY, left: modelPanel.offsetLeft, top: modelPanel.offsetTop };
+            });
+            // Listen on the window, so a fast drag that leaves the panel still moves it
+            window.addEventListener('pointermove', e => {
+                if (!start || !e.isPrimary) return;
+                if (!e.buttons) { start = null; return; }
+                const dx = e.clientX - start.x, dy = e.clientY - start.y;
+                if (!moved) {
+                    if (Math.hypot(dx, dy) < 5) return;
+                    moved = true;
+                    modelPanel.classList.add('dragging');
+                }
+                modelPanelSpot = [start.left + dx, start.top + dy];
+                placeModelPanel();
+                modelPanelSpot = [modelPanel.offsetLeft, modelPanel.offsetTop];
+            });
+            const end = () => { start = null; modelPanel.classList.remove('dragging'); setTimeout(() => { moved = false; }, 0); };
+            window.addEventListener('pointerup', end);
+            window.addEventListener('pointercancel', end);
+            // A drag that starts on the title must not also fold the panel
+            modelPanel.addEventListener('click', e => {
+                if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; }
+            }, true);
+            if (typeof ResizeObserver !== 'undefined') {
+                const watch = new ResizeObserver(placeModelPanel);
+                [modelPanel, modelPanel.parentElement, document.getElementById('chartLegend')].forEach(el => watch.observe(el));
+            }
+        })();
+
         // Memoized auto-fit offset search result; depends only on the dataset, not on any toggle.
         let cachedOptimalOffset = null;
 
@@ -455,13 +517,16 @@
         let pendingXRange = null;    // { min, max } in value space, awaiting the next frame
         let frameQueued = false;
 
-        let isPanning = false;       // mouse drag
+        let manualYRange = null;     // { min, max } in log10 price once the price axis is dragged; null = automatic fit
+        let dragMode = null;         // mouse drag: 'pan' | 'price' | 'time' | null
+        let panStartY = 0;
+        let panStartYRange = null;
         let panStartX = 0;
         let panStartMinVal = 0;      // value space (log10 in log mode, plain in linear)
         let panStartRangeVal = 0;
 
         // Touch gestures: one finger pans, two fingers pinch-zoom about their midpoint
-        let touchMode = null;        // 'pan' | 'pinch' | null
+        let touchMode = null;        // 'pan' | 'pinch' | 'price' | 'time' | null
         let touchStartY = 0;
         let touchMoved = false;
         let pinchStartDist = 0;
@@ -765,6 +830,8 @@
 
             originalExtendedMinDay = extendedMinDay;
             originalExtendedMaxDay = extendedMaxDay;
+            manualYRange = null;
+            document.getElementById('autoBtn').classList.add('hidden');
 
             const logMinPrice = Math.log10(minPrice);
             const logMaxPrice = Math.log10(maxPrice);
@@ -940,6 +1007,22 @@
 
                  axis.ticks.length = 0;
                  const validTicks = newTicks.filter(tick => !isNaN(tick.value) && tick.label);
+
+                 // Leave out any label that would touch the one before it; its gridline stays.
+                 const isLog = axis.type === 'logarithmic';
+                 const toPx = v => axis.width * (isLog
+                     ? Math.log(v / axisMinDay) / Math.log(axisMaxDay / axisMinDay)
+                     : (v - axisMinDay) / (axisMaxDay - axisMinDay));
+                 axis.ctx.save();
+                 axis.ctx.font = "10px 'Inter', sans-serif";
+                 let lastRight = -Infinity;
+                 validTicks.forEach(tick => {
+                     const half = axis.ctx.measureText(tick.label).width / 2;
+                     const x = toPx(tick.value);
+                     if (x - half < lastRight + 6) tick.label = '';
+                     else lastRight = x + half;
+                 });
+                 axis.ctx.restore();
                  axis.ticks.push(...validTicks);
             };
 
@@ -1170,12 +1253,13 @@
                                 }
                             }
                         },
+                           layout: { padding: { top: 10 } },
                            scales: {
                            x: {
                                // Dynamically switched between logarithmic and linear
                                type: isLinearTime ? 'linear' : 'logarithmic',
                                min: extendedMinDay, max: extendedMaxDay,
-                               title: { display: true, text: isLinearTime ? 'Time (Linear Scale)' : 'Time (Log Scale)', color: '#64748b', font: { size: 11, family: 'Inter' } },
+                               title: { display: false, text: isLinearTime ? 'Time (Linear Scale)' : 'Time (Log Scale)', color: '#64748b', font: { size: 11, family: 'Inter' } },
                                ticks: {
                                    color: '#64748b', autoSkip: false, font: { family: "'Inter', sans-serif", size: 10 },
                                    callback: function(value) {
@@ -1188,8 +1272,11 @@
                            },
                            y: {
                                type: 'logarithmic', min: extendedMinPrice, max: extendedMaxPrice,
-                               title: { display: true, text: 'Price (Log Scale)', color: '#64748b', font: { size: 11, family: 'Inter' } },
+                               // Labels sit inside the chart on the right, just above their gridlines
+                               position: 'right', border: { display: false },
                                ticks: {
+                                   mirror: true, z: 1, padding: -6, labelOffset: -7,
+                                   textStrokeColor: 'rgba(250, 250, 250, 0.85)', textStrokeWidth: 3,
                                    color: '#64748b', font: { family: "'Inter', sans-serif", size: 10 },
                                    callback: function(value, index, ticks) {
                                        if (value <= 0) return '';
@@ -1212,7 +1299,7 @@
                                    }
                                },
                                afterBuildTicks: yAxisAfterBuildTicks,
-                               grid: {
+                               grid: { drawTicks: false,
                                    color: function(context) {
                                        const value = context.tick.value;
                                        if (value <= 0) return 'rgba(0, 0, 0, 0.05)';
@@ -1257,6 +1344,7 @@
             const legendEl = document.getElementById('chartLegend');
             if (!legendEl || !legendCheckbox) return;
             legendEl.classList.toggle('hidden', !legendCheckbox.checked);
+            placeModelPanel();
         }
 
         // Show/hide the Model Metrics panel from the Metrics switch. A separate class from "hidden",
@@ -1266,6 +1354,7 @@
             modelPanel.classList.toggle('metrics-off', !metricsCheckbox.checked);
             // Switching it on always opens it, including on phones, where it otherwise starts folded.
             if (metricsCheckbox.checked) { modelPanelCollapsed = false; applyModelPanelState(); }
+            placeModelPanel();
         }
 
         function renderHtmlLegend() {
@@ -1712,7 +1801,7 @@
             canvas.addEventListener('pointerdown', e => { downX = e.clientX; downY = e.clientY; hideReadout(); });
             canvas.addEventListener('pointermove', e => {
                 if (e.pointerType === 'touch') return;
-                if (e.buttons) hideReadout(); else showReadout(e.clientX);
+                if (e.buttons || !chart || zoneAt(e) !== 'chart') hideReadout(); else showReadout(e.clientX);
             });
             // Touch: a tap shows the readout, a drag pans as before
             canvas.addEventListener('pointerup', e => {
@@ -1830,16 +1919,26 @@
             ctx.restore();
         }
 
-        // Corner of the plot where the Model Metrics panel hides least of the price line. Bottom right comes first
+        // If the panel was dragged, the same place in the picture. Otherwise the
+        // corner of the plot where the Model Metrics panel hides least of the price line. Bottom right comes first
         // because the plot is usually empty there, below the bands.
         function getSnapshotPanelSpot(panelWidth, panelHeight) {
             const { left, right, top, bottom } = chart.chartArea;
             const gap = 12;
+            const labels = 52; // room for the price labels on the right
+            if (modelPanelSpot) {
+                const wrapper = modelPanel.parentElement;
+                const share = (pos, room) => room > 0 ? Math.min(1, pos / room) : 0;
+                return [
+                    left + gap + share(modelPanel.offsetLeft, wrapper.clientWidth - modelPanel.offsetWidth) * (right - left - gap * 2 - panelWidth),
+                    top + gap + share(modelPanel.offsetTop, wrapper.clientHeight - modelPanel.offsetHeight) * (bottom - top - gap * 2 - panelHeight)
+                ];
+            }
             const spots = [
-                [right - gap - panelWidth, bottom - gap - panelHeight],
+                [right - labels - panelWidth, bottom - gap - panelHeight],
                 [left + gap, top + gap],
                 [left + gap, bottom - gap - panelHeight],
-                [right - gap - panelWidth, top + gap]
+                [right - labels - panelWidth, top + gap]
             ];
             const points = chart.getDatasetMeta(5).data;
             const hidden = ([x, y]) => points.filter(p => p.x > x - 8 && p.x < x + panelWidth + 8 && p.y > y - 8 && p.y < y + panelHeight + 8).length;
@@ -2045,11 +2144,39 @@
         function toVal(v) { return xAxisIsLinear() ? v : Math.log10(v); }
         function fromVal(v) { return xAxisIsLinear() ? v : Math.pow(10, v); }
 
+        // Closest zoom: 30 days on the linear scale, about 5 weeks of recent data on the log scale
+        function minXRange() { return xAxisIsLinear() ? 30 : 0.008; }
+
+        // The x-range on screen, or the one about to be drawn, so quick events in one frame add up
+        function currentXRange() {
+            return pendingXRange || { min: toVal(chart.options.scales.x.min), max: toVal(chart.options.scales.x.max) };
+        }
+
+        // Hold a zoom at its limits, so the chart does not slide sideways once it can go no further
+        function limitXSpan(span) {
+            return Math.min(Math.max(span, minXRange()), toVal(originalExtendedMaxDay) - toVal(originalExtendedMinDay));
+        }
+
+        function currentYRange() {
+            return manualYRange || { min: Math.log10(chart.options.scales.y.min), max: Math.log10(chart.options.scales.y.max) };
+        }
+
+        // Take the price axis off automatic. The middle of the view always stays within the price history.
+        function requestYRange(minVal, maxVal) {
+            const span = Math.min(Math.max(maxVal - minVal, 0.02), 6);
+            let low = Infinity, high = 0;
+            for (const p of priceData) { if (p.y < low) low = p.y; if (p.y > high) high = p.y; }
+            const middle = Math.min(Math.max((minVal + maxVal) / 2, Math.log10(low)), Math.log10(high));
+            manualYRange = { min: middle - span / 2, max: middle + span / 2 };
+            const x = currentXRange();
+            requestXRange(x.min, x.max);
+        }
+
         // Clamp a requested x-range to the data bounds and min/max zoom span
         function clampXRange(minVal, maxVal) {
             const oMin = toVal(originalExtendedMinDay);
             const oMax = toVal(originalExtendedMaxDay);
-            const minRange = xAxisIsLinear() ? 30 : 0.1;
+            const minRange = minXRange();
             const maxRange = oMax - oMin;
 
             let range = maxVal - minVal;
@@ -2080,9 +2207,31 @@
             pendingXRange = null;
             refitYAxis();
             chart.update('none');
+            updateAutoButton();
+        }
+
+        function updateAutoButton() {
+            const { min, max } = currentXRange();
+            const near = (a, b) => Math.abs(a - b) < 1e-6;
+            const isAuto = !manualYRange && near(min, toVal(originalExtendedMinDay)) && near(max, toVal(originalExtendedMaxDay));
+            document.getElementById('autoBtn').classList.toggle('hidden', isAuto);
+        }
+
+        // Double-click or double-tap: on an axis it resets that axis, on the chart it resets both
+        function resetZone(zone) {
+            if (!chart) return;
+            if (zone !== 'price') { if (zone === 'chart') manualYRange = null; resetXAxis(); return; }
+            manualYRange = null;
+            const x = currentXRange();
+            requestXRange(x.min, x.max);
         }
 
         function resetZoom() {
+            manualYRange = null;
+            resetXAxis();
+        }
+
+        function resetXAxis() {
             if (!chart) return;
             cancelInertia();
             requestXRange(toVal(originalExtendedMinDay), toVal(originalExtendedMaxDay));
@@ -2090,6 +2239,11 @@
 
         function refitYAxis() {
             if (!chart || !priceData || priceData.length === 0) return;
+            if (manualYRange) {
+                chart.options.scales.y.min = Math.pow(10, manualYRange.min);
+                chart.options.scales.y.max = Math.pow(10, manualYRange.max);
+                return;
+            }
 
             const xMin = chart.options.scales.x.min;
             const xMax = chart.options.scales.x.max;
@@ -2135,6 +2289,16 @@
             chart.options.scales.y.max = extendedMaxPrice;
         }
 
+        // Which part of the chart a point is over: the prices on the right, the dates below, or the chart itself
+        function zoneAt(point) {
+            const rect = chart.canvas.getBoundingClientRect();
+            const { right, bottom } = chart.chartArea;
+            if (point.clientY - rect.top > bottom) return 'time';
+            return point.clientX - rect.left > right - 48 ? 'price' : 'chart';
+        }
+
+        const ZONE_CURSORS = { price: 'ns-resize', time: 'ew-resize', chart: 'crosshair' };
+
         function handleWheelZoom(event) {
             if (!chart || !priceData || priceData.length === 0) return;
             event.preventDefault();
@@ -2142,59 +2306,110 @@
 
             const chartArea = chart.chartArea;
             if (!chartArea) return;
-
-            const rect = event.currentTarget.getBoundingClientRect();
-            let cursorX = event.clientX - rect.left;
-            if (cursorX < chartArea.left) cursorX = chartArea.left;
-            if (cursorX > chartArea.right) cursorX = chartArea.right;
-
-            const minVal = toVal(chart.options.scales.x.min);
-            const range = toVal(chart.options.scales.x.max) - minVal;
-
             const pixelWidth = chartArea.right - chartArea.left;
-            const cursorPct = pixelWidth > 0 ? (cursorX - chartArea.left) / pixelWidth : 0;
-            const valAtCursor = minVal + range * cursorPct;
+            if (pixelWidth <= 0) return;
 
-            // Exponential scaling by the actual wheel delta: a classic mouse notch
-            // (~±100) gives roughly the old 10% step, while trackpads (streams of
-            // small deltas) zoom smoothly instead of compounding 10% per event.
-            let delta = event.deltaY;
-            if (event.deltaMode === 1) delta *= 33;        // lines -> px
-            else if (event.deltaMode === 2) delta *= 400;  // pages -> px
-            const newRange = range * Math.exp(delta * 0.001);
+            const unit = event.deltaMode === 1 ? 33 : event.deltaMode === 2 ? 400 : 1; // lines or pages -> px
+            let delta = event.deltaY * unit;
+            let sideways = event.deltaX * unit;
+            if (event.shiftKey && !sideways) { sideways = delta; delta = 0; }
+            if (event.ctrlKey) delta *= 6; // a trackpad pinch arrives as ctrl + small wheel steps
 
-            const newMin = valAtCursor - newRange * cursorPct;
+            const { min, max } = currentXRange();
+            const range = max - min;
+
+            // Sideways swipe (or shift + wheel) moves through time
+            if (Math.abs(sideways) > Math.abs(delta)) {
+                const shift = sideways * range / pixelWidth;
+                requestXRange(min + shift, max + shift);
+                return;
+            }
+
+            // Over the prices, the wheel stretches the price axis about its middle
+            if (zoneAt(event) === 'price') {
+                const y = currentYRange();
+                const middle = (y.min + y.max) / 2;
+                const half = (y.max - y.min) / 2 * Math.exp(delta * 0.001);
+                requestYRange(middle - half, middle + half);
+                return;
+            }
+
+            // Otherwise zoom about the cursor. Exponential scaling by the actual wheel delta: a classic
+            // mouse notch (~100) gives roughly a 10% step, while trackpads zoom smoothly.
+            const cursorX = event.clientX - chart.canvas.getBoundingClientRect().left;
+            const cursorPct = Math.min(Math.max((cursorX - chartArea.left) / pixelWidth, 0), 1);
+            const newRange = limitXSpan(range * Math.exp(delta * 0.001));
+            const newMin = min + range * cursorPct - newRange * cursorPct;
             requestXRange(newMin, newMin + newRange);
         }
 
-        // Mouse Pan Logic (start-anchored: immune to drift from clamped frames)
-        function handlePanStart(event) {
-            if (!chart) return;
-            cancelInertia();
-            isPanning = true;
-            panStartX = event.clientX;
-            panStartMinVal = toVal(chart.options.scales.x.min);
-            panStartRangeVal = toVal(chart.options.scales.x.max) - panStartMinVal;
-            event.currentTarget.style.cursor = 'grabbing';
+        // Dragging: the chart pans, the prices stretch the price axis, the dates stretch the time axis.
+        // Start-anchored, so it is immune to drift from clamped frames. Shared by mouse and touch.
+        function beginDrag(point) {
+            const x = currentXRange();
+            panStartX = point.clientX;
+            panStartY = point.clientY;
+            panStartMinVal = x.min;
+            panStartRangeVal = x.max - x.min;
+            panStartYRange = currentYRange();
         }
 
-        function handlePanMove(event) {
-            if (!chart || !isPanning) return;
-
-            const chartArea = chart.chartArea;
-            if (!chartArea) return;
-            const pixelRange = chartArea.right - chartArea.left;
-            if (pixelRange <= 0) return;
-
-            const valPerPixel = panStartRangeVal / pixelRange;
-            const newMin = panStartMinVal - (event.clientX - panStartX) * valPerPixel;
+        // Moves the chart with the pointer and returns the new start of the x-range. Prices only move
+        // up and down once the price axis is off automatic.
+        function dragPan(point) {
+            const { left, right, top, bottom } = chart.chartArea;
+            if (manualYRange) {
+                const shift = (point.clientY - panStartY) * (panStartYRange.max - panStartYRange.min) / (bottom - top);
+                requestYRange(panStartYRange.min + shift, panStartYRange.max + shift);
+            }
+            const newMin = panStartMinVal - (point.clientX - panStartX) * panStartRangeVal / (right - left);
             requestXRange(newMin, newMin + panStartRangeVal);
+            return newMin;
         }
 
-        function handlePanEnd(event) {
-            if (!chart) return;
-            isPanning = false;
-            event.currentTarget.style.cursor = 'default';
+        // Up stretches the prices, down squeezes them
+        function dragPriceAxis(point) {
+            const middle = (panStartYRange.min + panStartYRange.max) / 2;
+            const half = (panStartYRange.max - panStartYRange.min) / 2 * Math.exp((point.clientY - panStartY) * 0.005);
+            requestYRange(middle - half, middle + half);
+        }
+
+        // Right stretches time, left squeezes it. The latest price stays put, or the right-hand edge
+        // when the latest price is off screen.
+        function dragTimeAxis(point) {
+            const latest = (toVal(priceData[priceData.length - 1].x) - panStartMinVal) / panStartRangeVal;
+            const pct = latest > 0 && latest < 1 ? latest : 1;
+            const range = limitXSpan(panStartRangeVal * Math.exp((panStartX - point.clientX) * 0.005));
+            const newMin = panStartMinVal + panStartRangeVal * pct - range * pct;
+            requestXRange(newMin, newMin + range);
+        }
+
+        function handleDragStart(event) {
+            if (!chart || event.button !== 0) return;
+            cancelInertia();
+            const zone = zoneAt(event);
+            dragMode = zone === 'chart' ? 'pan' : zone;
+            beginDrag(event);
+            if (dragMode === 'pan') chart.canvas.style.cursor = 'grabbing';
+        }
+
+        // On the window, so a drag carries on when the pointer leaves the chart
+        function handleDragMove(event) {
+            if (!chart || !dragMode) return;
+            if (!event.buttons) { handleDragEnd(event); return; }
+            if (dragMode === 'pan') dragPan(event);
+            else if (dragMode === 'price') dragPriceAxis(event);
+            else dragTimeAxis(event);
+        }
+
+        function handleDragEnd(event) {
+            if (!chart || !dragMode) return;
+            dragMode = null;
+            chart.canvas.style.cursor = ZONE_CURSORS[zoneAt(event)];
+        }
+
+        function handleHover(event) {
+            if (chart && !dragMode) chart.canvas.style.cursor = ZONE_CURSORS[zoneAt(event)];
         }
 
         // --- FLICK INERTIA (touch pan) ---
@@ -2253,10 +2468,8 @@
 
         function beginTouchPan(touch) {
             touchMode = 'pan';
-            panStartX = touch.clientX;
             touchStartY = touch.clientY;
-            panStartMinVal = toVal(chart.options.scales.x.min);
-            panStartRangeVal = toVal(chart.options.scales.x.max) - panStartMinVal;
+            beginDrag(touch);
             velocitySamples = [];
             trackVelocity(panStartMinVal);
         }
@@ -2269,6 +2482,8 @@
             if (e.touches.length === 1) {
                 touchMoved = false;
                 beginTouchPan(e.touches[0]);
+                const zone = zoneAt(e.touches[0]);
+                if (zone !== 'chart') touchMode = zone;
             } else if (e.touches.length >= 2) {
                 touchMode = 'pinch';
                 touchMoved = true; // a pinch is never a tap
@@ -2301,26 +2516,26 @@
                 if (pinchStartDist <= 0 || dist <= 0) return;
 
                 // Fingers apart -> smaller range (zoom in), anchored at the pinch midpoint
-                const newRange = pinchStartRange * (pinchStartDist / dist);
+                const newRange = limitXSpan(pinchStartRange * (pinchStartDist / dist));
                 const newMin = pinchAnchorVal - newRange * pinchAnchorPct;
                 requestXRange(newMin, newMin + newRange);
 
-            } else if (touchMode === 'pan' && e.touches.length === 1) {
+            } else if (touchMode !== 'pinch' && e.touches.length === 1) {
                 const touch = e.touches[0];
+                const firstMove = !touchMoved;
                 if (!touchMoved &&
                     (Math.abs(touch.clientX - panStartX) > 8 || Math.abs(touch.clientY - touchStartY) > 8)) {
                     touchMoved = true;
                 }
 
-                const chartArea = chart.chartArea;
-                if (!chartArea) return;
-                const pixelRange = chartArea.right - chartArea.left;
-                if (pixelRange <= 0) return;
-
-                const valPerPixel = panStartRangeVal / pixelRange;
-                const newMin = panStartMinVal - (touch.clientX - panStartX) * valPerPixel;
-                trackVelocity(newMin);
-                requestXRange(newMin, newMin + panStartRangeVal);
+                // Sideways from the prices is an ordinary pan, not a stretch
+                if (touchMode === 'price' && firstMove) {
+                    if (!touchMoved) return;
+                    if (Math.abs(touch.clientX - panStartX) > Math.abs(touch.clientY - touchStartY)) touchMode = 'pan';
+                }
+                if (touchMode === 'price') dragPriceAxis(touch);
+                else if (touchMode === 'time') dragTimeAxis(touch);
+                else trackVelocity(dragPan(touch));
             }
         }
 
@@ -2328,16 +2543,16 @@
             if (!chart) { touchMode = null; return; }
 
             if (e.touches.length === 0) {
-                if (touchMode === 'pan') {
+                if (touchMode) {
                     if (touchMoved) {
-                        startInertia();
+                        if (touchMode === 'pan') startInertia();
                     } else if (e.changedTouches.length > 0) {
                         // Tap: double-tap within 300ms / 30px resets the zoom
                         const t = e.changedTouches[0];
                         const now = performance.now();
                         if (now - lastTapTime < 300 &&
                             Math.abs(t.clientX - lastTapX) < 30 && Math.abs(t.clientY - lastTapY) < 30) {
-                            resetZoom();
+                            resetZone(zoneAt(t));
                             lastTapTime = 0;
                         } else {
                             lastTapTime = now;
@@ -2392,10 +2607,10 @@
             if (canvas) {
                 // Mouse Events
                 canvas.addEventListener('wheel', handleWheelZoom, { passive: false });
-                canvas.addEventListener('mousedown', handlePanStart);
-                canvas.addEventListener('mousemove', handlePanMove);
-                canvas.addEventListener('mouseup', handlePanEnd);
-                canvas.addEventListener('mouseleave', handlePanEnd);
+                canvas.addEventListener('mousedown', handleDragStart);
+                canvas.addEventListener('mousemove', handleHover);
+                window.addEventListener('mousemove', handleDragMove);
+                window.addEventListener('mouseup', handleDragEnd);
 
                 // Touch Events (Mobile)
                 canvas.addEventListener('touchstart', handleTouchStart, { passive: false });
@@ -2404,9 +2619,9 @@
                 canvas.addEventListener('touchcancel', handleTouchEnd);
 
                 // Double-click resets zoom (double-tap equivalent lives in handleTouchEnd)
-                canvas.addEventListener('dblclick', resetZoom);
+                canvas.addEventListener('dblclick', e => resetZone(zoneAt(e)));
 
-                canvas.style.cursor = 'default';
+                canvas.style.cursor = 'crosshair';
             }
 
             setTimeout(updateLayout, 150);
