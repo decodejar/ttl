@@ -156,7 +156,7 @@
 /* Light and dark: :where() keeps each rule as weak as the one it replaces, so hovers still win */
 .seg{background:#fff;border:1px solid #e5e7eb;border-radius:.5rem;display:inline-flex;gap:1px;padding:2px}.seg button{border-radius:.375rem;color:#6b7280;font-size:.75rem;font-weight:500;height:2rem;line-height:1;width:1.625rem}.seg button:hover{color:#111827}.seg button[aria-pressed=true]{background:#f3f4f6;color:#111827}.seg button:focus-visible{box-shadow:0 0 0 2px rgb(26 115 255 / 0.35);outline:none}
 .dark{color-scheme:dark}:where(.dark) .seg{background:#171717;border-color:#2e2e2e}:where(.dark) .seg button{color:#a3a3a3}:where(.dark) .seg button:hover{color:#fafafa}:where(.dark) .seg button[aria-pressed=true]{background:#303030;color:#fafafa}
-.seg-row{cursor:default}.seg button{height:1.375rem}.theme-switch button{align-items:center;display:inline-flex;justify-content:center;width:2rem}.theme-switch svg{height:.875rem;width:.875rem}.size-switch button,.linear-switch button{width:2.75rem}.offset-switch button{padding:0 .4375rem;width:auto}.seg button:disabled{opacity:.5}
+.seg-row{cursor:default}.seg button{height:1.375rem}.theme-switch button{align-items:center;display:inline-flex;justify-content:center;width:2rem}.theme-switch svg{height:.875rem;width:.875rem}.size-switch button,.linear-switch button{width:2.75rem}.view-switch button{padding:0 .5rem;width:auto}.zone-short{display:none}@media (max-width:1023px){.zone-short{display:inline}.zone-long{display:none}}.offset-switch button{padding:0 .4375rem;width:auto}.seg button:disabled{opacity:.5}
 .dark .tb-wordmark.wordmark-light,.tb-wordmark.wordmark-dark{display:none}@media (min-width:1024px){.dark .tb-wordmark.wordmark-dark{display:block}}
 :where(.dark) body{background-color:#0a0a0a}:where(.dark) body:has(#mainContainer:fullscreen){background:#0a0a0a}:where(.dark) #mainContainer:fullscreen,:where(.dark) #mainContainer.fake-fullscreen{background:#0a0a0a}
 :where(.dark) .bg-neutral-50{background-color:#0a0a0a}:where(.dark) .bg-neutral-50\/80{background-color:rgba(10,10,10,.8)}:where(.dark) .bg-neutral-50\/95{background-color:rgba(10,10,10,.95)}:where(.dark) .bg-slate-50{background-color:#111}:where(.dark) .bg-slate-800{background-color:#262626}
@@ -236,6 +236,12 @@
                         <div class="seg size-switch" role="group" aria-label="Screenshot size">
                             <button type="button" value="large" aria-pressed="true" title="Landscape, for desktop screens">Large</button>
                             <button type="button" value="small" aria-pressed="false" title="Portrait, for phones">Small</button>
+                        </div>
+                    </div>
+                    <div class="set-row seg-row"><span>Chart</span>
+                        <div class="seg view-switch" role="group" aria-label="Chart">
+                            <button type="button" value="price" aria-pressed="true" title="The price of TAO">Price</button>
+                            <button type="button" value="distance" aria-pressed="false" title="How far the price is above or below the trend">Distance</button>
                         </div>
                     </div>
                     <div class="set-row seg-row"><span>Log-Linear</span>
@@ -475,6 +481,8 @@
         const bandsSection = document.getElementById('bandsSection');
         const linearButtons = document.querySelectorAll('.linear-switch button');
         let linearTime = false;
+        const viewButtons = document.querySelectorAll('.view-switch button');
+        let distanceView = false; // draws the price as a distance from the trend, which lies flat at 0%
         const offsetButtons = document.querySelectorAll('.offset-switch button');
         const legendCheckbox = document.getElementById('legendCheckbox');
         const metricsCheckbox = document.getElementById('metricsCheckbox');
@@ -659,12 +667,34 @@
         };
         Chart.register(watermarkPlugin);
 
+        // The distance view in words: 0.46 of the trend is -54%
+        function formatDistance(ratio) {
+            const pct = (ratio - 1) * 100;
+            const rounded = Math.abs(pct) < 10 && Math.abs(pct - Math.round(pct)) > 0.05 ? pct.toFixed(1) : String(Math.round(pct));
+            return `${pct > 0 && Number(rounded) !== 0 ? '+' : ''}${(Number(rounded) || 0).toLocaleString()}%`;
+        }
+
+        // Percentages for the axis: round steps when zoomed in, otherwise a set list that suits the log spacing
+        function distanceTicks(min, max) {
+            const decades = Math.log10(max / min);
+            if (decades > 0.7) {
+                const list = decades > 2.5 ? [0.01, 0.1, 1, 10, 100, 1000] : [0.01, 0.02, 0.05, 0.1, 0.25, 0.5, 1, 2, 3, 5, 10, 20, 50, 100];
+                return list.filter(v => v >= min && v <= max).map(value => ({ value }));
+            }
+            const raw = (max - min) / 6;
+            const size = Math.pow(10, Math.floor(Math.log10(raw)));
+            const step = [1, 2, 5, 10].find(n => raw <= n * size) * size;
+            const ticks = [];
+            for (let n = Math.ceil((min - 1) / step); 1 + n * step <= max; n++) ticks.push({ value: 1 + n * step });
+            return ticks;
+        }
+
         // The Legend switch writes each line's name along the line itself, on the right where there is no price
         // history. Zoomed or moved, a name slides left to where its line is in view.
         const lineNamesPlugin = {
             id: 'lineNames',
             afterDatasetsDraw: chart => {
-                const { slope, p1Intercept, p20Intercept, medianIntercept, p80Intercept, p99Intercept } = activeModelParams;
+                const { viewSlope, viewShift, p1Intercept, p20Intercept, medianIntercept, p80Intercept, p99Intercept } = activeModelParams;
                 if (!legendCheckbox.checked || p1Intercept === undefined) return;
                 const { ctx, chartArea: { left, right, top, bottom }, scales: { x: xAxis, y: yAxis } } = chart;
                 const word = right - left < 480 ? '' : ' Percentile'; // on phones just the number, which clears the metrics box
@@ -680,7 +710,7 @@
                     if (!chart.isDatasetVisible(6 + i) && !chart.isDatasetVisible(11 + i)) return; // the same line, plain or with bands
                     const text = rank + word;
                     const half = ctx.measureText(text).width / 2;
-                    const lineY = px => yAxis.getPixelForValue(Math.pow(10, slope * Math.log10(xAxis.getValueForPixel(px)) + intercept));
+                    const lineY = px => yAxis.getPixelForValue(Math.pow(10, viewSlope * Math.log10(xAxis.getValueForPixel(px)) + intercept - viewShift));
                     for (let px = right - 56 - half; px > left + half; px -= 4) { // 56 clears the price figures
                         const start = lineY(px - half), end = lineY(px + half);
                         if (!(Math.min(start, end) > top + 20 && Math.max(start, end) < bottom)) continue;
@@ -911,7 +941,14 @@
             lastPriceDiv.innerHTML = `Price: <span>$${lastBaseDataPoint.y.toFixed(2)}</span>`;
             lastPriceDiv.classList.remove('hidden');
 
-            const chartPrices = priceData.map(p => p.y);
+            // What the chart draws (v): the price, or in the distance view the price divided by the trend, so 1 is on the trend.
+            // Dividing by the trend takes viewShift off every line and leaves them flat.
+            const viewSlope = distanceView ? 0 : slope;
+            const viewShift = distanceView ? meanIntercept + getPercentile(calculateResiduals(priceData, slope, meanIntercept), 50) : 0;
+            priceData.forEach(p => { p.v = distanceView ? p.y / Math.pow(10, slope * Math.log10(p.x) + viewShift) : p.y; });
+            Object.assign(activeModelParams, { viewSlope, viewShift });
+
+            const chartPrices = priceData.map(p => p.v);
             const minPrice = Math.min(...chartPrices);
             const maxPrice = Math.max(...chartPrices);
 
@@ -952,7 +989,7 @@
             const logMaxPrice = Math.log10(maxPrice);
             const logPriceRange = logMaxPrice - logMinPrice;
             const extendedMinPrice = logPriceRange > 0 ? Math.pow(10, logMinPrice - logPriceRange * Y_AXIS_BOTTOM_PADDING) : minPrice * 0.9;
-            const extendedMaxPrice = logPriceRange > 0 ? Math.pow(10, logMaxPrice + logPriceRange * Y_AXIS_TOP_PADDING_MAX) : maxPrice * 1.4;
+            const extendedMaxPrice = logPriceRange > 0 ? Math.pow(10, logMaxPrice + logPriceRange * (distanceView ? Y_AXIS_TOP_PADDING_MIN : Y_AXIS_TOP_PADDING_MAX)) : maxPrice * 1.4;
 
             const lastModelDataPoint = priceData[priceData.length - 1];
             const sortedResiduals = calculateResiduals(priceData, slope, meanIntercept);
@@ -975,7 +1012,14 @@
             else if (lastResidual > p20Residual) { priceZone = "Lower band"; priceZoneColor = "bg-green-500"; }
             else { priceZone = "Lowest band"; priceZoneColor = "bg-blue-400"; }
 
-            priceZoneDiv.innerHTML = `<span class="status-dot ${priceZoneColor}"></span><span class="font-medium font-sans text-slate-600">${priceZone}</span>`;
+            let zoneText = priceZone;
+            if (distanceView) {
+                const latest = formatDistance(lastModelDataPoint.v);
+                const size = latest.replace(/^[+-]/, "");
+                const words = size === "0%" ? "On trend" : `${size} ${lastModelDataPoint.v > 1 ? "above" : "below"} trend`;
+                zoneText = `<span class="zone-long">${words}</span><span class="zone-short" title="${words}">${latest}</span>`;
+            }
+            priceZoneDiv.innerHTML = `<span class="status-dot ${priceZoneColor}"></span><span class="font-medium font-sans text-slate-600">${zoneText}</span>`;
             priceZoneDiv.classList.remove('hidden');
 
             const medianIntercept = meanIntercept + medianResidual;
@@ -1018,8 +1062,8 @@
                  if (!isLinearTime) {
                      // Log mode: Just 2 points form a straight line
                      return [
-                         { x: startIndex, y: Math.pow(10, slope * Math.log10(safeStartIndex) + intercept) },
-                         { x: endIndex, y: Math.pow(10, slope * Math.log10(safeEndIndex) + intercept) }
+                         { x: startIndex, y: Math.pow(10, viewSlope * Math.log10(safeStartIndex) + intercept - viewShift) },
+                         { x: endIndex, y: Math.pow(10, viewSlope * Math.log10(safeEndIndex) + intercept - viewShift) }
                      ];
                  } else {
                      // Linear mode: Needs many points to form a curve
@@ -1030,7 +1074,7 @@
 
                      for (let i = 0; i <= steps; i++) {
                          const currentX = safeStartIndex + (stepSize * i);
-                         const y = Math.pow(10, slope * Math.log10(currentX) + intercept);
+                         const y = Math.pow(10, viewSlope * Math.log10(currentX) + intercept - viewShift);
                          points.push({x: currentX, y: y});
                      }
                      return points;
@@ -1043,7 +1087,7 @@
             const p20LineData = calculateLinePoints(p20Intercept);
             const p80LineData = calculateLinePoints(p80Intercept);
 
-            const chartPriceDataPoints = priceData.map(p => ({ x: p.x, y: p.y }));
+            const chartPriceDataPoints = priceData.map(p => ({ x: p.x, y: p.v }));
 
             loader.style.display = 'none';
 
@@ -1142,6 +1186,7 @@
             };
 
             function yAxisAfterBuildTicks(axis) {
+                if (distanceView) { axis.ticks = distanceTicks(axis.min, axis.max); return; }
                 const newTicks = [];
                 const min = axis.min;
                 const max = axis.max;
@@ -1395,6 +1440,7 @@
                                    color: () => ink().text, font: { family: "'Inter', sans-serif", size: 10 },
                                    callback: function(value, index, ticks) {
                                        if (value <= 0) return '';
+                                       if (distanceView) return formatDistance(value);
                                        const logVal = Math.log10(value);
                                        const isPowerOfTen = Math.abs(logVal - Math.round(logVal)) < 1e-9;
                                        // Decades currently in view. When zoomed in, a range may contain no power
@@ -1418,6 +1464,7 @@
                                    color: function(context) {
                                        const value = context.tick.value;
                                        if (value <= 0) return ink().grid;
+                                       if (distanceView) return Math.abs(value - 1) < 1e-9 ? ink().gridStrong : ink().grid;
                                        const logVal = Math.log10(value);
                                        if (Math.abs(logVal - Math.round(logVal)) < 1e-9) {
                                            return ink().gridStrong;
@@ -1642,6 +1689,16 @@
                 return;
             }
 
+            if (sel) sel.style.display = distanceView ? 'none' : '';
+            if (distanceView) {
+                const from = intercept => formatDistance(Math.pow(10, intercept - medianIntercept));
+                bubbleEl.textContent = `${from(p80Intercept)} to ${from(p99Intercept)}`;
+                expensiveEl.textContent = `0% to ${from(p80Intercept)}`;
+                valueEl.textContent = `${from(p20Intercept)} to 0%`;
+                discountEl.textContent = `${from(p1Intercept)} to ${from(p20Intercept)}`;
+                return;
+            }
+
             const logX = Math.log10(xVal);
             const priceAt = (intercept) => Math.pow(10, slope * logX + intercept);
             const p1 = priceAt(p1Intercept), p20 = priceAt(p20Intercept), p50 = priceAt(medianIntercept), p80 = priceAt(p80Intercept), p99 = priceAt(p99Intercept);
@@ -1836,7 +1893,7 @@
             const value = point ? point.y : trend;
 
             const x = chart.scales.x.getPixelForValue(day + activeDayOffset);
-            const y = chart.scales.y.getPixelForValue(value);
+            const y = chart.scales.y.getPixelForValue(distanceView ? value / trend : value);
             const card = document.getElementById('readout');
             const line = document.getElementById('readoutLine');
             const dot = document.getElementById('readoutDot');
@@ -1845,7 +1902,8 @@
                 const [name, color] = residual > p80Intercept ? ['Highest band', 'bg-red-500']
                     : residual > medianIntercept ? ['Upper band', 'bg-yellow-400']
                     : residual > p20Intercept ? ['Lower band', 'bg-green-500'] : ['Lowest band', 'bg-blue-400'];
-                card.innerHTML = `${date}<b>$${value.toFixed(2)}</b><span class="status-dot ${color}"></span>${name}`;
+                const figure = distanceView ? `${formatDistance(value / trend)}</b>$${value.toFixed(2)}<br>` : `$${value.toFixed(2)}</b>`;
+                card.innerHTML = `${date}<b>${figure}<span class="status-dot ${color}"></span>${name}`;
             } else {
                 card.innerHTML = `${date}<b>$${value.toFixed(2)}</b>Model trend`;
             }
@@ -1885,7 +1943,7 @@
         });
 
         // Header for the copied picture: the chart name, then the latest price and date. Drawn in CSS pixels.
-        function drawSnapshotHeader(ctx, height, pad) {
+        function drawSnapshotHeader(ctx, width, height, pad) {
             const baseline = height / 2 + 8.75;
             let x = pad;
             ctx.save();
@@ -1904,6 +1962,13 @@
                 ctx.fillText(price.textContent, x, baseline);
                 x += ctx.measureText(price.textContent).width + 14;
                 ctx.fillStyle = ink().text;
+                if (distanceView) {
+                    const long = priceZoneDiv.querySelector('.zone-long').textContent;
+                    const fits = x + ctx.measureText(long + date.textContent).width + 14 + pad <= width;
+                    const text = fits ? long : priceZoneDiv.querySelector('.zone-short').textContent;
+                    ctx.fillText(text, x, baseline);
+                    x += ctx.measureText(text).width + 14;
+                }
                 ctx.fillText(date.textContent, x, baseline);
             }
             ctx.restore();
@@ -1999,7 +2064,7 @@
 
                     tempCtx.save();
                     tempCtx.scale(scale, scale);
-                    drawSnapshotHeader(tempCtx, headerHeight, pad);
+                    drawSnapshotHeader(tempCtx, frameWidth, headerHeight, pad);
                     drawSnapshotBrand(tempCtx, frameHeight - footerHeight / 2 - 2, pad);
                     tempCtx.fillStyle = ink().border;
                     tempCtx.fillRect(0, headerHeight, frameWidth, 1);
@@ -2168,7 +2233,7 @@
         function requestYRange(minVal, maxVal) {
             const span = Math.min(Math.max(maxVal - minVal, 0.02), 6);
             let low = Infinity, high = 0;
-            for (const p of priceData) { if (p.y < low) low = p.y; if (p.y > high) high = p.y; }
+            for (const p of priceData) { if (p.v < low) low = p.v; if (p.v > high) high = p.v; }
             const middle = Math.min(Math.max((minVal + maxVal) / 2, Math.log10(low)), Math.log10(high));
             manualYRange = { min: middle - span / 2, max: middle + span / 2 };
             const x = currentXRange();
@@ -2257,8 +2322,8 @@
             for (let i = 0; i < priceData.length; i++) {
                 const p = priceData[i];
                 if (p.x < xMin || p.x > xMax) continue;
-                if (p.y < minPrice) minPrice = p.y;
-                if (p.y > maxPrice) maxPrice = p.y;
+                if (p.v < minPrice) minPrice = p.v;
+                if (p.v > maxPrice) maxPrice = p.v;
                 visible++;
             }
             if (visible < 2) return;
@@ -2276,7 +2341,7 @@
             if (zoomRatio > 1.0) zoomRatio = 1.0;
             if (zoomRatio < 0.0) zoomRatio = 0.0;
 
-            const dynamicTopPadding = Y_AXIS_TOP_PADDING_MIN + (Y_AXIS_TOP_PADDING_MAX - Y_AXIS_TOP_PADDING_MIN) * zoomRatio;
+            const dynamicTopPadding = Y_AXIS_TOP_PADDING_MIN + (distanceView ? 0 : Y_AXIS_TOP_PADDING_MAX - Y_AXIS_TOP_PADDING_MIN) * zoomRatio;
             const bottomPadding = Y_AXIS_BOTTOM_PADDING;
 
             let extendedMinPrice, extendedMaxPrice;
@@ -2591,6 +2656,16 @@
                 currentOffsetMode = button.value;
                 offsetButtons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
                 createOrUpdateChart();
+            }));
+            viewButtons.forEach(button => button.addEventListener('click', () => {
+                if (!chart || distanceView === (button.value === 'distance')) return;
+                const { min, max } = currentXRange();
+                const zoomed = Math.abs(min - toVal(originalExtendedMinDay)) > 1e-6 || Math.abs(max - toVal(originalExtendedMaxDay)) > 1e-6;
+                distanceView = !distanceView;
+                viewButtons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+                hideReadout();
+                createOrUpdateChart();
+                if (zoomed) requestXRange(min, max);
             }));
             const bandsDateSelect = document.getElementById('bandsDateSelect');
             if (bandsDateSelect) bandsDateSelect.addEventListener('change', updateBandLevels);
