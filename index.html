@@ -124,6 +124,8 @@
 /* Header title */
 .w-px{width:1px}@media (min-width:800px){.md\:text-base{font-size:1rem;line-height:1.5rem}}
 #modelPanel.metrics-off{display:none}
+/* The footer Disclaimer link glides down to the text and back, because the chart takes swipes and the wheel */
+#disclaimer{padding-bottom:1.5rem;scroll-margin-bottom:1rem}#disclaimerLink svg{display:inline-block;height:.625rem;margin-left:.1875rem;transition:transform .2s;width:.625rem}#disclaimerLink.is-down svg{transform:rotate(180deg)}@media (max-width:339px){#disclaimerLink svg{display:none}}@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 /* Slim layout */
 #mainContainer{flex:none;height:calc(100vh - 2.5rem);height:calc(100dvh - 2.5rem);min-height:420px}
 #topBar{align-items:center;background:#fafafa;border-bottom:1px solid #e5e7eb;column-gap:.75rem;display:flex;flex-wrap:wrap;padding:.5rem .75rem;position:relative;row-gap:.375rem;z-index:50}
@@ -401,13 +403,36 @@
     <footer class="bg-slate-50 border-t border-slate-200 px-4 sm:px-6 py-2 pt-3 md:py-3 md:pt-4 space-y-1 w-full">
         <div class="flex flex-wrap gap-x-3 gap-y-1 text-xs text-slate-500">
             <span class="flex gap-3 font-medium text-slate-700">
-                <a href="https://decodejar.com/disclaimer" target="_blank" rel="noopener noreferrer" class="underline hover:text-brand-blue transition-colors">Disclaimer</a>
+                <a id="disclaimerLink" href="#disclaimer" class="hover:text-brand-blue transition-colors"><span class="underline">Disclaimer</span><svg fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></a>
                 <a href="https://decodejar.com/privacy" target="_blank" rel="noopener noreferrer" class="underline hover:text-brand-blue transition-colors">Privacy</a>
             </span>
             <a href="https://www.coingecko.com/en/api/" target="_blank" rel="noopener noreferrer" class="whitespace-nowrap underline hover:text-brand-blue transition-colors">Powered by CoinGecko API</a>
         </div>
-        <p class="text-xs text-slate-500 leading-relaxed">Disclaimer: TAO Tensor Law is an experimental research and educational tool. It describes historical price behaviour against a statistical trend. It does not value any asset, predict any price or recommend any action. Nothing here is financial, investment, trading, legal or tax advice, and nothing here takes into account your objectives, financial situation or needs. Data comes from third parties and may be delayed, incomplete or wrong. The author may hold TAO. Markets are volatile and you could lose some or all of your money. Past performance does not guarantee future results.</p>
+        <div id="disclaimer" class="text-xs text-slate-500 leading-relaxed space-y-1">
+            <p>TAO Tensor Law is an experimental research and educational tool. It describes historical price behaviour against a statistical trend. It does not value any asset, predict any price or recommend any action. Nothing here is financial, investment, trading, legal or tax advice, and nothing here takes into account your objectives, financial situation or needs. Data comes from third parties and may be delayed, incomplete or wrong. The author may hold TAO. Markets are volatile and you could lose some or all of your money. Past performance does not guarantee future results.</p>
+            <p><a href="https://decodejar.com/disclaimer" target="_blank" rel="noopener noreferrer" class="font-medium text-slate-700 underline hover:text-brand-blue transition-colors">Full disclaimer</a></p>
+        </div>
     </footer>
+
+    <script>
+        // The Disclaimer link slides down to the text, then back up to the chart when it is already showing
+        (function () {
+            const link = document.getElementById('disclaimerLink');
+            const isDown = () => {
+                const room = document.documentElement.scrollHeight - window.innerHeight;
+                return room > 0 && window.scrollY > room / 2;
+            };
+            const mark = () => link.classList.toggle('is-down', isDown());
+            link.addEventListener('click', e => {
+                e.preventDefault();
+                if (isDown()) window.scrollTo(0, 0);
+                else document.getElementById('disclaimer').scrollIntoView({ block: 'end' });
+            });
+            window.addEventListener('scroll', mark, { passive: true });
+            window.addEventListener('resize', mark);
+            mark();
+        })();
+    </script>
 
 
     <script>
