@@ -128,7 +128,7 @@
 #mainContainer{flex:none;height:calc(100vh - 2.5rem);height:calc(100dvh - 2.5rem);min-height:420px}
 #topBar{align-items:center;background:#fafafa;border-bottom:1px solid #e5e7eb;column-gap:.75rem;display:flex;flex-wrap:wrap;padding:.5rem .75rem;position:relative;row-gap:.375rem;z-index:50}
 .tb-brand{align-items:center;display:flex;flex-shrink:0;gap:.625rem}.tb-wordmark,.tb-rule{display:none}.tb-rule{background:#d1d5db;height:1.25rem;width:1px}
-.tb-title{align-items:center;display:flex;gap:.5rem}.tb-title h1{color:#111827;font-size:1.0625rem;font-weight:701;letter-spacing:0;white-space:nowrap}
+.tb-title{display:flex;flex-direction:column}.tb-title h1{color:#111827;font-size:1.0625rem;font-weight:701;letter-spacing:0;line-height:1.1;white-space:nowrap}.tb-sub{color:#6b7280;font-size:.6875rem;font-weight:500;line-height:1.1;white-space:nowrap}
 #topStatusBar{align-items:center;color:#6b7280;display:flex;font-size:.8125rem;gap:.75rem;order:5;white-space:nowrap}#topStatusBar .hidden{display:none}#lastPriceDiv{font-size:0}#topStatusBar span{color:inherit;font-family:inherit;font-variant-numeric:tabular-nums;font-weight:500}#topStatusBar #lastPriceDiv span{color:#111827;font-size:.8125rem;margin:0}#priceZoneDiv,#dataStatusDiv{align-items:center;display:flex}#topStatusBar .status-dot{margin-right:.375rem}
 #dataStatusDiv:has(.bg-green-500:not(.animate-pulse)){display:none}
 .tb-switches{display:flex;gap:.25rem;margin-left:auto;order:6}.tb-switches .hidden{display:none}.tb-switches label{cursor:pointer;position:relative;-webkit-user-select:none;user-select:none}.tb-switches label>span{border:1px solid #e5e7eb;border-radius:.5rem;color:#6b7280;display:block;font-size:.8125rem;font-weight:500;line-height:1;padding:.4375rem .625rem;transition:color .15s,background-color .15s,border-color .15s}.tb-switches label:hover>span{color:#111827}.tb-switches input:checked+span{background:rgba(26,115,255,.08);border-color:rgba(26,115,255,.55);color:#111827}.tb-switches input:focus-visible+span{box-shadow:0 0 0 2px rgba(26,115,255,.35)}
@@ -145,12 +145,14 @@
 .notice-card{background:#fafafa;border:1px solid #e5e7eb;border-radius:.5rem;box-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);color:#6b7280;font-size:.875rem;line-height:1.625;max-height:100%;overflow-y:auto;padding:1.25rem 1.5rem;text-align:center;width:min(22rem,100%)}#rotateOverlay .notice-card{width:min(16rem,100%)}.notice-card h2{color:#111827;font-size:1rem;font-weight:700;letter-spacing:-.025em;line-height:1.5rem}.notice-card p{margin-top:.5rem}.notice-card svg{color:#6b7280;height:2rem;margin:0 auto .625rem;width:2rem}.notice-btn{border:1px solid #e5e7eb;border-radius:.5rem;color:#374151;font-size:.875rem;font-weight:500;line-height:1;margin-top:1rem;padding:.625rem 1rem;transition:color .15s,background-color .15s,border-color .15s}.notice-btn:hover{color:#1a73ff}.notice-btn:focus{outline:none}.notice-btn:focus-visible{box-shadow:0 0 0 2px rgba(26,115,255,.35)}.notice-main{background:rgba(26,115,255,.08);border-color:rgba(26,115,255,.55);color:#111827}#loader p{color:#6b7280;font-size:.875rem;font-weight:500}#loader .loader{border-width:2px;height:1.75rem;width:1.75rem}
 @media (min-width:768px){#topBar{flex-wrap:nowrap;padding:.5rem 1.25rem}.tb-rule{display:block}#topStatusBar{margin-left:.5rem;order:0}.tb-switches{order:0}.tb-tools{margin-left:0}.tb-title h1{font-size:1.125rem}#chartCard{padding:0 .75rem .375rem}}
 @media (min-width:768px) and (max-width:1023px){#topBar{column-gap:.5rem;padding:.5rem .75rem}.tb-tools button{margin-right:0;padding:.375rem}#topStatusBar{gap:.5rem;margin-left:0;position:relative;top:1.75px}.tb-switches{position:relative;top:1px}.tb-switches label>span{padding-bottom:6.25px;padding-top:7.75px}}
-@media (min-width:1024px){.tb-wordmark{display:block}.tb-title h1{font-size:1.5rem;line-height:1.75rem}#topStatusBar{font-size:.875rem;margin-left:1rem;position:relative;top:2.75px}.tb-title h1{position:relative;top:-.875px}.tb-wordmark{position:relative;top:-1px}.tb-switches{position:relative;top:1.5px}.tb-switches label>span{padding-bottom:5.75px;padding-top:8.25px}.tb-tools{top:1px}#topStatusBar #lastPriceDiv span,.tb-switches label>span{font-size:.875rem}}
-@media (min-width:1152px){#dataStatusDiv,#dataStatusDiv:has(.bg-green-500:not(.animate-pulse)){display:flex}#dataStatusDiv .bg-green-500{display:none}}
+@media (min-width:1024px){.tb-title{align-items:baseline;flex-direction:row;gap:.75rem}.tb-sub{display:none;font-size:.875rem;position:relative;top:-.875px}.tb-wordmark{display:block}.tb-title h1{font-size:1.5rem;line-height:1.75rem}#topStatusBar{font-size:.875rem;margin-left:1rem;position:relative;top:2.75px}.tb-title h1{position:relative;top:-.875px}.tb-wordmark{position:relative;top:-1px}.tb-switches{position:relative;top:1.5px}.tb-switches label>span{padding-bottom:5.75px;padding-top:8.25px}.tb-tools{top:1px}#topStatusBar #lastPriceDiv span,.tb-switches label>span{font-size:.875rem}}
+@media (min-width:1180px){.tb-sub{display:block}}
+@media (min-width:1180px) and (max-width:1365px){.tb-title{gap:.5rem}#topStatusBar{gap:.5rem;margin-left:.25rem}}
+@media (min-width:1440px){#dataStatusDiv,#dataStatusDiv:has(.bg-green-500:not(.animate-pulse)){display:flex}#dataStatusDiv .bg-green-500{display:none}}
 @media (min-width:480px) and (max-width:767px){#topStatusBar{flex:0 0 calc(100% - 18.5rem)}}
 @media (max-width:479px){#topStatusBar{font-size:.75rem;gap:.5rem}#topStatusBar #lastPriceDiv span{font-size:.75rem}.tb-switches label>span{font-size:.75rem;padding:.4375rem .4375rem}.tb-switches{gap:.1875rem}#topBar{column-gap:.5rem}}
 @media (max-width:389px){#topStatusBar{font-size:.6875rem;gap:.375rem}#topStatusBar #lastPriceDiv span{font-size:.6875rem}#topStatusBar .status-dot{margin-right:.25rem}.tb-switches label>span{font-size:.6875rem;padding:.4375rem .3125rem}#topBar{column-gap:.375rem}}
-#mainContainer.mobile-fullscreen-landscape #topBar{column-gap:.5rem;flex-wrap:nowrap;height:2.5rem!important;padding:0 .75rem}#mainContainer.mobile-fullscreen-landscape .tb-switches,#mainContainer.mobile-fullscreen-landscape #topStatusBar{order:0}#mainContainer.mobile-fullscreen-landscape #topStatusBar{padding:0!important}#mainContainer.mobile-fullscreen-landscape .tb-tools{margin-left:0}#mainContainer.mobile-fullscreen-landscape .tb-rule{display:none}#mainContainer.mobile-fullscreen-landscape #topStatusBar{flex:none;margin-left:.25rem;position:relative;top:1.75px}#mainContainer.mobile-fullscreen-landscape #topStatusBar *{font-size:.8125rem!important}#mainContainer.mobile-fullscreen-landscape #topStatusBar #lastPriceDiv:not(.hidden){display:flex}#mainContainer.mobile-fullscreen-landscape #topStatusBar #lastPriceDiv{font-size:0!important}#mainContainer.mobile-fullscreen-landscape .tb-switches{position:relative;top:1px}#mainContainer.mobile-fullscreen-landscape .tb-switches label>span{font-size:.8125rem;padding:7.75px .625rem 6.25px}#mainContainer.mobile-fullscreen-landscape .tb-title h1{line-height:1.75rem;top:0}
+#mainContainer.mobile-fullscreen-landscape #topBar{column-gap:.5rem;flex-wrap:nowrap;height:2.5rem!important;padding:0 .75rem}#mainContainer.mobile-fullscreen-landscape .tb-switches,#mainContainer.mobile-fullscreen-landscape #topStatusBar{order:0}#mainContainer.mobile-fullscreen-landscape #topStatusBar{padding:0!important}#mainContainer.mobile-fullscreen-landscape .tb-tools{margin-left:0}#mainContainer.mobile-fullscreen-landscape .tb-rule{display:none}#mainContainer.mobile-fullscreen-landscape #topStatusBar{flex:none;margin-left:.25rem;position:relative;top:1.75px}#mainContainer.mobile-fullscreen-landscape #topStatusBar *{font-size:.8125rem!important}#mainContainer.mobile-fullscreen-landscape #topStatusBar #lastPriceDiv:not(.hidden){display:flex}#mainContainer.mobile-fullscreen-landscape #topStatusBar #lastPriceDiv{font-size:0!important}#mainContainer.mobile-fullscreen-landscape .tb-switches{position:relative;top:1px}#mainContainer.mobile-fullscreen-landscape .tb-switches label>span{font-size:.8125rem;padding:7.75px .625rem 6.25px}#mainContainer.mobile-fullscreen-landscape .tb-title h1{top:0}
 @media (max-width:767px){#mainContainer.mobile-fullscreen-landscape #topBar{column-gap:.375rem}#mainContainer.mobile-fullscreen-landscape header h1{font-size:1rem!important}#mainContainer.mobile-fullscreen-landscape #topStatusBar{gap:.5rem;top:1.25px}#mainContainer.mobile-fullscreen-landscape #topStatusBar *,#mainContainer.mobile-fullscreen-landscape .tb-switches label>span{font-size:.75rem!important}#mainContainer.mobile-fullscreen-landscape .tb-switches label>span{padding:7px .375rem}#mainContainer.mobile-fullscreen-landscape .tb-tools button{margin-right:0;padding:.25rem}}
 @media (max-width:599px){#mainContainer.mobile-fullscreen-landscape #priceZoneDiv{display:none}}
 /* Light and dark: :where() keeps each rule as weak as the one it replaces, so hovers still win */
@@ -161,7 +163,7 @@
 :where(.dark) body{background-color:#0a0a0a}:where(.dark) body:has(#mainContainer:fullscreen){background:#0a0a0a}:where(.dark) #mainContainer:fullscreen,:where(.dark) #mainContainer.fake-fullscreen{background:#0a0a0a}
 :where(.dark) .bg-neutral-50{background-color:#0a0a0a}:where(.dark) .bg-neutral-50\/80{background-color:rgba(10,10,10,.8)}:where(.dark) .bg-neutral-50\/95{background-color:rgba(10,10,10,.95)}:where(.dark) .bg-slate-50{background-color:#111}:where(.dark) .bg-slate-800{background-color:#262626}
 :where(.dark) .text-slate-800{color:#fafafa}:where(.dark) .text-slate-700{color:#d4d4d4}:where(.dark) .text-slate-600{color:#d4d4d4}:where(.dark) .text-slate-500{color:#a3a3a3}:where(.dark) .text-slate-400{color:#8f8f8f}:where(.dark) .border-slate-200{border-color:#2e2e2e}:where(.dark) .border-slate-300{border-color:#454545}:where(.dark) .hover\:bg-slate-50:hover,:where(.dark) .hover\:bg-slate-100:hover{background-color:#1f1f1f}
-:where(.dark) .status-dot{box-shadow:none}:where(.dark) #topBar{background:#0a0a0a;border-color:#262626}:where(.dark) .tb-rule{background:#404040}:where(.dark) .tb-title h1,:where(.dark) #topStatusBar #lastPriceDiv span{color:#fafafa}:where(.dark) #topStatusBar{color:#a3a3a3}
+:where(.dark) .status-dot{box-shadow:none}:where(.dark) #topBar{background:#0a0a0a;border-color:#262626}:where(.dark) .tb-rule{background:#404040}:where(.dark) .tb-title h1,:where(.dark) #topStatusBar #lastPriceDiv span{color:#fafafa}:where(.dark) #topStatusBar,:where(.dark) .tb-sub{color:#a3a3a3}
 :where(.dark) .tb-switches label>span{border-color:#2e2e2e;color:#a3a3a3}:where(.dark) .tb-switches label:hover>span{color:#fafafa}:where(.dark) .tb-switches input:checked+span{background:rgba(26,115,255,.18);border-color:rgba(26,115,255,.7);color:#fafafa}
 :where(.dark) #aboutPanel h2,:where(.dark) .notice-card h2{color:#fafafa}:where(.dark) .notice-card{background:#171717;border-color:#2e2e2e;color:#a3a3a3}:where(.dark) .notice-card svg,:where(.dark) #loader p{color:#a3a3a3}:where(.dark) .notice-btn{border-color:#454545;color:#d4d4d4}:where(.dark) .notice-btn:hover{color:#1a73ff}:where(.dark) .notice-main{background:rgba(26,115,255,.18);border-color:rgba(26,115,255,.7);color:#fafafa}:where(.dark) #settingsMenu,:where(.dark) #aboutPanel,:where(.dark) #modelPanel,:where(.dark) #readout,:where(.dark) #autoBtn{background:#171717;border-color:#2e2e2e}:where(.dark) #settingsMenu,:where(.dark) #aboutPanel,:where(.dark) #modelPanel{color:#a3a3a3}:where(.dark) #autoBtn{color:#d4d4d4}:where(.dark) .set-values>div>span:last-child{color:#fafafa}:where(.dark) #autoBtn:hover{color:#1a73ff}:where(.dark) .set-values{border-color:#2e2e2e}
 :where(.dark) #modelPanelHeader{color:#fafafa}:where(.dark) #modelPanelBody h3{border-color:#2e2e2e;color:#fafafa}:where(.dark) #bandsDateSelect{background:#171717;border-color:#2e2e2e;color:#d4d4d4}:where(.dark) #bandsData>div span:first-child,:where(.dark) #projectionData>div span:first-child{color:#a3a3a3}:where(.dark) #bandsData>div span:last-child,:where(.dark) #projectionData>div span:last-child{color:#fafafa}
@@ -199,6 +201,7 @@
             <span class="tb-rule" aria-hidden="true"></span>
             <div class="tb-title">
                 <h1>TAO Tensor Law</h1>
+                <span class="tb-sub">Bittensor Price Model</span>
             </div>
             <div id="topStatusBar">
                 <div id="lastPriceDiv" class="hidden"></div>
@@ -1892,8 +1895,8 @@
         });
 
         // Header for the copied picture: the brand, the chart name, then the latest price and date, as in the page's top bar. Drawn in CSS pixels.
-        function drawSnapshotHeader(ctx, height, pad) {
-            const baseline = height / 2 + 8.75;
+        function drawSnapshotHeader(ctx, height, pad, twoRows) {
+            let baseline = height / 2 + 8.75;
             let x = drawSnapshotBrand(ctx, height / 2, pad) + 14;
             ctx.save();
             ctx.fillStyle = ink().border;
@@ -1904,13 +1907,21 @@
             ctx.font = '701 24px Inter, sans-serif'; // the size and cut of the Decode wordmark
             ctx.fillStyle = ink().title;
             ctx.fillText('TAO Tensor Law', x, baseline);
-            x += ctx.measureText('TAO Tensor Law').width + 20;
+            x += ctx.measureText('TAO Tensor Law').width + 14;
+            ctx.font = '500 18px Inter, sans-serif';
+            ctx.fillStyle = ink().text;
+            ctx.fillText('Bittensor Price Model', x, baseline);
+            x += ctx.measureText('Bittensor Price Model').width + 28;
+            if (twoRows) { // the upright picture is too narrow for one row
+                x = pad;
+                baseline += 32;
+            }
 
             // Latest price and its date, read from the page's top bar so the two always agree
             const price = lastPriceDiv.querySelector('span');
             const date = dataStatusDiv.querySelector('.font-sans');
             if (price && date) {
-                ctx.font = '500 18px Inter, sans-serif';
+                ctx.fillStyle = ink().title;
                 ctx.fillText(price.textContent, x, baseline);
                 x += ctx.measureText(price.textContent).width + 14;
                 ctx.fillStyle = ink().text;
@@ -1998,7 +2009,8 @@
                     const [frameWidth, frameHeight] = SNAPSHOT_SIZES[size];
                     const pad = 24;
                     const padRight = 12; // the same small gap as on the page
-                    const headerHeight = 64;
+                    const rowHeight = 64;
+                    const headerHeight = size === 'small' ? rowHeight + 28 : rowHeight;
                     const footerHeight = 14; // a little room under the dates
 
                     const tempCanvas = document.createElement('canvas');
@@ -2013,7 +2025,7 @@
 
                     tempCtx.save();
                     tempCtx.scale(scale, scale);
-                    drawSnapshotHeader(tempCtx, headerHeight, pad);
+                    drawSnapshotHeader(tempCtx, rowHeight, pad, size === 'small');
                     tempCtx.fillStyle = ink().border;
                     tempCtx.fillRect(0, headerHeight, frameWidth, 1);
                     tempCtx.restore();
