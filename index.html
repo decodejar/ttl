@@ -179,7 +179,7 @@
 
     <!-- SEO text -->
     <div class="sr-only">
-        TAO Tensor Law is an experimental research tool. It compares TAO's price history with a trend, using one of two models. The bands show how far price has been from that trend. In the power law model, the trend is a logarithmic power-law regression over time (Price = C * (Time + Offset)^α). By default, time is counted from the launch of Bittensor's Nakamoto network in November 2021. The settings also offer the Finney launch in March 2023, or Auto, which picks the offset with the best fit. Extending the trend beyond the present shows only what the fitted line implies and is not a prediction of future price. The Bitcoin ratio model compares the current TAO/BTC ratio with its historical median. The bands are a description of past behaviour, not a valuation, a forecast or a signal to buy or sell. Created by the author of the Decode Newsletter (decodejar.com, x.com/decodejar).
+        TAO Tensor Law is an experimental research tool. It compares TAO's price history with a trend, using one of two models. The bands show how far price has been from that trend. In the power law model, the trend is a logarithmic power-law regression over time (Price = C * (Time + Offset)^α). By default, time is counted from the launch of Bittensor's Nakamoto network in November 2021. The settings also offer the Finney launch in March 2023, or Auto, which picks the offset with the best fit. Extending the trend beyond the present shows only what the fitted line implies and is not a prediction of future price. The Bitcoin ratio model compares the current TAO/BTC ratio with its 200-week median. The bands are a description of past behaviour, not a valuation, a forecast or a signal to buy or sell. Created by the author of the Decode Newsletter (decodejar.com, x.com/decodejar).
     </div>
 
     <!-- Main application container -->
@@ -228,7 +228,7 @@
                     <h2>About TAO Tensor Law</h2>
                     <p>TAO Tensor Law is an experimental research tool. It compares TAO's price history with a trend, using one of two models. The bands show how far price has been from that trend.</p>
                     <p>In the power law model, the trend is a logarithmic power-law regression over time (Price = C * (Time + Offset)^α). By default, time is counted from the launch of Bittensor's Nakamoto network in November 2021. The settings also offer the Finney launch in March 2023, or Auto, which picks the offset with the best fit. Extending the trend beyond the present shows only what the fitted line implies and is not a prediction of future price.</p>
-                    <p>The Bitcoin ratio model compares the current TAO/BTC ratio with its historical median.</p>
+                    <p>The Bitcoin ratio model compares the current TAO/BTC ratio with its 200-week median.</p>
                     <p>The bands are a description of past behaviour, not a valuation, a forecast or a signal to buy or sell. Created by the author of the Decode Newsletter (decodejar.com, x.com/decodejar).</p>
                 </div>
                 <!-- Settings Button -->
@@ -519,7 +519,7 @@
         const offsetButtons = document.querySelectorAll('.offset-switch button');
         const modelButtons = document.querySelectorAll('.model-switch button');
         let bitcoinLatest = 0; // time of the last Bitcoin price, 0 if there is none
-        let bitcoinModel = false; // false: power law over time, true: Bitcoin's price times the median TAO/BTC ratio
+        let bitcoinModel = false; // false: power law over time, true: Bitcoin's price times the 200-week median TAO/BTC ratio
         const legendCheckbox = document.getElementById('legendCheckbox');
         const metricsCheckbox = document.getElementById('metricsCheckbox');
 
@@ -947,7 +947,8 @@
             // Calculation - Filter out x <= 0 for valid chart data
             priceData = baseData.map(p => ({ ...p, x: p.dayIndex + activeDayOffset })).filter(p => p.x > 0);
 
-            const modelPoints = bitcoinModel ? priceData.map(p => ({ x: p.btc, y: p.y })) : priceData;
+            // The Bitcoin model uses the latest 200 weeks (1,400 days), so the oldest day drops out as each new one is added
+            const modelPoints = bitcoinModel ? priceData.slice(-1400).map(p => ({ x: p.btc, y: p.y })) : priceData;
             const regression = bitcoinModel ? averageRatio(modelPoints) : linearRegression(modelPoints);
             slope = regression.slope;
             meanIntercept = regression.intercept;
@@ -1070,7 +1071,7 @@
 
             calculateProjections(baseData, activeModelParams, projectionData);
 
-            growthExponentDiv.innerHTML = bitcoinModel ? `Median TAO/BTC<span>${Math.pow(10, medianIntercept).toFixed(5)}</span>` : `Exponent (α)<span>${slope.toFixed(3)}</span>`;
+            growthExponentDiv.innerHTML = bitcoinModel ? `200-week median<span>${Math.pow(10, medianIntercept).toFixed(5)}</span>` : `Exponent (α)<span>${slope.toFixed(3)}</span>`;
 
             let fitColorClass = "";
             if (rSquared >= 0.9) fitColorClass = "bg-blue-400";
