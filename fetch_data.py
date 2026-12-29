@@ -99,6 +99,12 @@ def fetch_and_save_data(coin_id, filename):
             timestamp_ms = entry[0]
             timestamp_sec = timestamp_ms // 1000
             price = entry[1]
+
+            # CoinGecko stamps each closing price at midnight, the start of the next day, so it
+            # belongs to the day before. Any other time is the live price, which is skipped.
+            if timestamp_sec % 86400 >= 300:
+                continue
+            timestamp_sec -= timestamp_sec % 86400 + 86400
             
             # Determine the date of this data point
             entry_date_str = datetime.fromtimestamp(timestamp_sec, tz=timezone.utc).strftime('%Y-%m-%d')

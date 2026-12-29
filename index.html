@@ -512,9 +512,9 @@
 
         // --- SECTION: CHART CONFIGURATION & CONSTANTS ---
 
-        // Days added so that day 1 is each network's first day. The price data starts on 3 March 2023.
-        const OFFSET_NAKAMOTO = 486; // 2 November 2021
-        const OFFSET_FINNEY = -17; // 20 March 2023, the date stamped on Finney's first block
+        // Days added so that day 1 is each network's first day. The price data starts on 2 March 2023.
+        const OFFSET_NAKAMOTO = 485; // 2 November 2021
+        const OFFSET_FINNEY = -18; // 20 March 2023, the date stamped on Finney's first block
         const MAX_OFFSET_SEARCH_LIMIT = 789;
         const X_AXIS_PROJECTION_PADDING = 0.25;
         const Y_AXIS_BOTTOM_PADDING = 0.1;
@@ -921,7 +921,7 @@
             const lastBaseDataPoint = baseData[baseData.length - 1];
             const lastTimestamp = lastBaseDataPoint.time;
             const lastUpdateDate = new Date(lastTimestamp).toLocaleDateString(undefined, {
-                year: 'numeric', month: 'short', day: 'numeric'
+                year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' // each close is for a UTC day
             });
 
             const now = new Date().getTime();
@@ -1382,7 +1382,7 @@
 
                                             if (dataPoint) {
                                                 const date = new Date(dataPoint.time);
-                                                return date.toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' });
+                                                return date.toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
                                             }
 
                                             return `Day ~${targetDayIndex.toFixed(0)}`;
@@ -1868,7 +1868,7 @@
             const day = Math.max(priceData[0].dayIndex, Math.round(chart.scales.x.getValueForPixel(px) - activeDayOffset));
             const point = day <= last.dayIndex ? baseData[day - baseData[0].dayIndex] : null;
             const date = new Date(point ? point.time : last.time + (day - last.dayIndex) * 86400000)
-                .toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
+                .toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
             const logX = Math.log10(day + activeDayOffset);
             const trend = Math.pow(10, slope * logX + medianIntercept);
             const value = point ? point.y : trend;
