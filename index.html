@@ -179,7 +179,7 @@
 
     <!-- SEO text -->
     <div class="sr-only">
-        TAO Tensor Law is an experimental research tool. It charts the price history of TAO against one of two models, chosen in the settings, and shows trend bands describing where price has historically sat relative to the trend. Power law: the trend is a logarithmic power-law regression over time (Price = C * (Time + Offset)^α). By default, time is counted from the launch of Bittensor's Nakamoto network in November 2021. The settings also offer the Finney launch in March 2023, or Auto, which picks the offset with the best fit. Extending the trend beyond the present shows only what the fitted line implies and is not a prediction of future price. Bitcoin ratio: the trend is Bitcoin's price each day multiplied by TAO's usual share of it, which is the median since March 2023. It stops at the latest price, because it needs a Bitcoin price for each day. The bands are a description of past behaviour, not a valuation, a forecast or a signal to buy or sell. Created by the author of the Decode Newsletter (decodejar.com, x.com/decodejar).
+        TAO Tensor Law is an experimental research tool. It compares TAO's price history with a trend, using one of two models. The bands show how far price has been from that trend. Power law: the trend is a logarithmic power-law regression over time (Price = C * (Time + Offset)^α). By default, time is counted from the launch of Bittensor's Nakamoto network in November 2021. The settings also offer the Finney launch in March 2023, or Auto, which picks the offset with the best fit. Extending the trend beyond the present shows only what the fitted line implies and is not a prediction of future price. Bitcoin ratio: this model shows whether TAO is high or low against Bitcoin, compared with its own past. The trend line is Bitcoin's price multiplied by the median TAO/BTC ratio. The bands are a description of past behaviour, not a valuation, a forecast or a signal to buy or sell. Created by the author of the Decode Newsletter (decodejar.com, x.com/decodejar).
     </div>
 
     <!-- Main application container -->
@@ -226,14 +226,14 @@
                 </button>
                 <div id="aboutPanel" class="hidden" role="region" aria-label="About the TAO Tensor Law model">
                     <h2>About TAO Tensor Law</h2>
-                    <p>TAO Tensor Law is an experimental research tool. It charts the price history of TAO against one of two models, chosen in the settings, and shows trend bands describing where price has historically sat relative to the trend.</p>
+                    <p>TAO Tensor Law is an experimental research tool. It compares TAO's price history with a trend, using one of two models. The bands show how far price has been from that trend.</p>
                     <div id="aboutPower">
                         <h3>Power law</h3>
                         <p>The trend is a logarithmic power-law regression over time (Price = C * (Time + Offset)^α). By default, time is counted from the launch of Bittensor's Nakamoto network in November 2021. The settings also offer the Finney launch in March 2023, or Auto, which picks the offset with the best fit. Extending the trend beyond the present shows only what the fitted line implies and is not a prediction of future price.</p>
                     </div>
                     <div id="aboutBitcoin">
                         <h3>Bitcoin ratio</h3>
-                        <p>The trend is Bitcoin's price each day multiplied by TAO's usual share of it, which is the median since March 2023. It stops at the latest price, because it needs a Bitcoin price for each day.</p>
+                        <p>This model shows whether TAO is high or low against Bitcoin, compared with its own past. The trend line is Bitcoin's price multiplied by the median TAO/BTC ratio.</p>
                     </div>
                     <h3>Both models</h3>
                     <p>The bands are a description of past behaviour, not a valuation, a forecast or a signal to buy or sell. Created by the author of the Decode Newsletter (decodejar.com, x.com/decodejar).</p>
@@ -253,7 +253,7 @@
                     <div class="set-row seg-row"><span>Model</span>
                         <div class="seg model-switch" role="group" aria-label="Model">
                             <button type="button" value="P" aria-pressed="true" title="Compares TAO with a power law over time">Power law</button>
-                            <button type="button" value="B" aria-pressed="false" title="Compares TAO with its usual share of Bitcoin's price">Bitcoin ratio</button>
+                            <button type="button" value="B" aria-pressed="false" title="Compares TAO with Bitcoin, using the TAO/BTC ratio">Bitcoin ratio</button>
                         </div>
                     </div>
                     <div class="set-row seg-row"><span>Log-linear</span>
@@ -381,7 +381,7 @@
             <div id="disclaimerOverlay" class="absolute inset-0 z-50 flex items-center justify-center" style="background-color: rgba(248, 250, 252, 0.35); padding: 1rem;">
                 <div role="dialog" aria-modal="true" aria-labelledby="disclaimerTitle" aria-describedby="disclaimerBody" class="notice-card">
                     <h2 id="disclaimerTitle">Before you continue</h2>
-                    <p id="disclaimerBody">TAO Tensor Law is an experimental research tool. It charts TAO's price history against a power-law regression and shows where price has historically sat relative to that trend. It does not value TAO, predict its price or recommend any action, and nothing here is financial advice.</p>
+                    <p id="disclaimerBody">TAO Tensor Law is an experimental research tool. It compares TAO's price history with a trend, using one of two models. It does not value TAO, predict its price or recommend any action, and nothing here is financial advice.</p>
                     <button id="disclaimerAccept" type="button" class="notice-btn notice-main">I understand</button>
                 </div>
             </div>
@@ -392,7 +392,7 @@
         // Disclaimer gate: lock the app until the visitor accepts. Acceptance lasts for
         // this browser session; bump the key version if the disclaimer wording changes.
         (function () {
-            var KEY = 'ttl-disclaimer-v1';
+            var KEY = 'ttl-disclaimer-v2';
             var overlay = document.getElementById('disclaimerOverlay');
             var main = document.getElementById('mainContainer');
             if (!overlay || !main) return;
@@ -526,7 +526,7 @@
         const offsetButtons = document.querySelectorAll('.offset-switch button');
         const modelButtons = document.querySelectorAll('.model-switch button');
         let bitcoinLatest = 0; // time of the last Bitcoin price, 0 if there is none
-        let bitcoinModel = false; // false: power law over time, true: TAO's usual share of Bitcoin's price
+        let bitcoinModel = false; // false: power law over time, true: Bitcoin's price times the median TAO/BTC ratio
         const legendCheckbox = document.getElementById('legendCheckbox');
         const metricsCheckbox = document.getElementById('metricsCheckbox');
 
@@ -797,8 +797,8 @@
             return day ? day.btc : NaN;
         }
 
-        // The Bitcoin model: TAO's average share of Bitcoin's price, in the same form as the regression below
-        function averageShare(data) {
+        // The Bitcoin model: the average TAO/BTC ratio, in the same form as the regression below
+        function averageRatio(data) {
             return { slope: 1, intercept: data.reduce((sum, p) => sum + Math.log10(p.y / p.x), 0) / data.length };
         }
 
@@ -955,7 +955,7 @@
             priceData = baseData.map(p => ({ ...p, x: p.dayIndex + activeDayOffset })).filter(p => p.x > 0);
 
             const modelPoints = bitcoinModel ? priceData.map(p => ({ x: p.btc, y: p.y })) : priceData;
-            const regression = bitcoinModel ? averageShare(modelPoints) : linearRegression(modelPoints);
+            const regression = bitcoinModel ? averageRatio(modelPoints) : linearRegression(modelPoints);
             slope = regression.slope;
             meanIntercept = regression.intercept;
 
@@ -1077,7 +1077,7 @@
 
             calculateProjections(baseData, activeModelParams, projectionData);
 
-            growthExponentDiv.innerHTML = bitcoinModel ? `Share of Bitcoin<span>${(100 * Math.pow(10, medianIntercept)).toFixed(2)}%</span>` : `Exponent (α)<span>${slope.toFixed(3)}</span>`;
+            growthExponentDiv.innerHTML = bitcoinModel ? `Median TAO/BTC<span>${Math.pow(10, medianIntercept).toFixed(5)}</span>` : `Exponent (α)<span>${slope.toFixed(3)}</span>`;
 
             let fitColorClass = "";
             if (rSquared >= 0.9) fitColorClass = "bg-blue-400";
