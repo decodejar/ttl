@@ -98,6 +98,28 @@
 #snapshotMenu{background:#fafafa;border:1px solid #e2e8f0;border-radius:.5rem;box-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);display:flex;gap:.375rem;padding:.5rem;position:absolute;right:0;top:calc(100% + .25rem);z-index:60}#snapshotMenu.hidden{display:none}
 #snapshotMenu button{align-items:center;background:none;border:1px solid transparent;border-radius:.5rem;color:#475569;cursor:pointer;display:flex;flex-direction:column;font-size:.75rem;font-weight:500;gap:.25rem;line-height:1.2;padding:.5rem .25rem;width:4.75rem}#snapshotMenu button:hover{background:#f1f5f9}#snapshotMenu button:focus-visible{outline:2px solid rgba(232,85,15,.4);outline-offset:1px}
 #snapshotMenu button[aria-current=true]{background:rgba(232,85,15,.06);border-color:#e8550f;color:#0f172a}#snapshotMenu .shape-box{align-items:center;display:flex;height:30px;justify-content:center}#snapshotMenu .shape-box span{border:1.5px solid currentColor;border-radius:3px;display:block}#snapshotMenu small{color:#64748b;font-size:.6875rem;font-weight:400}
+/* Slim layout */
+#mainContainer{flex:none;height:calc(100vh - 2.5rem);height:calc(100dvh - 2.5rem);min-height:420px}
+#topBar{align-items:center;background:#fafafa;border-bottom:1px solid #e2e8f0;column-gap:.75rem;display:flex;flex-wrap:wrap;padding:.5rem .75rem;position:relative;row-gap:.375rem;z-index:50}
+.tb-brand{align-items:center;display:flex;gap:.625rem}.tb-wordmark,.tb-rule,.tb-sub{display:none}.tb-rule{background:#cbd5e1;height:1.25rem;width:1px}
+.tb-title{align-items:center;display:flex;gap:.5rem}.tb-title h1{color:#0f172a;font-size:1.0625rem;font-weight:600;letter-spacing:-.02em;white-space:nowrap}.tb-sub{color:#64748b;font-size:.875rem;font-weight:400;letter-spacing:0;margin-left:.5rem}
+#topStatusBar{align-items:center;color:#64748b;display:flex;font-size:.8125rem;gap:.75rem;order:5;white-space:nowrap}#topStatusBar .hidden{display:none}#lastPriceDiv{font-size:0}#lastPriceDiv span{color:#0f172a;font-size:.9375rem;margin:0}#priceZoneDiv,#dataStatusDiv{align-items:center;display:flex}#topStatusBar .status-dot{margin-right:.375rem}
+#dataStatusDiv:has(.bg-green-500:not(.animate-pulse)){display:none}
+.tb-switches{display:flex;gap:.25rem;margin-left:auto;order:6}.tb-switches .hidden{display:none}.tb-switches label{cursor:pointer;position:relative;-webkit-user-select:none;user-select:none}.tb-switches label>span{border:1px solid #e2e8f0;border-radius:.5rem;color:#64748b;display:block;font-size:.8125rem;font-weight:500;line-height:1;padding:.4375rem .625rem;transition:color .15s,background-color .15s,border-color .15s}.tb-switches label:hover>span{color:#0f172a}.tb-switches input:checked+span{background:rgba(232,85,15,.08);border-color:rgba(232,85,15,.55);color:#0f172a}.tb-switches input:focus-visible+span,.set-row input:focus-visible+.set-switch{box-shadow:0 0 0 2px rgba(232,85,15,.35)}
+.tb-tools{align-items:center;display:flex;margin-left:auto;position:relative}.tb-tools #snapshotBtn{margin-right:0}
+#settingsMenu{background:#fafafa;border:1px solid #e2e8f0;border-radius:.5rem;box-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);color:#475569;font-size:.8125rem;padding:.5rem .875rem;position:absolute;right:0;top:calc(100% + .25rem);width:14rem;z-index:60}#settingsMenu.hidden{display:none}
+.set-row{align-items:center;cursor:pointer;display:flex;font-weight:500;justify-content:space-between;padding:.4375rem 0;position:relative}.set-switch{background:#e2e8f0;border-radius:.5rem;height:1.25rem;position:relative;transition:background-color .15s;width:2.25rem}.set-switch:after{background:#fff;border-radius:.25rem;content:"";height:.875rem;left:3px;position:absolute;top:3px;transition:transform .15s;width:.875rem}.set-row input:checked+.set-switch{background:#e8550f}.set-row input:checked+.set-switch:after{transform:translateX(1rem)}
+.set-values{border-top:1px solid #e2e8f0;display:grid;gap:.375rem;margin-top:.375rem;padding:.625rem 0 .25rem}.set-values>div{align-items:center;display:flex}.set-values>div>span:last-child{margin-left:auto}
+#chartCard{padding:.375rem .75rem .25rem}
+#readoutLine{border-left:1px dashed #94a3b8;pointer-events:none;position:absolute;width:0;z-index:10}#readoutDot{background:#0f172a;border:2px solid #fafafa;border-radius:50%;height:11px;margin:-5.5px 0 0 -5.5px;pointer-events:none;position:absolute;width:11px;z-index:11}#readout{background:#fafafa;border:1px solid #e2e8f0;border-radius:.5rem;box-shadow:0 4px 6px -1px rgba(0,0,0,.08);color:#64748b;font-size:.75rem;line-height:1.45;padding:.4375rem .625rem;pointer-events:none;position:absolute;white-space:nowrap;z-index:25}#readoutLine.hidden,#readoutDot.hidden,#readout.hidden{display:none}#readout b{color:#0f172a;display:block;font-size:.9375rem;font-weight:600}#readout .status-dot{height:7px;margin-right:.3125rem;width:7px}
+#mainContainer:fullscreen{height:100vh}
+@media (min-width:768px){#topBar{flex-wrap:nowrap;padding:.5rem 1.25rem}.tb-rule{display:block}#topStatusBar{margin-left:.5rem;order:0}.tb-switches{order:0}.tb-tools{margin-left:0}.tb-title h1{font-size:1.125rem}#chartCard{padding:.5rem 1.25rem .375rem}}
+@media (min-width:1024px){.tb-wordmark{display:block}#topStatusBar{margin-left:1rem}}
+@media (min-width:1152px){#dataStatusDiv,#dataStatusDiv:has(.bg-green-500:not(.animate-pulse)){display:flex}#dataStatusDiv .bg-green-500{display:none}}
+@media (min-width:1360px){.tb-sub{display:inline}}
+@media (max-width:479px){#topStatusBar{font-size:.75rem;gap:.5rem}.tb-switches label>span{font-size:.75rem;padding:.4375rem .4375rem}.tb-switches{gap:.1875rem}#topBar{column-gap:.5rem}}
+@media (max-width:383px){#topStatusBar{font-size:.6875rem;gap:.375rem}#lastPriceDiv span{font-size:.8125rem}#topStatusBar .status-dot{margin-right:.25rem}.tb-switches label>span{font-size:.6875rem;padding:.4375rem .3125rem}#topBar{column-gap:.375rem}}
+#mainContainer.mobile-fullscreen-landscape #topBar{column-gap:.5rem;flex-wrap:nowrap;height:2.5rem!important;padding:0 .75rem}#mainContainer.mobile-fullscreen-landscape .tb-switches,#mainContainer.mobile-fullscreen-landscape #topStatusBar{order:0}#mainContainer.mobile-fullscreen-landscape #topStatusBar{padding:0!important}#mainContainer.mobile-fullscreen-landscape .tb-tools{margin-left:0}#mainContainer.mobile-fullscreen-landscape .tb-rule,#mainContainer.mobile-fullscreen-landscape .tb-title .group{display:none}
     </style>
 </head>
 <body class="text-slate-800 flex flex-col items-center h-screen overflow-y-auto bg-neutral-50">
@@ -119,28 +141,15 @@
             <button onclick="toggleFullScreen()" class="mt-6 px-4 py-2 bg-neutral-50 border border-slate-200 text-brand-orange font-semibold rounded-lg shadow-md hover:bg-slate-50 transition-colors">Cancel</button>
         </div>
 
-        <!-- Page Header -->
-        <header class="relative h-14 sm:h-16 flex items-center justify-between px-4 sm:px-6 border-b border-slate-200 bg-neutral-50 z-50">
-            <!-- Left: Logo/Links -->
-            <div class="flex items-center">
-                <a href="https://decodejar.com" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3">
-                    <!-- Logo -->
-                    <div class="rounded-full">
-                        <img src="/decode.png" alt="Decode logo" width="32" height="32" class="w-8 h-8 rounded-full bg-slate-200" onerror="this.style.display='none'">
-                    </div>
-                    <!-- Text -->
-                    <img src="/decode-wordmark.png" alt="Decode" width="81" height="18" class="hidden lg:block">
-                </a>
-            </div>
-
-            <!-- Center: Title -->
-            <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center gap-2">
-                <h1 class="flex items-center gap-3 text-lg md:text-2xl font-semibold text-slate-900 tracking-tight whitespace-nowrap">
-                    <span>TAO Tensor Law</span>
-                    <span aria-hidden="true" class="hidden sm:block w-px h-5 bg-slate-300"></span>
-                    <span class="hidden sm:inline sm:text-sm md:text-base font-normal text-slate-500">Bittensor Power-Law Chart</span>
-                </h1>
-                <!-- Tooltip -->
+        <!-- Top Bar: brand, price, switches and tools in one row (two on small screens) -->
+        <header id="topBar">
+            <a href="https://decodejar.com" target="_blank" rel="noopener noreferrer" class="tb-brand">
+                <img src="/decode.png" alt="Decode logo" width="32" height="32" class="w-8 h-8 rounded-full bg-slate-200" onerror="this.style.display='none'">
+                <img src="/decode-wordmark.png" alt="Decode" width="81" height="18" class="tb-wordmark">
+            </a>
+            <span class="tb-rule" aria-hidden="true"></span>
+            <div class="tb-title">
+                <h1>TAO Tensor Law<span class="tb-sub"> Bittensor Power-Law Chart</span></h1>
                 <div class="group relative flex items-center">
                       <button type="button" aria-label="About the TAO Tensor Law model" class="text-[10px] font-bold text-slate-400 cursor-help border border-slate-300 rounded-full w-4 h-4 flex items-center justify-center hover:bg-slate-100 hover:text-brand-orange focus:outline-none focus:ring-2 focus:ring-brand-orange/30 focus:text-brand-orange transition-colors">?</button>
                       <div role="tooltip" class="absolute top-6 left-1/2 -translate-x-1/2 w-72 bg-slate-800 text-white text-xs rounded-lg p-3 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 pointer-events-none transition-opacity duration-200 shadow-xl z-50 font-light leading-relaxed">
@@ -148,13 +157,33 @@
                       </div>
                 </div>
             </div>
-
-             <!-- Right: Snapshot & Fullscreen -->
-            <div class="relative flex items-center">
-                <!-- Snapshot shapes: 3:2 is preselected, one click copies -->
+            <div id="topStatusBar">
+                <div id="lastPriceDiv" class="hidden"></div>
+                <div id="priceZoneDiv" class="hidden"></div>
+                <div id="dataStatusDiv"><span class="status-dot bg-green-500 animate-pulse"></span><span>Loading</span></div>
+            </div>
+            <div class="tb-switches">
+                <label><input type="checkbox" id="legendCheckbox" class="sr-only"><span>Legend</span></label>
+                <label><input type="checkbox" id="metricsCheckbox" class="sr-only"><span>Metrics</span></label>
+                <label id="showBandsContainer" class="hidden"><input type="checkbox" id="showBandsCheckbox" class="sr-only"><span>Bands</span></label>
+            </div>
+            <div class="tb-tools">
+                <!-- Settings Button -->
+                <button id="settingsBtn" type="button" onclick="toggleSettings()" aria-haspopup="true" aria-expanded="false" aria-controls="settingsMenu" class="text-slate-400 hover:text-brand-orange transition-colors p-2 rounded-lg hover:bg-slate-50" title="Model Settings">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 1 1-3 0m3 0a1.5 1.5 0 1 0-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m-9.75 0h9.75" /></svg>
+                </button>
+                <div id="settingsMenu" class="hidden" role="group" aria-label="Model settings">
+                    <label class="set-row"><span>Log-Linear</span><input type="checkbox" id="linearTimeCheckbox" class="sr-only"><i class="set-switch"></i></label>
+                    <label class="set-row"><span>Auto-Fit</span><input type="checkbox" id="autoFitCheckbox" class="sr-only"><i class="set-switch"></i></label>
+                    <div class="set-values">
+                        <div id="modelParamDiv"></div>
+                        <div id="growthExponentDiv"></div>
+                        <div id="modelFitDiv"></div>
+                    </div>
+                </div>
+                <!-- Snapshot shapes: 16:9 is preselected, one click copies -->
                 <div id="snapshotMenu" class="hidden" role="group" aria-label="Copy chart image, choose a shape">
-                    <button type="button" aria-current="true" onclick="copyChartToClipboard('3:2')"><span class="shape-box"><span style="width:36px;height:24px"></span></span>3:2<small>Landscape</small></button>
-                    <button type="button" onclick="copyChartToClipboard('1:1')"><span class="shape-box"><span style="width:26px;height:26px"></span></span>1:1<small>Square</small></button>
+                    <button type="button" aria-current="true" onclick="copyChartToClipboard('16:9')"><span class="shape-box"><span style="width:39px;height:22px"></span></span>16:9<small>Landscape</small></button>
                     <button type="button" onclick="copyChartToClipboard('4:5')"><span class="shape-box"><span style="width:24px;height:30px"></span></span>4:5<small>Portrait</small></button>
                 </div>
                 <!-- Snapshot Button -->
@@ -185,52 +214,6 @@
                 </button>
             </div>
         </header>
-
-        <!-- Top Status Bar -->
-        <div id="topStatusBar" class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 px-4 sm:px-6 py-1.5 md:py-2.5 border-b border-slate-200 bg-slate-50 text-xs md:text-sm font-medium text-slate-600">
-             <!-- Data Status - UPDATED STATUSES -->
-             <div id="dataStatusDiv" class="flex items-center">
-                 <span class="status-dot bg-green-500 animate-pulse"></span><span class="text-slate-400">Loading</span>
-             </div>
-             <!-- Price -->
-             <div id="lastPriceDiv" class="hidden flex items-center text-slate-700"></div>
-             <!-- Zone -->
-             <div id="priceZoneDiv" class="hidden flex items-center bg-neutral-50 px-3 py-0.5 rounded-lg border border-slate-200 shadow-sm"></div>
-             <!-- Legend Toggle (off by default; visibility applied by JS) -->
-             <div class="flex items-center group">
-                 <label for="legendCheckbox" class="flex items-center cursor-pointer select-none">
-                      <span class="mr-3 text-xs md:text-sm font-medium text-slate-700 group-hover:text-brand-orange transition-colors">Legend</span>
-                      <div class="relative">
-                         <input type="checkbox" id="legendCheckbox" class="peer sr-only">
-                         <div class="block h-5 w-9 rounded-lg bg-neutral-50 border border-slate-200 shadow-sm peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-brand-orange/30 transition-colors peer-checked:bg-brand-orange peer-checked:border-brand-orange peer-disabled:opacity-50 peer-disabled:cursor-not-allowed"></div>
-                         <div class="absolute left-[3px] top-[3px] h-3.5 w-3.5 rounded bg-slate-300 transition-all peer-checked:translate-x-4 peer-checked:bg-white"></div>
-                      </div>
-                 </label>
-             </div>
-             <!-- Metrics Toggle (off by default; hides the Model Metrics panel here and in the copied picture) -->
-             <div class="flex items-center group">
-                 <label for="metricsCheckbox" class="flex items-center cursor-pointer select-none">
-                      <span class="mr-3 text-xs md:text-sm font-medium text-slate-700 group-hover:text-brand-orange transition-colors">Metrics</span>
-                      <div class="relative">
-                         <input type="checkbox" id="metricsCheckbox" class="peer sr-only">
-                         <div class="block h-5 w-9 rounded-lg bg-neutral-50 border border-slate-200 shadow-sm peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-brand-orange/30 transition-colors peer-checked:bg-brand-orange peer-checked:border-brand-orange peer-disabled:opacity-50 peer-disabled:cursor-not-allowed"></div>
-                         <div class="absolute left-[3px] top-[3px] h-3.5 w-3.5 rounded bg-slate-300 transition-all peer-checked:translate-x-4 peer-checked:bg-white"></div>
-                      </div>
-                 </label>
-             </div>
-             <!-- Bands Toggle -->
-             <div id="showBandsContainer" class="flex items-center hidden group">
-                 <label for="showBandsCheckbox" class="flex items-center cursor-pointer select-none">
-                      <span class="mr-3 text-xs md:text-sm font-medium text-slate-700 group-hover:text-brand-orange transition-colors">Bands</span>
-                      <div class="relative">
-                         <input type="checkbox" id="showBandsCheckbox" class="peer sr-only">
-                         <div class="block h-5 w-9 rounded-lg bg-neutral-50 border border-slate-200 shadow-sm peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-brand-orange/30 transition-colors peer-checked:bg-brand-orange peer-checked:border-brand-orange peer-disabled:opacity-50 peer-disabled:cursor-not-allowed"></div>
-                         <div class="absolute left-[3px] top-[3px] h-3.5 w-3.5 rounded bg-slate-300 transition-all peer-checked:translate-x-4 peer-checked:bg-white"></div>
-                      </div>
-                 </label>
-             </div>
-        </div>
-
         <!-- Chart Area -->
         <div id="chartCard" class="relative flex-grow min-h-0 w-full px-4 sm:px-6 pb-4 bg-neutral-50">
             <!-- Loading Spinner -->
@@ -290,6 +273,11 @@
 
                 <!-- The Canvas -->
                 <canvas id="powerLawChart"></canvas>
+
+                <!-- Hover readout: a line, a dot on the price and one small card -->
+                <div id="readoutLine" class="hidden"></div>
+                <div id="readoutDot" class="hidden"></div>
+                <div id="readout" class="hidden" aria-hidden="true"></div>
             </div>
 
             <!-- Disclaimer: dims only the chart; the rest of the page stays as-is but cannot be used until accepted -->
@@ -300,41 +288,6 @@
                     <button id="disclaimerAccept" type="button" class="mt-6 px-4 py-2 bg-neutral-50 border border-slate-200 text-brand-orange text-xs md:text-sm font-semibold rounded-lg shadow-md hover:bg-slate-50 transition-colors focus:outline-none focus:ring-2 focus:ring-brand-orange/30">I Understand</button>
                 </div>
             </div>
-        </div>
-
-        <!-- Bottom Model Info Bar -->
-        <div id="bottomModelBar" class="bg-slate-50 border-t border-slate-200 px-4 sm:px-6 py-1.5 md:py-2.5 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs md:text-sm font-medium text-slate-500">
-
-            <!-- Log-Log Toggle (Moved to End) -->
-            <div class="flex items-center group">
-                 <label for="linearTimeCheckbox" class="flex items-center cursor-pointer select-none">
-                      <span class="mr-3 text-xs md:text-sm font-medium text-slate-600 group-hover:text-brand-orange transition-colors">Log-Linear</span>
-                      <div class="relative">
-                          <input type="checkbox" id="linearTimeCheckbox" class="peer sr-only">
-                          <div class="block h-5 w-9 rounded-lg bg-neutral-50 border border-slate-200 shadow-sm peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-brand-orange/30 transition-colors peer-checked:bg-brand-orange peer-checked:border-brand-orange peer-disabled:opacity-50 peer-disabled:cursor-not-allowed"></div>
-                          <div class="absolute left-[3px] top-[3px] h-3.5 w-3.5 rounded bg-slate-300 transition-all peer-checked:translate-x-4 peer-checked:bg-white"></div>
-                      </div>
-                 </label>
-            </div>
-
-            <!-- NEW Switch: Auto Fit -->
-            <div class="flex items-center group">
-                 <label for="autoFitCheckbox" class="flex items-center cursor-pointer select-none">
-                      <span class="mr-3 text-xs md:text-sm font-medium text-slate-600 group-hover:text-brand-orange transition-colors">Auto-Fit</span>
-                      <div class="relative">
-                          <input type="checkbox" id="autoFitCheckbox" class="peer sr-only">
-                          <div class="block h-5 w-9 rounded-lg bg-neutral-50 border border-slate-200 shadow-sm peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-brand-orange/30 transition-colors peer-checked:bg-brand-orange peer-checked:border-brand-orange peer-disabled:opacity-50 peer-disabled:cursor-not-allowed"></div>
-                          <div class="absolute left-[3px] top-[3px] h-3.5 w-3.5 rounded bg-slate-300 transition-all peer-checked:translate-x-4 peer-checked:bg-white"></div>
-                      </div>
-                 </label>
-            </div>
-
-            <!-- Model Parameters (Moved After Switch) -->
-            <div id="modelParamDiv" class="text-slate-600"></div>
-
-            <div id="growthExponentDiv" class="text-slate-600"></div>
-            <div id="modelFitDiv" class="flex items-center text-slate-600"></div>
-
         </div>
     </div>
 
@@ -1167,6 +1120,7 @@
                             // overlays the plot instead, so the chart keeps the vertical space.
                             legend: { display: false },
                             tooltip: {
+                                enabled: false, // the hover readout replaces it
                                 backgroundColor: 'rgba(15, 23, 42, 0.9)',
                                 titleColor: '#f8fafc',
                                 bodyColor: '#f8fafc', // Unified white color for price
@@ -1685,8 +1639,90 @@
         }
 
         // Shapes offered by the camera button, in CSS pixels for the whole picture. Saved at twice this size.
-        const SNAPSHOT_SHAPES = { '3:2': [1080, 720], '1:1': [860, 860], '4:5': [800, 1000] };
+        const SNAPSHOT_SHAPES = { '16:9': [1200, 675], '4:5': [800, 1000] };
         const SNAPSHOT_SCALE = 2;
+
+        function closeSettings() {
+            document.getElementById('settingsMenu').classList.add('hidden');
+            document.getElementById('settingsBtn').setAttribute('aria-expanded', 'false');
+        }
+
+        function toggleSettings() {
+            const menu = document.getElementById('settingsMenu');
+            const open = menu.classList.contains('hidden');
+            closeSnapshotMenu();
+            menu.classList.toggle('hidden', !open);
+            document.getElementById('settingsBtn').setAttribute('aria-expanded', String(open));
+        }
+
+        document.addEventListener('pointerdown', e => {
+            if (!e.target.closest('#settingsMenu, #settingsBtn')) closeSettings();
+        });
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') closeSettings();
+        });
+
+        // Hover readout: date, price and band on the price line, or date and trend to the right of it.
+        function hideReadout() {
+            ['readout', 'readoutLine', 'readoutDot'].forEach(id => document.getElementById(id).classList.add('hidden'));
+        }
+
+        function showReadout(clientX) {
+            if (!chart || !baseData.length || activeModelParams.medianIntercept === undefined) return;
+            const canvasRect = chart.canvas.getBoundingClientRect();
+            const { left, right, top, bottom } = chart.chartArea;
+            const px = clientX - canvasRect.left;
+            if (px < left || px > right) { hideReadout(); return; }
+
+            const { slope, activeDayOffset, medianIntercept, p20Intercept, p80Intercept } = activeModelParams;
+            const last = baseData[baseData.length - 1];
+            const day = Math.max(baseData[0].dayIndex, Math.round(chart.scales.x.getValueForPixel(px) - activeDayOffset));
+            const point = day <= last.dayIndex ? baseData[day - baseData[0].dayIndex] : null;
+            const date = new Date(point ? point.time : last.time + (day - last.dayIndex) * 86400000)
+                .toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
+            const logX = Math.log10(day + activeDayOffset);
+            const trend = Math.pow(10, slope * logX + medianIntercept);
+            const value = point ? point.y : trend;
+
+            const x = chart.scales.x.getPixelForValue(day + activeDayOffset);
+            const y = chart.scales.y.getPixelForValue(value);
+            const card = document.getElementById('readout');
+            const line = document.getElementById('readoutLine');
+            const dot = document.getElementById('readoutDot');
+            if (point) {
+                const residual = Math.log10(point.y) - slope * logX;
+                const [name, color] = residual > p80Intercept ? ['Highest band', 'bg-red-500']
+                    : residual > medianIntercept ? ['Upper band', 'bg-yellow-400']
+                    : residual > p20Intercept ? ['Lower band', 'bg-green-500'] : ['Lowest band', 'bg-blue-400'];
+                card.innerHTML = `${date}<b>$${value.toFixed(2)}</b><span class="status-dot ${color}"></span>${name}`;
+            } else {
+                card.innerHTML = `${date}<b>$${value.toFixed(2)}</b>Model trend`;
+            }
+            [card, line, dot].forEach(el => el.classList.remove('hidden'));
+            line.style.cssText = `left:${x}px;top:${top}px;height:${bottom - top}px`;
+            dot.style.cssText = `left:${x}px;top:${y}px`;
+            const flip = x + 14 + card.offsetWidth > right;
+            const cardTop = Math.min(Math.max(y - card.offsetHeight - 12, top + 6), bottom - card.offsetHeight - 6);
+            card.style.cssText = `left:${flip ? x - 14 - card.offsetWidth : x + 14}px;top:${cardTop}px`;
+        }
+
+        (function () {
+            const canvas = document.getElementById('powerLawChart');
+            let downX = 0, downY = 0;
+            canvas.addEventListener('pointerdown', e => { downX = e.clientX; downY = e.clientY; hideReadout(); });
+            canvas.addEventListener('pointermove', e => {
+                if (e.pointerType === 'touch') return;
+                if (e.buttons) hideReadout(); else showReadout(e.clientX);
+            });
+            // Touch: a tap shows the readout, a drag pans as before
+            canvas.addEventListener('pointerup', e => {
+                if (Math.abs(e.clientX - downX) < 6 && Math.abs(e.clientY - downY) < 6) showReadout(e.clientX);
+            });
+            canvas.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch') hideReadout(); });
+            canvas.addEventListener('wheel', hideReadout, { passive: true });
+            window.addEventListener('resize', hideReadout);
+            document.getElementById('topBar').addEventListener('change', hideReadout);
+        })();
 
         function closeSnapshotMenu() {
             document.getElementById('snapshotMenu').classList.add('hidden');
@@ -1697,6 +1733,7 @@
             const menu = document.getElementById('snapshotMenu');
             if (!menu.classList.contains('hidden')) { closeSnapshotMenu(); return; }
             if (!chart) { showCopyFeedback(false); return; }
+            closeSettings();
             menu.classList.remove('hidden');
             document.getElementById('snapshotBtn').setAttribute('aria-expanded', 'true');
             menu.querySelector('[aria-current="true"]').focus({ preventScroll: true });
