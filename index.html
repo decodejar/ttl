@@ -94,6 +94,10 @@
 .underline{text-decoration-line:underline}
 /* Header title */
 .w-px{width:1px}@media (min-width:800px){.md\:text-base{font-size:1rem;line-height:1.5rem}}
+#modelPanel.metrics-off{display:none}
+#snapshotMenu{background:#fafafa;border:1px solid #e2e8f0;border-radius:.5rem;box-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);display:flex;gap:.375rem;padding:.5rem;position:absolute;right:0;top:calc(100% + .25rem);z-index:60}#snapshotMenu.hidden{display:none}
+#snapshotMenu button{align-items:center;background:none;border:1px solid transparent;border-radius:.5rem;color:#475569;cursor:pointer;display:flex;flex-direction:column;font-size:.75rem;font-weight:500;gap:.25rem;line-height:1.2;padding:.5rem .25rem;width:4.75rem}#snapshotMenu button:hover{background:#f1f5f9}#snapshotMenu button:focus-visible{outline:2px solid rgba(232,85,15,.4);outline-offset:1px}
+#snapshotMenu button[aria-current=true]{background:rgba(232,85,15,.06);border-color:#e8550f;color:#0f172a}#snapshotMenu .shape-box{align-items:center;display:flex;height:30px;justify-content:center}#snapshotMenu .shape-box span{border:1.5px solid currentColor;border-radius:3px;display:block}#snapshotMenu small{color:#64748b;font-size:.6875rem;font-weight:400}
     </style>
 </head>
 <body class="text-slate-800 flex flex-col items-center h-screen overflow-y-auto bg-neutral-50">
@@ -146,9 +150,15 @@
             </div>
 
              <!-- Right: Snapshot & Fullscreen -->
-            <div class="flex items-center">
+            <div class="relative flex items-center">
+                <!-- Snapshot shapes: 3:2 is preselected, one click copies -->
+                <div id="snapshotMenu" class="hidden" role="group" aria-label="Copy chart image, choose a shape">
+                    <button type="button" aria-current="true" onclick="copyChartToClipboard('3:2')"><span class="shape-box"><span style="width:36px;height:24px"></span></span>3:2<small>Landscape</small></button>
+                    <button type="button" onclick="copyChartToClipboard('1:1')"><span class="shape-box"><span style="width:26px;height:26px"></span></span>1:1<small>Square</small></button>
+                    <button type="button" onclick="copyChartToClipboard('4:5')"><span class="shape-box"><span style="width:24px;height:30px"></span></span>4:5<small>Portrait</small></button>
+                </div>
                 <!-- Snapshot Button -->
-                <button id="snapshotBtn" onclick="copyChartToClipboard()" class="text-slate-400 hover:text-brand-orange transition-colors p-2 rounded-lg hover:bg-slate-50 mr-1" title="Copy Chart Image">
+                <button id="snapshotBtn" onclick="toggleSnapshotMenu()" aria-haspopup="true" aria-expanded="false" aria-controls="snapshotMenu" class="text-slate-400 hover:text-brand-orange transition-colors p-2 rounded-lg hover:bg-slate-50 mr-1" title="Copy Chart Image">
                     <!-- Default Camera Icon -->
                     <span id="snapIconDefault">
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
@@ -186,23 +196,34 @@
              <div id="lastPriceDiv" class="hidden flex items-center text-slate-700"></div>
              <!-- Zone -->
              <div id="priceZoneDiv" class="hidden flex items-center bg-neutral-50 px-3 py-0.5 rounded-lg border border-slate-200 shadow-sm"></div>
-             <!-- Bands Toggle -->
-             <div id="showBandsContainer" class="flex items-center hidden group">
-                 <label for="showBandsCheckbox" class="flex items-center cursor-pointer select-none">
-                      <span class="mr-3 text-xs md:text-sm font-medium text-slate-700 group-hover:text-brand-orange transition-colors">Bands</span>
-                      <div class="relative">
-                         <input type="checkbox" id="showBandsCheckbox" class="peer sr-only">
-                         <div class="block h-5 w-9 rounded-lg bg-neutral-50 border border-slate-200 shadow-sm peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-brand-orange/30 transition-colors peer-checked:bg-brand-orange peer-checked:border-brand-orange peer-disabled:opacity-50 peer-disabled:cursor-not-allowed"></div>
-                         <div class="absolute left-[3px] top-[3px] h-3.5 w-3.5 rounded bg-slate-300 transition-all peer-checked:translate-x-4 peer-checked:bg-white"></div>
-                      </div>
-                 </label>
-             </div>
              <!-- Legend Toggle (off by default; visibility applied by JS) -->
              <div class="flex items-center group">
                  <label for="legendCheckbox" class="flex items-center cursor-pointer select-none">
                       <span class="mr-3 text-xs md:text-sm font-medium text-slate-700 group-hover:text-brand-orange transition-colors">Legend</span>
                       <div class="relative">
                          <input type="checkbox" id="legendCheckbox" class="peer sr-only">
+                         <div class="block h-5 w-9 rounded-lg bg-neutral-50 border border-slate-200 shadow-sm peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-brand-orange/30 transition-colors peer-checked:bg-brand-orange peer-checked:border-brand-orange peer-disabled:opacity-50 peer-disabled:cursor-not-allowed"></div>
+                         <div class="absolute left-[3px] top-[3px] h-3.5 w-3.5 rounded bg-slate-300 transition-all peer-checked:translate-x-4 peer-checked:bg-white"></div>
+                      </div>
+                 </label>
+             </div>
+             <!-- Metrics Toggle (off by default; hides the Model Metrics panel here and in the copied picture) -->
+             <div class="flex items-center group">
+                 <label for="metricsCheckbox" class="flex items-center cursor-pointer select-none">
+                      <span class="mr-3 text-xs md:text-sm font-medium text-slate-700 group-hover:text-brand-orange transition-colors">Metrics</span>
+                      <div class="relative">
+                         <input type="checkbox" id="metricsCheckbox" class="peer sr-only">
+                         <div class="block h-5 w-9 rounded-lg bg-neutral-50 border border-slate-200 shadow-sm peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-brand-orange/30 transition-colors peer-checked:bg-brand-orange peer-checked:border-brand-orange peer-disabled:opacity-50 peer-disabled:cursor-not-allowed"></div>
+                         <div class="absolute left-[3px] top-[3px] h-3.5 w-3.5 rounded bg-slate-300 transition-all peer-checked:translate-x-4 peer-checked:bg-white"></div>
+                      </div>
+                 </label>
+             </div>
+             <!-- Bands Toggle -->
+             <div id="showBandsContainer" class="flex items-center hidden group">
+                 <label for="showBandsCheckbox" class="flex items-center cursor-pointer select-none">
+                      <span class="mr-3 text-xs md:text-sm font-medium text-slate-700 group-hover:text-brand-orange transition-colors">Bands</span>
+                      <div class="relative">
+                         <input type="checkbox" id="showBandsCheckbox" class="peer sr-only">
                          <div class="block h-5 w-9 rounded-lg bg-neutral-50 border border-slate-200 shadow-sm peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-brand-orange/30 transition-colors peer-checked:bg-brand-orange peer-checked:border-brand-orange peer-disabled:opacity-50 peer-disabled:cursor-not-allowed"></div>
                          <div class="absolute left-[3px] top-[3px] h-3.5 w-3.5 rounded bg-slate-300 transition-all peer-checked:translate-x-4 peer-checked:bg-white"></div>
                       </div>
@@ -222,7 +243,7 @@
             <div id="chartWrapper" class="relative w-full h-full bg-neutral-50">
 
                 <!-- Model Panel (Model Trend + Trend Bands) -->
-                <div id="modelPanel" class="hidden">
+                <div id="modelPanel" class="hidden metrics-off">
                     <button id="modelPanelHeader" type="button" aria-expanded="true" aria-controls="modelPanelBody" onclick="toggleModelPanel()">
                         <span>Model Metrics</span>
                         <svg id="modelPanelChevron" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-3.5 h-3.5">
@@ -430,6 +451,7 @@
         const linearTimeCheckbox = document.getElementById('linearTimeCheckbox');
         const autoFitCheckbox = document.getElementById('autoFitCheckbox');
         const legendCheckbox = document.getElementById('legendCheckbox');
+        const metricsCheckbox = document.getElementById('metricsCheckbox');
 
         // --- SECTION: CHART CONFIGURATION & CONSTANTS ---
 
@@ -1283,6 +1305,15 @@
             legendEl.classList.toggle('hidden', !legendCheckbox.checked);
         }
 
+        // Show/hide the Model Metrics panel from the Metrics switch. A separate class from "hidden",
+        // which the data code uses while there is nothing to show.
+        function applyMetricsVisibility() {
+            if (!modelPanel) return;
+            modelPanel.classList.toggle('metrics-off', !metricsCheckbox.checked);
+            // Switching it on always opens it, including on phones, where it otherwise starts folded.
+            if (metricsCheckbox.checked) { modelPanelCollapsed = false; applyModelPanelState(); }
+        }
+
         function renderHtmlLegend() {
             const legendEl = document.getElementById('chartLegend');
             if (!legendEl) return;
@@ -1574,7 +1605,7 @@
         // so the drawing tracks the real CSS. Skipped when the panel is hidden or collapsed.
         function drawModelPanelOnto(ctx, canvasRect, scale) {
             const panel = document.getElementById('modelPanel');
-            if (!panel || panel.classList.contains('hidden') || panel.classList.contains('collapsed')) return;
+            if (!panel || panel.classList.contains('hidden') || panel.classList.contains('metrics-off') || panel.classList.contains('collapsed')) return;
 
             const pRect = panel.getBoundingClientRect();
             const px = (pRect.left - canvasRect.left) * scale;
@@ -1607,20 +1638,15 @@
                 // Options inside a closed select have no rendered box
                 if (el.tagName === 'OPTION') return;
 
-                // Render a select as its outline plus the selected label
+                // Render a select as its selected label only, lined up with the figures below it
                 if (el.tagName === 'SELECT') {
-                    ctx.strokeStyle = '#e2e8f0';
-                    ctx.lineWidth = Math.max(1, scale);
-                    ctx.beginPath();
-                    if (ctx.roundRect) ctx.roundRect((r.left - canvasRect.left) * scale, (r.top - canvasRect.top) * scale, r.width * scale, r.height * scale, 4 * scale);
-                    else ctx.rect((r.left - canvasRect.left) * scale, (r.top - canvasRect.top) * scale, r.width * scale, r.height * scale);
-                    ctx.stroke();
+                    if (!r.width) return; // hidden with the bands section
                     const label = el.options && el.options[el.selectedIndex] ? el.options[el.selectedIndex].text : '';
                     ctx.fillStyle = cs.color;
                     ctx.font = `${cs.fontWeight} ${parseFloat(cs.fontSize) * scale}px ${cs.fontFamily}`;
                     ctx.textBaseline = 'middle';
-                    ctx.textAlign = 'left';
-                    ctx.fillText(label, (r.left - canvasRect.left + 3) * scale, (r.top - canvasRect.top + r.height / 2) * scale);
+                    ctx.textAlign = 'right';
+                    ctx.fillText(label, (r.right - canvasRect.left) * scale, (r.top - canvasRect.top + r.height / 2) * scale);
                     return;
                 }
 
@@ -1658,21 +1684,153 @@
             });
         }
 
-        // Credit strip under the copied chart, since the image leaves the page footer behind.
-        // Splits over two lines when the chart is too narrow for one (phones).
-        function getSnapshotCredit(ctx, cssWidth) {
-            const font = size => `500 ${size}px Inter, sans-serif`;
-            const oneLine = 'Decode \u00b7 Powered by CoinGecko API \u00b7 Not financial advice';
-            ctx.font = font(11);
-            const lines = ctx.measureText(oneLine).width <= cssWidth - 24
-                ? [oneLine]
-                : ['Decode \u00b7 Not financial advice', 'Powered by CoinGecko API'];
-            return { lines, font, height: lines.length * 16 + 10 };
+        // Shapes offered by the camera button, in CSS pixels for the whole picture. Saved at twice this size.
+        const SNAPSHOT_SHAPES = { '3:2': [1080, 720], '1:1': [860, 860], '4:5': [800, 1000] };
+        const SNAPSHOT_SCALE = 2;
+
+        function closeSnapshotMenu() {
+            document.getElementById('snapshotMenu').classList.add('hidden');
+            document.getElementById('snapshotBtn').setAttribute('aria-expanded', 'false');
         }
 
-        async function copyChartToClipboard() {
+        function toggleSnapshotMenu() {
+            const menu = document.getElementById('snapshotMenu');
+            if (!menu.classList.contains('hidden')) { closeSnapshotMenu(); return; }
+            if (!chart) { showCopyFeedback(false); return; }
+            menu.classList.remove('hidden');
+            document.getElementById('snapshotBtn').setAttribute('aria-expanded', 'true');
+            menu.querySelector('[aria-current="true"]').focus({ preventScroll: true });
+        }
+
+        document.addEventListener('pointerdown', e => {
+            if (!e.target.closest('#snapshotMenu, #snapshotBtn')) closeSnapshotMenu();
+        });
+        document.addEventListener('keydown', e => {
+            if (e.key !== 'Escape' || document.getElementById('snapshotMenu').classList.contains('hidden')) return;
+            closeSnapshotMenu();
+            document.getElementById('snapshotBtn').focus();
+        });
+
+        // Header for the copied picture: Decode logo and wordmark on the left, chart title on the right.
+        // Drawn in CSS pixels. The logo and wordmark come from the images already loaded in the page header.
+        function drawSnapshotHeader(ctx, width, height, pad) {
+            const midY = height / 2;
+            const ready = img => img && img.complete && img.naturalWidth > 0;
+            const logo = document.querySelector('header img[src="/decode.png"]');
+            const wordmark = document.querySelector('header img[src="/decode-wordmark.png"]');
+            ctx.save();
+            ctx.textBaseline = 'middle';
+            ctx.imageSmoothingQuality = 'high';
+
+            let x = pad;
+            if (ready(logo)) {
+                ctx.save();
+                ctx.beginPath();
+                ctx.arc(x + 18, midY, 18, 0, Math.PI * 2);
+                ctx.clip();
+                ctx.drawImage(logo, x, midY - 18, 36, 36);
+                ctx.restore();
+                x += 48;
+            }
+            if (ready(wordmark)) ctx.drawImage(wordmark, x, midY - 10, 90, 20);
+
+            const title = 'TAO Tensor Law';
+            const subtitle = 'Bittensor Power-Law Chart';
+            const titleFont = '600 24px Inter, sans-serif';
+            const subtitleFont = '400 16px Inter, sans-serif';
+            ctx.font = titleFont;
+            const titleWidth = ctx.measureText(title).width;
+            ctx.font = subtitleFont;
+            const left = width - pad - (titleWidth + 25 + ctx.measureText(subtitle).width);
+            ctx.textAlign = 'left';
+            ctx.fillStyle = '#64748b';
+            ctx.fillText(subtitle, left + titleWidth + 25, midY + 1);
+            ctx.fillStyle = '#0f172a';
+            ctx.font = titleFont;
+            ctx.fillText(title, left, midY);
+            ctx.fillStyle = '#cbd5e1';
+            ctx.fillRect(left + titleWidth + 12, midY - 10, 1, 20);
+            ctx.restore();
+        }
+
+        // Legend entries for the picture, wrapped into centred rows. Empty when the Legend switch is off.
+        function getSnapshotLegend(ctx, width) {
+            if (!legendCheckbox.checked) return [];
+            ctx.font = '400 11px Inter, sans-serif';
+            const rows = [];
+            document.querySelectorAll('#chartLegend button:not(.off)').forEach(b => {
+                const label = b.querySelector('.lgd-label').textContent;
+                const line = getComputedStyle(b.querySelector('.lgd-line'));
+                const item = { label, color: line.borderTopColor, dashed: line.borderTopStyle === 'dashed', thickness: parseFloat(line.borderTopWidth), width: 28 + ctx.measureText(label).width };
+                const row = rows[rows.length - 1];
+                if (row && row.width + 16 + item.width <= width) { row.items.push(item); row.width += 16 + item.width; }
+                else rows.push({ items: [item], width: item.width });
+            });
+            return rows;
+        }
+
+        function drawSnapshotLegend(ctx, rows, width, top) {
+            ctx.save();
+            ctx.font = '400 11px Inter, sans-serif';
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'middle';
+            rows.forEach((row, i) => {
+                let x = (width - row.width) / 2;
+                const y = top + i * 18 + 9;
+                row.items.forEach(item => {
+                    ctx.strokeStyle = item.color;
+                    ctx.lineWidth = item.thickness;
+                    ctx.setLineDash(item.dashed ? [4, 3] : []);
+                    ctx.beginPath();
+                    ctx.moveTo(x, y);
+                    ctx.lineTo(x + 22, y);
+                    ctx.stroke();
+                    ctx.fillStyle = '#475569';
+                    ctx.fillText(item.label, x + 28, y);
+                    x += item.width + 16;
+                });
+            });
+            ctx.restore();
+        }
+
+        // Corner of the plot where the Model Metrics panel hides least of the price line. Bottom right comes first
+        // because the plot is usually empty there, below the bands.
+        function getSnapshotPanelSpot(panelWidth, panelHeight) {
+            const { left, right, top, bottom } = chart.chartArea;
+            const gap = 12;
+            const spots = [
+                [right - gap - panelWidth, bottom - gap - panelHeight],
+                [left + gap, top + gap],
+                [left + gap, bottom - gap - panelHeight],
+                [right - gap - panelWidth, top + gap]
+            ];
+            const points = chart.getDatasetMeta(5).data;
+            const hidden = ([x, y]) => points.filter(p => p.x > x - 8 && p.x < x + panelWidth + 8 && p.y > y - 8 && p.y < y + panelHeight + 8).length;
+            const counts = spots.map(hidden);
+            return spots[counts.indexOf(Math.min(...counts))];
+        }
+
+        // Redraws the live chart at another size, hands it to draw(), then puts it back.
+        // It all happens before the browser paints, so nothing moves on screen.
+        function withChartSize(width, height, ratio, draw) {
+            const { width: oldWidth, height: oldHeight } = chart;
+            const redraw = (w, h) => { chart.stop(); chart.resize(w, h); chart.draw(); };
+            chart.setActiveElements([]);
+            chart.tooltip.setActiveElements([], { x: 0, y: 0 });
+            try {
+                chart.options.devicePixelRatio = ratio;
+                redraw(width, height);
+                draw();
+            } finally {
+                delete chart.options.devicePixelRatio;
+                redraw(oldWidth, oldHeight);
+            }
+        }
+
+        async function copyChartToClipboard(shape) {
             const originalCanvas = document.getElementById('powerLawChart');
-            if (!originalCanvas) return;
+            closeSnapshotMenu();
+            if (!originalCanvas || !chart || !SNAPSHOT_SHAPES[shape]) return;
 
             if (!navigator.clipboard || typeof ClipboardItem === 'undefined') {
                 console.error("Clipboard image API unavailable (needs a secure context).");
@@ -1685,34 +1843,45 @@
                 // Safari discards the user-activation token if clipboard.write() is first awaited
                 // inside the async toBlob callback, so the promise must be created up front.
                 const blobPromise = new Promise((resolve, reject) => {
-                    const canvasRect = originalCanvas.getBoundingClientRect();
-                    const scale = canvasRect.width > 0 ? originalCanvas.width / canvasRect.width : 1;
+                    const scale = SNAPSHOT_SCALE;
+                    const [frameWidth, frameHeight] = SNAPSHOT_SHAPES[shape];
+                    const pad = 24;
+                    const headerHeight = 68;
 
                     const tempCanvas = document.createElement('canvas');
                     const tempCtx = tempCanvas.getContext('2d');
-                    const credit = getSnapshotCredit(tempCtx, originalCanvas.width / scale);
-                    tempCanvas.width = originalCanvas.width;
-                    tempCanvas.height = originalCanvas.height + Math.round(credit.height * scale);
+                    const legend = getSnapshotLegend(tempCtx, frameWidth - pad * 2);
+                    const chartTop = headerHeight + 12 + legend.length * 18;
+                    tempCanvas.width = frameWidth * scale;
+                    tempCanvas.height = frameHeight * scale;
 
                     // Page background so the transparent chart canvas copies cleanly.
                     tempCtx.fillStyle = '#fafafa';
                     tempCtx.fillRect(0, 0, tempCanvas.width, tempCanvas.height);
-                    tempCtx.drawImage(originalCanvas, 0, 0);
 
-                    // Overlay the Model Metrics panel when visible and expanded.
-                    try {
-                        drawModelPanelOnto(tempCtx, canvasRect, scale);
-                    } catch (e) {
-                        console.error('Panel overlay failed:', e);
-                    }
+                    tempCtx.save();
+                    tempCtx.scale(scale, scale);
+                    drawSnapshotHeader(tempCtx, frameWidth, headerHeight, pad);
+                    drawSnapshotLegend(tempCtx, legend, frameWidth, headerHeight + 8);
+                    tempCtx.fillStyle = '#e2e8f0';
+                    tempCtx.fillRect(0, headerHeight, frameWidth, 1);
+                    tempCtx.restore();
 
-                    // Credit strip below the chart.
-                    tempCtx.font = credit.font(11 * scale);
-                    tempCtx.fillStyle = '#64748b';
-                    tempCtx.textAlign = 'center';
-                    tempCtx.textBaseline = 'middle';
-                    credit.lines.forEach((line, i) => {
-                        tempCtx.fillText(line, tempCanvas.width / 2, originalCanvas.height + (i * 16 + 10) * scale);
+                    const panelRect = document.getElementById('modelPanel').getBoundingClientRect();
+                    withChartSize(frameWidth - pad * 2, frameHeight - chartTop - 14, scale, () => {
+                        tempCtx.save();
+                        tempCtx.translate(pad * scale, chartTop * scale);
+                        tempCtx.drawImage(originalCanvas, 0, 0);
+
+                        // Overlay the Model Metrics panel when visible and expanded.
+                        try {
+                            const shrink = 0.85; // a little smaller than on screen, so it covers less of the chart
+                            const [x, y] = getSnapshotPanelSpot(panelRect.width * shrink, panelRect.height * shrink);
+                            drawModelPanelOnto(tempCtx, { left: panelRect.left - x / shrink, top: panelRect.top - y / shrink }, scale * shrink);
+                        } catch (e) {
+                            console.error('Panel overlay failed:', e);
+                        }
+                        tempCtx.restore();
                     });
 
                     tempCanvas.toBlob((blob) => blob ? resolve(blob) : reject(new Error('toBlob returned null')), 'image/png');
@@ -2167,6 +2336,10 @@
             if (bandsDateSelect) bandsDateSelect.addEventListener('change', updateBandLevels);
 
             // Legend off by default; user enables via the switch
+            if (metricsCheckbox) {
+                metricsCheckbox.checked = false;
+                metricsCheckbox.addEventListener('change', applyMetricsVisibility);
+            }
             if (legendCheckbox) {
                 legendCheckbox.checked = false;
                 legendCheckbox.addEventListener('change', applyLegendVisibility);
