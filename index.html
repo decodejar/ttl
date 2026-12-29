@@ -206,7 +206,7 @@
             <span class="tb-rule" aria-hidden="true"></span>
             <div class="tb-title">
                 <h1>TAO Tensor Law</h1>
-                <span id="modelName" class="tb-sub">Bittensor Price Model</span>
+                <span id="modelName" class="tb-sub">TAO Power Law</span>
             </div>
             <div id="topStatusBar">
                 <div id="lastPriceDiv" class="hidden"></div>
@@ -2707,7 +2707,7 @@
                 if (bitcoinModel === (button.value === 'B')) return;
                 bitcoinModel = !bitcoinModel;
                 modelButtons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
-                document.getElementById('modelName').textContent = bitcoinModel ? 'TAO Bitcoin Ratio' : 'Bittensor Price Model';
+                document.getElementById('modelName').textContent = bitcoinModel ? 'TAO Bitcoin Ratio' : 'TAO Power Law';
                 createOrUpdateChart();
             }));
             const bandsDateSelect = document.getElementById('bandsDateSelect');
