@@ -1891,17 +1891,20 @@
             document.querySelectorAll('.size-switch button').forEach(b => b.setAttribute('aria-pressed', String(b === picked)));
         });
 
-        // Header for the copied picture: the chart name, then the latest price and date. Drawn in CSS pixels.
+        // Header for the copied picture: the brand, the chart name, then the latest price and date, as in the page's top bar. Drawn in CSS pixels.
         function drawSnapshotHeader(ctx, height, pad) {
             const baseline = height / 2 + 8.75;
-            let x = pad;
+            let x = drawSnapshotBrand(ctx, height / 2, pad) + 14;
             ctx.save();
+            ctx.fillStyle = ink().border;
+            ctx.fillRect(x, height / 2 - 10, 1, 20);
+            x += 15;
             ctx.textAlign = 'left';
             ctx.textBaseline = 'alphabetic';
             ctx.font = '701 24px Inter, sans-serif'; // the size and cut of the Decode wordmark
             ctx.fillStyle = ink().title;
             ctx.fillText('TAO Tensor Law', x, baseline);
-            x += ctx.measureText('TAO Tensor Law').width + 28;
+            x += ctx.measureText('TAO Tensor Law').width + 20;
 
             // Latest price and its date, read from the page's top bar so the two always agree
             const price = lastPriceDiv.querySelector('span');
@@ -1916,7 +1919,7 @@
             ctx.restore();
         }
 
-        // Decode logo and wordmark for the bottom left of the copied picture, from the images already loaded in the page header
+        // Decode logo and wordmark for the copied picture, from the images already loaded in the page header. Returns where they end.
         function drawSnapshotBrand(ctx, midY, x) {
             const ready = img => img && img.complete && img.naturalWidth > 0;
             const logo = document.querySelector('header img[src="/decode.png"]');
@@ -1932,8 +1935,12 @@
                 ctx.restore();
                 x += 43;
             }
-            if (ready(wordmark)) ctx.drawImage(wordmark, x, midY - 9, 81, 18);
+            if (ready(wordmark)) {
+                ctx.drawImage(wordmark, x, midY - 9, 81, 18);
+                x += 81;
+            }
             ctx.restore();
+            return x;
         }
 
         // The Model Metrics panel goes in the same place in the picture as on screen. The picture has its own
@@ -1992,7 +1999,7 @@
                     const pad = 24;
                     const padRight = 12; // the same small gap as on the page
                     const headerHeight = 64;
-                    const footerHeight = 58;
+                    const footerHeight = 14; // a little room under the dates
 
                     const tempCanvas = document.createElement('canvas');
                     const tempCtx = tempCanvas.getContext('2d');
@@ -2007,7 +2014,6 @@
                     tempCtx.save();
                     tempCtx.scale(scale, scale);
                     drawSnapshotHeader(tempCtx, headerHeight, pad);
-                    drawSnapshotBrand(tempCtx, frameHeight - footerHeight / 2 - 2, pad);
                     tempCtx.fillStyle = ink().border;
                     tempCtx.fillRect(0, headerHeight, frameWidth, 1);
                     tempCtx.restore();
