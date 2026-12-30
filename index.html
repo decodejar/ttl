@@ -1152,7 +1152,7 @@
                  const tMax = xToTime(axisMaxDay);
                  const spanDays = (tMax - tMin) / msPerDay;
 
-                 const newTicks = [];
+                 const newTicks = []; // all in UTC, like the prices, so every visitor sees the same labels
                  const pushTick = (date, label) => {
                      const x = timeToX(date.getTime());
                      if (x >= axisMinDay && x <= axisMaxDay) newTicks.push({ value: x, label });
@@ -1165,29 +1165,29 @@
                  // contain a 1-January) still get labelled ticks instead of a blank axis.
                  if (spanDays > 365 * 2.2) {
                      // Wide view: one tick per calendar year.
-                     for (let y = dMin.getFullYear(); y <= dMax.getFullYear() + 1; y++) {
-                         pushTick(new Date(y, 0, 1), y.toString());
+                     for (let y = dMin.getUTCFullYear(); y <= dMax.getUTCFullYear() + 1; y++) {
+                         pushTick(new Date(Date.UTC(y, 0, 1)), y.toString());
                      }
                  } else if (spanDays > 120) {
                      // Medium view: quarterly ticks; the year label appears on January.
-                     let y = dMin.getFullYear();
-                     let m = Math.floor(dMin.getMonth() / 3) * 3;
+                     let y = dMin.getUTCFullYear();
+                     let m = Math.floor(dMin.getUTCMonth() / 3) * 3;
                      for (let i = 0; i < 48; i++) {
-                         const d = new Date(y, m, 1);
+                         const d = new Date(Date.UTC(y, m, 1));
                          if (d.getTime() > tMax) break;
-                         pushTick(d, m === 0 ? y.toString() : d.toLocaleDateString(undefined, { month: 'short' }));
+                         pushTick(d, m === 0 ? y.toString() : d.toLocaleDateString(undefined, { month: 'short', timeZone: 'UTC' }));
                          m += 3; if (m > 11) { m -= 12; y++; }
                      }
                  } else {
                      // Zoomed-in view: monthly ticks; show month+year on January, month elsewhere.
-                     let y = dMin.getFullYear();
-                     let m = dMin.getMonth();
+                     let y = dMin.getUTCFullYear();
+                     let m = dMin.getUTCMonth();
                      for (let i = 0; i < 48; i++) {
-                         const d = new Date(y, m, 1);
+                         const d = new Date(Date.UTC(y, m, 1));
                          if (d.getTime() > tMax) break;
                          pushTick(d, m === 0
-                             ? d.toLocaleDateString(undefined, { month: 'short', year: 'numeric' })
-                             : d.toLocaleDateString(undefined, { month: 'short' }));
+                             ? d.toLocaleDateString(undefined, { month: 'short', year: 'numeric', timeZone: 'UTC' })
+                             : d.toLocaleDateString(undefined, { month: 'short', timeZone: 'UTC' }));
                          m += 1; if (m > 11) { m -= 12; y++; }
                      }
                  }
@@ -1196,7 +1196,7 @@
                  if (newTicks.length === 0) {
                      [tMin, (tMin + tMax) / 2, tMax].forEach(t => {
                          const d = new Date(t);
-                         pushTick(d, d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }));
+                         pushTick(d, d.toLocaleDateString(undefined, { month: 'short', day: 'numeric', timeZone: 'UTC' }));
                      });
                  }
 
