@@ -1982,7 +1982,7 @@
             togglePanel();
         }
 
-        // Header for the copied picture: the brand, the chart name, then the latest price and date, as in the page's top bar. Drawn in CSS pixels.
+        // Header for the copied picture: the brand, the chart name, then the latest price, distance from trend and date, as in the page's top bar. Drawn in CSS pixels.
         function drawSnapshotHeader(ctx, height, pad, width, stacked) {
             const baseline = height / 2 + 8.75;
             const modelName = bitcoinModel ? 'Bitcoin Ratio' : 'Power Law';
@@ -2010,9 +2010,10 @@
                 x += ctx.measureText(modelName).width + 28;
             }
 
-            // Latest price and its date, read from the page's top bar so the two always agree
+            // Latest price, distance from trend and date, read from the page's top bar so the two always agree
             const price = lastPriceDiv.querySelector('span');
             const date = dataStatusDiv.querySelector('.font-sans');
+            const gap = priceZoneDiv.querySelector('.trend-gap')?.lastChild.textContent; // without the comma
             if (price && date) {
                 if (stacked) { // on the right, and smaller only if a longer price or date would not fit
                     const length = () => ctx.measureText(price.textContent).width + 14 + ctx.measureText(date.textContent).width;
@@ -2021,10 +2022,19 @@
                     x = width - pad - length();
                 }
                 ctx.fillStyle = ink().title;
-                ctx.fillText(price.textContent, x, baseline);
+                const line = stacked && gap ? height / 2 + 0.25 : baseline;
+                ctx.fillText(price.textContent, x, line);
                 x += ctx.measureText(price.textContent).width + 14;
                 ctx.fillStyle = ink().text;
-                ctx.fillText(date.textContent, x, baseline);
+                if (gap && !stacked) {
+                    ctx.fillText(gap, x, baseline);
+                    x += ctx.measureText(gap).width + 14;
+                }
+                ctx.fillText(date.textContent, x, line);
+                if (gap && stacked) { // under the price, level with the model name
+                    ctx.font = '500 14px Inter, sans-serif';
+                    ctx.fillText(gap, width - pad - ctx.measureText(gap).width, height / 2 + 17.25);
+                }
             }
             ctx.restore();
         }
