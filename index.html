@@ -594,6 +594,16 @@
             { least: 181, average: 182.6, months: [0, 6], days: [] }
         ];
         const MOST_DATES = 14; // across the chart
+        const MOST_PRICES = 9; // up the chart, once it is zoomed in
+        // The finest step of 1, 2 or 5 times a power of ten that fits. The top is where a log axis is tightest.
+        function priceStep(min, max, perDecade) {
+            for (let size = Math.pow(10, Math.floor(Math.log10((max - min) / MOST_PRICES))); ; size *= 10) {
+                for (const step of [size, size * 2, size * 5]) {
+                    const last = Math.floor(max / step), count = last - Math.ceil(min / step) + 1;
+                    if (count < 2 || (count <= MOST_PRICES && Math.log10(last / (last - 1)) * perDecade >= 24)) return step;
+                }
+            }
+        }
         const MONTH_NAME = new Intl.DateTimeFormat(undefined, { month: 'short', timeZone: 'UTC' });
         const DAY_NAME = new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric', timeZone: 'UTC' });
         const Y_AXIS_BOTTOM_PADDING = 0.1;
@@ -1450,44 +1460,23 @@
             };
 
             function yAxisAfterBuildTicks(axis) {
-                const newTicks = [];
-                const min = axis.min;
-                const max = axis.max;
+                const { min, max } = axis, decades = Math.log10(max / min);
+                const prices = new Map(); // each gridline's price, and whether it is named
 
-                let startingPower = Math.floor(Math.log10(min));
-                let currentMagnitude = Math.pow(10, startingPower);
-
-                while (currentMagnitude < max) {
+                // A line at 1 to 9 times every power of ten. Over a wide range the names are $10, $100, $1,000, or $10, $20, $50, $100.
+                for (let power = Math.pow(10, Math.floor(Math.log10(min))); power < max; power *= 10) {
                     for (let i = 1; i <= 9; i++) {
-                        const tickValue = currentMagnitude * i;
-                        if (tickValue > max) break;
-                        if (tickValue >= min) {
-                            newTicks.push({ value: tickValue });
-                        }
+                        if (power * i >= min && power * i <= max) prices.set(power * i, decades > 2 ? i === 1 : decades > 1 && [1, 2, 5].includes(i));
                     }
-                    currentMagnitude *= 10;
                 }
-
-                // Sub-decade zoom: a narrow range (e.g. $320-$380) can contain no i*10^p value,
-                // which would blank the axis. Fall back to evenly spaced "nice" ticks so the
-                // zoomed label callback has something to label.
-                if (newTicks.length < 2 && max > min) {
-                    newTicks.length = 0;
-                    const rawStep = (max - min) / 5;
-                    const stepMag = Math.pow(10, Math.floor(Math.log10(rawStep)));
-                    const norm = rawStep / stepMag;
-                    const niceStep = (norm <= 1 ? 1 : norm <= 2 ? 2 : norm <= 5 ? 5 : 10) * stepMag;
-                    const start = Math.ceil(min / niceStep) * niceStep;
-                    for (let v = start; v <= max; v += niceStep) {
-                        newTicks.push({ value: v });
-                    }
-                    if (newTicks.length === 0) {
-                        newTicks.push({ value: min }, { value: (min + max) / 2 }, { value: max });
-                    }
+                // Zoomed in, they go up in one round step instead
+                if (decades <= 1) {
+                    const step = priceStep(min, max, (axis.chart.height - 36) / decades);
+                    for (let n = Math.ceil(min / step); n * step <= max; n++) prices.set(n * step, true);
                 }
 
                 axis.ticks.length = 0;
-                axis.ticks.push(...newTicks);
+                axis.ticks.push(...[...prices].sort((a, b) => a[0] - b[0]).map(([value, named]) => ({ value, named })));
             }
 
             const datasetDefaults = { type: 'line', borderWidth: 1, pointRadius: 0, fill: false };
@@ -1577,28 +1566,12 @@
                                position: 'right', border: { display: false },
                                afterFit: axis => { axis.width = PRICE_COLUMN; },
                                ticks: {
-                                   padding: 6,
+                                   padding: 6, autoSkip: false,
                                    color: () => ink().text, font: { family: "'Inter', sans-serif", size: 10 },
                                    callback: function(value, index, ticks) {
-                                       if (value <= 0) return '';
-                                       const logVal = Math.log10(value);
-                                       const isPowerOfTen = Math.abs(logVal - Math.round(logVal)) < 1e-9;
-                                       // Decades currently in view. When zoomed in, a range may contain no power
-                                       // of ten (e.g. $250-$450), so label finer ticks rather than leaving it blank.
-                                       const decades = Math.log10(this.max) - Math.log10(this.min);
-                                       const mantissa = value / Math.pow(10, Math.floor(logVal + 1e-9));
-                                       const near = (a, b) => Math.abs(a - b) < 1e-6;
-                                       let show;
-                                       if (decades > 2) {
-                                           show = isPowerOfTen;
-                                       } else if (decades > 0.7) {
-                                           show = isPowerOfTen || near(mantissa, 2) || near(mantissa, 5);
-                                       } else {
-                                           show = true; // very zoomed: label every generated (1-9) tick
-                                       }
-                                       if (!show) return '';
+                                       if (!ticks[index].named) return '';
                                        // Left out behind the Auto button, or where it would touch a price tag
-                                       const chartHeight = this.chart.height - 36, up = (logVal - Math.log10(this.min)) / decades * chartHeight;
+                                       const chartHeight = this.chart.height - 36, up = Math.log10(value / this.min) / Math.log10(this.max / this.min) * chartHeight;
                                        const free = up > AUTO_BUTTON && !priceTags(this, chartHeight).some(tag => Math.abs(tag.up - up) < 13);
                                        return free ? `$${value.toLocaleString('en-US')}` : '';
                                    }
