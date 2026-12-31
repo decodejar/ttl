@@ -594,6 +594,7 @@
         let baseData = [];
         let daysByIndex = []; // the row for each day number, or the one before it if that day is missing
         let priceData = [];
+        let highestPrice = 0; // the highest daily close
         let activeModelParams = {};
 
         // Switch State: 'N' is Default
@@ -843,6 +844,55 @@
             }
         };
         Chart.register(lineNamesPlugin);
+
+        // Tags in the price column for the latest price, today's trend and the highest daily close, each in its line's colour. The highest is outlined, not filled.
+        // Tags too close to fit are moved apart, and the first one in view keeps its true place.
+        const AUTO_BUTTON = 34; // the lowest pixels of the price column belong to the Auto button
+        function priceTags(axis, height) {
+            const { slope, medianIntercept } = activeModelParams, { price: line, page } = ink();
+            if (!priceData.length || medianIntercept === undefined) return [];
+            const last = priceData[priceData.length - 1], bottom = Math.log10(axis.min);
+            const tags = [
+                { price: last.y, fill: line, text: page },
+                { price: Math.pow(10, slope * Math.log10(modelX(last.x)) + medianIntercept), fill: orangeLineStyle.borderColor, text: '#111827' }
+            ];
+            if (highestPrice > last.y) tags.push({ price: highestPrice, fill: page, text: line, outline: ink().text });
+            tags.forEach(tag => { tag.up = (Math.log10(tag.price) - bottom) / (Math.log10(axis.max) - bottom) * height; }); // pixels above the bottom of the chart
+            const fits = tag => tag.up > AUTO_BUTTON + 7 && tag.up < height + 4;
+            const [first, ...others] = tags.filter(fits);
+            if (!first) return [];
+            let edge = first.up;
+            others.filter(tag => tag.up > first.up).sort((a, b) => a.up - b.up).forEach(tag => { edge = tag.up = Math.max(tag.up, edge + 15); });
+            edge = first.up;
+            others.filter(tag => tag.up <= first.up).sort((a, b) => b.up - a.up).forEach(tag => { edge = tag.up = Math.min(tag.up, edge - 15); });
+            return [first, ...others].filter(fits);
+        }
+        Chart.register({
+            id: 'priceTags',
+            afterDraw: chart => {
+                const { ctx, chartArea: { right, top, bottom }, scales: { y: axis } } = chart;
+                ctx.save();
+                ctx.font = "10px 'Inter', sans-serif";
+                ctx.textBaseline = 'middle';
+                priceTags(axis, bottom - top).forEach(({ price, fill, text, outline, up }) => {
+                    const label = price < 10 ? money(price) : `$${Math.round(price).toLocaleString('en-US')}`;
+                    ctx.fillStyle = fill;
+                    ctx.beginPath();
+                    const inset = outline ? .5 : 0; // the outline stays within the size of the other tags
+                    const box = [right + 2 + inset, bottom - up - 7 + inset, ctx.measureText(label).width + 8 - inset * 2, 14 - inset * 2];
+                    if (ctx.roundRect) ctx.roundRect(...box, 3); else ctx.rect(...box);
+                    ctx.fill();
+                    if (outline) {
+                        ctx.strokeStyle = outline;
+                        ctx.lineWidth = 1;
+                        ctx.stroke();
+                    }
+                    ctx.fillStyle = text;
+                    ctx.fillText(label, right + 6, bottom - up + .5);
+                });
+                ctx.restore();
+            }
+        });
 
         // --- DETAIL THAT FOLLOWS THE ZOOM ---
         // The lines are drawn with only the days that show at the current zoom, so zooming in fills in more, down to every day.
@@ -1142,6 +1192,7 @@
 
             // Calculation - Filter out x <= 0 for valid chart data
             priceData = baseData.map(p => ({ ...p, x: p.dayIndex + activeDayOffset })).filter(p => p.x > 0);
+            highestPrice = priceData.reduce((highest, p) => Math.max(highest, p.y), 0);
 
             const modelPoints = bitcoinModel ? ratioPoints(priceData) : priceData;
             const regression = bitcoinModel ? averageRatio(modelPoints) : linearRegression(modelPoints);
@@ -1559,9 +1610,11 @@
                                        } else {
                                            show = true; // very zoomed: label every generated (1-9) tick
                                        }
-                                       // The lowest 34px belong to the Auto button
-                                       const height = (logVal - Math.log10(this.min)) / decades * (this.chart.height - 36);
-                                       return show && height > 34 ? `$${value.toLocaleString('en-US')}` : '';
+                                       if (!show) return '';
+                                       // Left out behind the Auto button, or where it would touch a price tag
+                                       const chartHeight = this.chart.height - 36, up = (logVal - Math.log10(this.min)) / decades * chartHeight;
+                                       const free = up > AUTO_BUTTON && !priceTags(this, chartHeight).some(tag => Math.abs(tag.up - up) < 13);
+                                       return free ? `$${value.toLocaleString('en-US')}` : '';
                                    }
                                },
                                afterBuildTicks: yAxisAfterBuildTicks,
