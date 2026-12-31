@@ -111,13 +111,15 @@
     </script>
 
     <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <!-- Importing Inter -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <!-- The title only, in the display cut of Inter that the Decode wordmark is drawn in. Weight 701 keeps it apart from the text cut. -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@32,701&text=TAO%20Tensor%20Law&display=swap" rel="stylesheet">
-
+    <!-- Inter, kept on this site. The Greek file is only fetched when an alpha is on screen. The title has its own file, in the display cut of Inter
+         that the Decode wordmark is drawn in, and weight 701 keeps it apart from the text cut. -->
+    <link rel="preload" href="/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/inter-title.woff2" as="font" type="font/woff2" crossorigin>
+    <style>
+@font-face{font-family:Inter;font-style:normal;font-weight:300 700;font-display:swap;src:url(/inter-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Inter;font-style:normal;font-weight:300 700;font-display:swap;src:url(/inter-greek.woff2) format("woff2");unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}
+@font-face{font-family:Inter;font-style:normal;font-weight:701;font-display:swap;src:url(/inter-title.woff2) format("woff2");unicode-range:U+20,U+41,U+4C,U+4F,U+54,U+61,U+65,U+6E-6F,U+72-73,U+77}
+    </style>
 
     <!-- Compiled Tailwind styles. There is no build step, so add or remove rules here by hand. -->
     <style>
@@ -2799,7 +2801,9 @@
                 try { sessionStorage.setItem('model', button.value); } catch (e) {}
                 if (!change) return;
                 fadeToChart();
-                gtag('event', button.value === 'B' ? 'model_bitcoin_ratio' : 'model_power_law'); // counts switches in Google Analytics
+                // Google Analytics counts a switch as a page view, as if each model had its own page
+                const [title, path] = bitcoinModel ? ['Bitcoin Ratio', '/bitcoin-ratio'] : ['Power Law', '/power-law'];
+                gtag('event', 'page_view', { page_title: `${title} | TAO Tensor Law`, page_location: location.origin + path, page_referrer: location.href });
             }));
             metricsTabs.forEach(button => button.addEventListener('click', () => showMetricsTab(button.value)));
             // How solid the panels are, and how much they blur what is behind. It stops at 40, where the text is still easy to read
@@ -2823,6 +2827,9 @@
             }
 
             showBandsCheckbox.addEventListener('change', handleBandToggle);
+            // Google Analytics counts each of the three when it is turned on, not off
+            [[metricsCheckbox, 'show_metrics'], [percentilesCheckbox, 'show_percentiles'], [showBandsCheckbox, 'show_bands']].forEach(([checkbox, name]) =>
+                checkbox.addEventListener('change', () => { if (checkbox.checked) gtag('event', name); }));
             retry.querySelector('button').addEventListener('click', () => createOrUpdateChart());
 
             // The likely model is lit up at once. The prices settle it: the best fit, unless the visitor picked one.
