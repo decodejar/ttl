@@ -2206,7 +2206,8 @@
                     const pad = 24;
                     const padRight = 12; // the same small gap as on the page
                     const headerHeight = 64;
-                    const footerHeight = 56; // room under the chart for the Decode logo
+                    const footerSpace = size === 'small' ? 3 : 12; // makes the space below the logo match the space above the title, taken from the chart so the picture keeps a shape X does not crop
+                    const footerHeight = 56 + footerSpace; // room under the chart for the Decode logo
 
                     const tempCanvas = document.createElement('canvas');
                     const tempCtx = tempCanvas.getContext('2d');
@@ -2224,7 +2225,7 @@
                     tempCtx.fillStyle = ink().border;
                     tempCtx.fillRect(0, headerHeight, frameWidth, 1);
                     tempCtx.fillRect(0, frameHeight - footerHeight, frameWidth, 1);
-                    drawSnapshotBrand(tempCtx, frameHeight - footerHeight / 2 + 0.5, pad);
+                    drawSnapshotBrand(tempCtx, frameHeight - (footerHeight + footerSpace) / 2 + 0.5, pad);
                     tempCtx.restore();
 
                     const panelRect = document.getElementById('modelPanel').getBoundingClientRect();
