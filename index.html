@@ -63,18 +63,13 @@
     }
     </script>
 
-    <!-- Google Analytics. Nothing loads, and no cookies are set, until "I understand" has been pressed. -->
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-EXV4MXZNHJ"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
       gtag('config', 'G-EXV4MXZNHJ');
-      function startAnalytics() {
-        const tag = document.createElement('script');
-        tag.async = true;
-        tag.src = 'https://www.googletagmanager.com/gtag/js?id=G-EXV4MXZNHJ';
-        document.head.append(tag);
-      }
     </script>
 
     <!-- The prices start loading here, before the rest of the page. Without Bitcoin's, only the power law is offered. -->
@@ -425,7 +420,7 @@
             if (!overlay || !main) return;
             var accepted = false;
             try { accepted = sessionStorage.getItem(KEY) === '1'; } catch (e) {}
-            if (accepted) { overlay.remove(); startAnalytics(); return; }
+            if (accepted) { overlay.remove(); return; }
             // The overlay sits inside the chart card, so lock its siblings at every level up to
             // the container (inert on an ancestor would lock the overlay itself).
             var locked = [];
@@ -441,7 +436,6 @@
                 locked.forEach(function (el) { el.removeAttribute('inert'); });
                 if (panel) panel.style.display = '';
                 overlay.remove();
-                startAnalytics();
             });
             try { btn.focus({ preventScroll: true }); } catch (e) { btn.focus(); }
         })();
