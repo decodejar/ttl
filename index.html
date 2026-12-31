@@ -540,13 +540,9 @@
         const percentilesCheckbox = document.getElementById('percentilesCheckbox');
         const metricsCheckbox = document.getElementById('metricsCheckbox');
 
-        // The visitor's own model and top buttons (Metrics, Percentiles, Bands) last through a reload, until the tab is closed
-        let choices = {};
-        try { choices = JSON.parse(sessionStorage.getItem('choices')) || {}; } catch (e) {}
-        function keepChoice(name, value) {
-            choices[name] = value;
-            try { sessionStorage.setItem('choices', JSON.stringify(choices)); } catch (e) {}
-        }
+        // The model the visitor picked lasts through a reload, until the tab is closed. Nothing else does.
+        let keptModel = null;
+        try { keptModel = sessionStorage.getItem('model'); } catch (e) {}
 
         // --- SECTION: CHART CONFIGURATION & CONSTANTS ---
 
@@ -985,7 +981,7 @@
             const best = bestFitModel();
             const bestButton = [...modelButtons].find(b => b.value === best);
             if (bestButton.previousElementSibling) bestButton.parentElement.prepend(bestButton); // the best fit comes first in the switch
-            if (!modelChosen) setModel(choices.model === 'P' || (choices.model === 'B' && baseData[0].btc) ? choices.model : best);
+            if (!modelChosen) setModel(keptModel === 'P' || (keptModel === 'B' && baseData[0].btc) ? keptModel : best);
 
             // Enable Buttons
             offsetButtons.forEach(b => { b.disabled = false; });
@@ -2818,8 +2814,10 @@
             modelButtons.forEach(button => button.addEventListener('click', () => {
                 const change = bitcoinModel !== (button.value === 'B');
                 setModel(button.value);
-                keepChoice('model', button.value);
-                if (change) createOrUpdateChart();
+                try { sessionStorage.setItem('model', button.value); } catch (e) {}
+                if (!change) return;
+                createOrUpdateChart();
+                gtag('event', button.value === 'B' ? 'model_bitcoin_ratio' : 'model_power_law'); // counts switches in Google Analytics
             }));
             metricsTabs.forEach(button => button.addEventListener('click', () => showMetricsTab(button.value)));
             // How solid the panels are: 0 is clear glass, 100 is solid
@@ -2834,11 +2832,8 @@
                 updateBandLevels();
             }));
 
-            // Metrics, Percentiles and Bands all start off on a new visit
-            Object.entries({ metrics: metricsCheckbox, percentiles: percentilesCheckbox, bands: showBandsCheckbox }).forEach(([name, checkbox]) => {
-                checkbox.checked = choices[name] === true;
-                checkbox.addEventListener('change', () => keepChoice(name, checkbox.checked));
-            });
+            // Metrics, Percentiles and Bands always start off, even if the browser remembers them
+            [metricsCheckbox, percentilesCheckbox, showBandsCheckbox].forEach(checkbox => { checkbox.checked = false; });
             if (metricsCheckbox) {
                 metricsCheckbox.addEventListener('change', applyMetricsVisibility);
             }
