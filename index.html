@@ -576,6 +576,8 @@
         let metricsTab = 'model';
         let metricsYear = 0;
         const METRICS_DATES = [{ label: 'Today', years: 0 }, { label: '1 year', years: 1 }, { label: '3 years', years: 3 }, { label: '5 years', years: 5 }];
+        // The date column of the metrics tables. Bitcoin Ratio only has the latest price, so it needs no dates.
+        const dateCell = html => bitcoinModel ? '' : html;
         // The day number that many years after the latest price
         const metricsDay = years => {
             const latest = baseData[baseData.length - 1], date = new Date(latest.time);
@@ -948,7 +950,25 @@
 
         // --- SECTION: CORE APPLICATION LOGIC ---
 
-        async function createOrUpdateChart() {
+        // Switching model fades the old chart out as the new one fades in, over the same 0.6 seconds as Bands
+        let oldChart = null; // a copy of the chart on its way out
+        function fadeToModel() {
+            if (oldChart) oldChart.remove();
+            oldChart = null;
+            if (!chart || matchMedia('(prefers-reduced-motion: reduce)').matches) return createOrUpdateChart('none');
+            const canvas = chart.canvas;
+            const copy = oldChart = document.createElement('canvas');
+            copy.width = canvas.width;
+            copy.height = canvas.height;
+            copy.getContext('2d').drawImage(canvas, 0, 0);
+            copy.style.cssText = `position:absolute;left:${canvas.offsetLeft}px;top:${canvas.offsetTop}px;width:${canvas.offsetWidth}px;height:${canvas.offsetHeight}px;opacity:0;pointer-events:none`;
+            canvas.after(copy);
+            createOrUpdateChart('none');
+            canvas.animate([{ opacity: 0 }, { opacity: 1 }], 600);
+            copy.animate([{ opacity: 1 }, { opacity: 0 }], 600).onfinish = () => copy.remove();
+        }
+
+        async function createOrUpdateChart(mode) {
             loader.style.display = 'flex';
 
             if (baseData.length === 0) {
@@ -1395,7 +1415,8 @@
                 chart.options.scales.y.max = extendedMaxPrice;
                 chart.options.scales.x.afterBuildTicks = xAxisAfterBuildTicks;
                 chart.options.scales.y.afterBuildTicks = yAxisAfterBuildTicks;
-                chart.update();
+                if (mode === 'none') chart.stop(); // anything still moving would carry on over the new chart
+                chart.update(mode);
 
             } else {
                 chart = new Chart(ctx, {
@@ -1786,8 +1807,8 @@
             const ranks = ['99th', '80th', '50th', '20th', '1st'];
             const edge = i => i === 1 || i === 3 ? ' class="band-edge"' : ''; // the 80th and 20th are on the chart only with the bands
             const price = value => '$' + Math.round(value).toLocaleString('en-US'); // whole dollars, so every percentile fits
-            percentilesData.innerHTML = `<tr><td></td>${ranks.map((rank, i) => `<th scope="col"${edge(i)}>${rank}</th>`).join('')}</tr>` +
-                dates.map((prices, row) => `<tr><th scope="row">${METRICS_DATES[row].label}</th>${ranks.map((_, i) => `<td${edge(i)}>${prices ? price(prices[i]) : 'N/A'}</td>`).join('')}</tr>`).join('');
+            percentilesData.innerHTML = `<tr>${dateCell('<td></td>')}${ranks.map((rank, i) => `<th scope="col"${edge(i)}>${rank}</th>`).join('')}</tr>` +
+                dates.map((prices, row) => `<tr>${dateCell(`<th scope="row">${METRICS_DATES[row].label}</th>`)}${ranks.map((_, i) => `<td${edge(i)}>${prices ? price(prices[i]) : 'N/A'}</td>`).join('')}</tr>`).join('');
 
             const bubbleEl = document.querySelector('#bandsSection #bandLevelBubble > span:last-child');
             const expensiveEl = document.querySelector('#bandsSection #bandLevelExpensive > span:last-child');
@@ -1818,13 +1839,13 @@
             };
 
             // The trend is the 50th percentile and the floor is the 1st
-            let rowsHtml = '<tr><td></td><th scope="col">Trend</th><th scope="col">Floor</th></tr>';
+            let rowsHtml = `<tr>${dateCell('<td></td>')}<th scope="col">Trend</th><th scope="col">Floor</th></tr>`;
             targetDates.forEach(item => {
                 const cells = [medianIntercept, p1Intercept].map(intercept => {
                     const price = calculatePrice(metricsDay(item.years), intercept);
                     return `<td>${isNaN(price) ? 'N/A' : '$' + price.toFixed(2)}</td>`;
                 });
-                rowsHtml += `<tr><th scope="row">${item.label}</th>${cells.join('')}</tr>`;
+                rowsHtml += `<tr>${dateCell(`<th scope="row">${item.label}</th>`)}${cells.join('')}</tr>`;
             });
 
             if (dataElement) dataElement.innerHTML = rowsHtml;
@@ -2816,7 +2837,7 @@
                 setModel(button.value);
                 try { sessionStorage.setItem('model', button.value); } catch (e) {}
                 if (!change) return;
-                createOrUpdateChart();
+                fadeToModel();
                 gtag('event', button.value === 'B' ? 'model_bitcoin_ratio' : 'model_power_law'); // counts switches in Google Analytics
             }));
             metricsTabs.forEach(button => button.addEventListener('click', () => showMetricsTab(button.value)));
