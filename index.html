@@ -581,6 +581,21 @@
         const MAX_OFFSET_SEARCH_LIMIT = 789;
         const X_AXIS_PROJECTION_PADDING = 0.25;
         const PRICE_COLUMN = 48; // pixels
+        // The steps the time axis can use, finest first: the days between dates, at least and on average, then which months and days
+        const EVERY_MONTH = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]; // 0 is January
+        const DATE_STEPS = [
+            { least: 1, average: 1, months: EVERY_MONTH, days: Array.from({ length: 30 }, (_, i) => i + 2) },
+            { least: 2, average: 2, months: EVERY_MONTH, days: [3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27] },
+            { least: 4, average: 5, months: EVERY_MONTH, days: [5, 10, 15, 20, 25] },
+            { least: 7, average: 7.6, months: EVERY_MONTH, days: [8, 15, 22] },
+            { least: 14, average: 15.2, months: EVERY_MONTH, days: [15] },
+            { least: 28, average: 30.4, months: EVERY_MONTH, days: [] },
+            { least: 90, average: 91.3, months: [0, 3, 6, 9], days: [] },
+            { least: 181, average: 182.6, months: [0, 6], days: [] }
+        ];
+        const MOST_DATES = 14; // across the chart
+        const MONTH_NAME = new Intl.DateTimeFormat(undefined, { month: 'short', timeZone: 'UTC' });
+        const DAY_NAME = new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric', timeZone: 'UTC' });
         const Y_AXIS_BOTTOM_PADDING = 0.1;
         const Y_AXIS_TOP_PADDING_MIN = 0.1;
         const Y_AXIS_TOP_PADDING_MAX = 0.25;
@@ -1390,78 +1405,46 @@
                  const xToTime = (x) => firstDayTime + ((x - activeDayOffset) - firstDayIndex) * msPerDay;
                  const timeToX = (t) => firstDayIndex + (t - firstDayTime) / msPerDay + activeDayOffset;
 
-                 const tMin = xToTime(axisMinDay);
-                 const tMax = xToTime(axisMaxDay);
-                 const spanDays = (tMax - tMin) / msPerDay;
-
-                 const newTicks = []; // all in UTC, like the prices, so every visitor sees the same labels
-                 const pushTick = (date, label) => {
-                     const x = timeToX(date.getTime());
-                     if (x >= axisMinDay && x <= axisMaxDay) newTicks.push({ value: x, label });
-                 };
-
-                 const dMin = new Date(tMin);
-                 const dMax = new Date(tMax);
-
-                 // Pick tick granularity from the visible time span so zoomed-in views (which may not
-                 // contain a 1-January) still get labelled ticks instead of a blank axis.
-                 if (spanDays > 365 * 2.2) {
-                     // Wide view: one tick per calendar year.
-                     for (let y = dMin.getUTCFullYear(); y <= dMax.getUTCFullYear() + 1; y++) {
-                         pushTick(new Date(Date.UTC(y, 0, 1)), y.toString());
-                     }
-                 } else if (spanDays > 120) {
-                     // Medium view: quarterly ticks; the year label appears on January.
-                     let y = dMin.getUTCFullYear();
-                     let m = Math.floor(dMin.getUTCMonth() / 3) * 3;
-                     for (let i = 0; i < 48; i++) {
-                         const d = new Date(Date.UTC(y, m, 1));
-                         if (d.getTime() > tMax) break;
-                         pushTick(d, m === 0 ? y.toString() : d.toLocaleDateString(undefined, { month: 'short', timeZone: 'UTC' }));
-                         m += 3; if (m > 11) { m -= 12; y++; }
-                     }
-                 } else {
-                     // Zoomed-in view: monthly ticks; show month+year on January, month elsewhere.
-                     let y = dMin.getUTCFullYear();
-                     let m = dMin.getUTCMonth();
-                     for (let i = 0; i < 48; i++) {
-                         const d = new Date(Date.UTC(y, m, 1));
-                         if (d.getTime() > tMax) break;
-                         pushTick(d, m === 0
-                             ? d.toLocaleDateString(undefined, { month: 'short', year: 'numeric', timeZone: 'UTC' })
-                             : d.toLocaleDateString(undefined, { month: 'short', timeZone: 'UTC' }));
-                         m += 1; if (m > 11) { m -= 12; y++; }
-                     }
-                 }
-
-                 // Extreme zoom with no month boundary in view: fall back to dated endpoints.
-                 if (newTicks.length === 0) {
-                     [tMin, (tMin + tMax) / 2, tMax].forEach(t => {
-                         const d = new Date(t);
-                         pushTick(d, d.toLocaleDateString(undefined, { month: 'short', day: 'numeric', timeZone: 'UTC' }));
-                     });
-                 }
-
-                 axis.ticks.length = 0;
-                 const validTicks = newTicks.filter(tick => !isNaN(tick.value) && tick.label);
-
-                 // Leave out any label that would touch the one before it, or hang over the right edge, which would
-                 // shrink the chart to make room. Its gridline stays.
-                 const isLog = axis.type === 'logarithmic';
+                 const isLog = axis.type === 'logarithmic', span = axisMaxDay - axisMinDay;
                  const toPx = v => axis.width * (isLog
                      ? Math.log(v / axisMinDay) / Math.log(axisMaxDay / axisMinDay)
-                     : (v - axisMinDay) / (axisMaxDay - axisMinDay));
+                     : (v - axisMinDay) / span);
                  axis.ctx.save();
                  axis.ctx.font = "10px 'Inter', sans-serif";
+                 const wide = text => axis.ctx.measureText(text).width;
+
+                 // One step for the whole axis, so the dates stay even. It has to fit at the right, where a log axis is tightest.
+                 const perDay = axis.width / (isLog ? axisMaxDay * Math.log(axisMaxDay / axisMinDay) : span); // pixels
+                 const sample = Date.UTC(2026, 8, 28), dayWidth = wide(DAY_NAME.format(sample)), monthWidth = (wide(MONTH_NAME.format(sample)) + wide('2026')) / 2;
+                 const step = DATE_STEPS.find(({ least, average, days }) => span / average <= MOST_DATES && least * perDay >= (days.length ? dayWidth : monthWidth) + 9)
+                     || { months: [0], days: [] };
+
+                 // All in UTC, like the prices, so every visitor sees the same dates
+                 const ticks = [];
+                 const lastYear = new Date(xToTime(axisMaxDay)).getUTCFullYear();
+                 for (let y = new Date(xToTime(axisMinDay)).getUTCFullYear(); y <= lastYear; y++) {
+                     step.months.forEach(m => [1, ...step.days].forEach(d => {
+                         const time = Date.UTC(y, m, d), value = timeToX(time);
+                         if (!(toPx(value) >= 3) || value > axisMaxDay || new Date(time).getUTCMonth() !== m) return; // out of view, or no such day
+                         ticks.push({ value, year: !m && d === 1, label: d > 1 ? DAY_NAME.format(time) : m ? MONTH_NAME.format(time) : String(y) });
+                     }));
+                 }
+                 if (!ticks.length) { // zoomed inside a single day
+                     const value = (axisMinDay + axisMaxDay) / 2;
+                     ticks.push({ value, label: DAY_NAME.format(xToTime(value)) });
+                 }
+
+                 // Leave out any label that would touch the one before it, or hang over an edge, which would
+                 // shrink the chart to make room. Its gridline stays.
                  let lastRight = -Infinity;
-                 validTicks.forEach(tick => {
-                     const half = axis.ctx.measureText(tick.label).width / 2;
-                     const x = toPx(tick.value);
-                     if (x - half < lastRight + 6 || x + half > axis.width) tick.label = '';
+                 ticks.forEach(tick => {
+                     const x = toPx(tick.value), half = wide(tick.label) / 2;
+                     if (x - half < Math.max(5, lastRight + 6) || x + half > axis.width) tick.label = '';
                      else lastRight = x + half;
                  });
                  axis.ctx.restore();
-                 axis.ticks.push(...validTicks);
+                 axis.ticks.length = 0;
+                 axis.ticks.push(...ticks);
             };
 
             function yAxisAfterBuildTicks(axis) {
@@ -1582,7 +1565,7 @@
                                    }
                                },
                                afterBuildTicks: xAxisAfterBuildTicks,
-                               grid: { color: () => ink().grid },
+                               grid: { color: context => context.tick && context.tick.year ? ink().grid : ink().gridFaint },
                                border: { color: () => ink().axis }
                            },
                            y: {
