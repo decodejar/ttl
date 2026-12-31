@@ -74,6 +74,15 @@
 
     <!-- External Libraries -->
     <!-- Chart.js pinned to v4 with Subresource Integrity. chartjs-adapter-date-fns removed (no time scale is used). -->
+    <!-- The prices start loading here, before the rest of the page. Without Bitcoin's, only the power law is offered. -->
+    <script>
+      const fetchPrices = () => Promise.all([
+        fetch(`./price_data.json?t=${Date.now()}`),
+        fetch(`./bitcoin_price_data.json?t=${Date.now()}`).then(r => r.ok ? r.json() : []).catch(() => [])
+      ]);
+      let pricesLoading = fetchPrices();
+      pricesLoading.catch(() => {}); // loadPriceData reports it
+    </script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" integrity="sha384-vsrfeLOOY6KuIYKDlmVH5UiBmgIdB1oEf7p01YgWHuqmOHfZr374+odEv96n9tNC" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <!-- Light or dark: follows the device (A) unless the visitor picks dark (D) or light (L) -->
     <script>
@@ -123,7 +132,7 @@
 .underline{text-decoration-line:underline}
 /* Header title */
 .w-px{width:1px}@media (min-width:800px){.md\:text-base{font-size:1rem;line-height:1.5rem}}
-#modelPanel.metrics-off{display:none}
+#modelPanel{transition:opacity .3s,display .3s allow-discrete}#modelPanel.metrics-off{display:none;opacity:0;pointer-events:none}@starting-style{#modelPanel:not(.metrics-off){opacity:0}}@media (prefers-reduced-motion:reduce){#modelPanel{transition:none}}
 /* The footer Disclaimer link glides down to the text and back, because the chart takes swipes and the wheel */
 #disclaimer{padding-bottom:1.5rem;padding-top:1.5rem;scroll-margin-bottom:1rem}#disclaimerLink svg{display:inline-block;height:.625rem;margin-left:.1875rem;transition:transform .2s;width:.625rem}#disclaimerLink.is-down svg{transform:rotate(180deg)}@media (max-width:339px){#disclaimerLink svg{display:none}}@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 /* Slim layout */
@@ -137,13 +146,13 @@
 .tb-tools{align-items:center;display:flex;margin-left:auto;position:relative}.tb-tools #snapshotBtn{margin-right:0}.tb-tools>button,.tb-snap>button{color:#4b5563}
 #aboutPanel{max-height:calc(100vh - 4rem);max-width:calc(100vw - 1rem);overflow-y:auto;padding:.75rem .875rem;width:20rem}#aboutPanel h2{color:#111827;font-weight:600;margin-bottom:.375rem}#aboutPanel p{line-height:1.55}#aboutPanel p+p{margin-top:.625rem}@media (max-width:499px){#aboutPanel{max-height:calc(100dvh - 10rem)}}#settingsMenu,#aboutPanel{border:1px solid #e5e7eb;border-radius:.5rem;box-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);color:#4b5563;font-size:.8125rem;position:absolute;right:0;top:calc(100% + .25rem);z-index:60}#settingsMenu{padding:.375rem .875rem .5rem;width:17rem}@media (max-width:359px){.tb-tools{position:static}#settingsMenu,#aboutPanel{right:.5rem}}#settingsMenu.hidden,#aboutPanel.hidden{display:none}
 .set-row{align-items:center;display:flex;font-weight:500;height:2.125rem;justify-content:space-between;position:relative}
-.set-values{border-top:1px solid #e5e7eb;display:grid;gap:.375rem;margin-top:.375rem;padding:.625rem 0 .25rem}.set-values>div{align-items:center;display:flex}.set-values>div>span:last-child{margin-left:auto}.set-values>div:empty,.set-row.hidden{display:none}.set-range{align-items:center;display:flex;gap:.5rem}.set-range input{--track:#d1d5db;-webkit-appearance:none;appearance:none;background:linear-gradient(#1a73ff,#1a73ff) 0/calc(var(--fill,.8)*(100% - 1rem) + .5rem) 4px no-repeat,linear-gradient(var(--track),var(--track)) 50%/100% 4px no-repeat;cursor:pointer;height:1.5rem;margin:0;width:6.5rem}.set-range input::-webkit-slider-thumb{-webkit-appearance:none;background:#1a73ff;border:0;border-radius:50%;height:1rem;width:1rem}.set-range input::-moz-range-thumb{background:#1a73ff;border:0;border-radius:50%;height:1rem;width:1rem}.set-range input::-moz-range-track{background:none}.set-range input:focus{outline:none}.set-range input:focus-visible{border-radius:.375rem;box-shadow:0 0 0 2px rgba(26,115,255,.35)}.set-range output{font-variant-numeric:tabular-nums;text-align:right;width:2.25rem}#settingsMenu{max-height:calc(100dvh - 4rem);overflow-y:auto}
+.set-values{border-top:1px solid #e5e7eb;display:grid;gap:.375rem;margin-top:.375rem;padding:.625rem 0 .25rem}.set-values>div{align-items:center;display:flex}.set-values>div>span:last-child{margin-left:auto}.set-values>div:empty,.set-row.hidden{display:none}.set-range{align-items:center;display:flex;gap:.5rem}.set-range input{--track:#d1d5db;-webkit-appearance:none;appearance:none;background:linear-gradient(#1a73ff,#1a73ff) 0/calc(var(--fill,.6667)*(100% - 1rem) + .5rem) 4px no-repeat,linear-gradient(var(--track),var(--track)) 50%/100% 4px no-repeat;cursor:pointer;height:1.5rem;margin:0;width:6.5rem}.set-range input::-webkit-slider-thumb{-webkit-appearance:none;background:#1a73ff;border:0;border-radius:50%;height:1rem;width:1rem}.set-range input::-moz-range-thumb{background:#1a73ff;border:0;border-radius:50%;height:1rem;width:1rem}.set-range input::-moz-range-track{background:none}.set-range input:focus{outline:none}.set-range input:focus-visible{border-radius:.375rem;box-shadow:0 0 0 2px rgba(26,115,255,.35)}#settingsMenu{max-height:calc(100dvh - 4rem);overflow-y:auto}
 #chartCard{padding:0 .25rem .25rem}#modelPanel{border-color:#d1d5db;cursor:grab;left:.75rem;top:.75rem;touch-action:none;-webkit-user-select:none;user-select:none}#modelPanel.dragging,#modelPanel.dragging *{cursor:grabbing}
 #readoutLine{border-left:1px dashed #9ca3af;pointer-events:none;position:absolute;width:0;z-index:10}#readoutDot{background:#111827;border:2px solid #fafafa;border-radius:50%;height:11px;margin:-5.5px 0 0 -5.5px;pointer-events:none;position:absolute;width:11px;z-index:11}#readout{border:1px solid #e5e7eb;border-radius:.5rem;box-shadow:0 4px 6px -1px rgba(0,0,0,.08);color:#6b7280;font-size:.75rem;line-height:1.45;padding:.4375rem .625rem;pointer-events:none;position:absolute;white-space:nowrap;z-index:25}#readoutLine.hidden,#readoutDot.hidden,#readout.hidden{display:none}#readout b{color:#111827;display:block;font-size:.875rem;font-weight:600}#readout .status-dot{height:7px;margin-right:.3125rem;width:7px}.band-now,.trend-gap{align-items:center;display:flex}#priceZoneDiv{gap:inherit}#mainContainer:has(#showBandsCheckbox:checked) .trend-gap .status-dot,#mainContainer:not(:has(#showBandsCheckbox:checked)) .band-now,#mainContainer:not(:has(#showBandsCheckbox:checked)) .band-edge{display:none}
 #autoBtn{background:#fafafa;border:1px solid #d1d5db;border-radius:.375rem;bottom:2rem;color:#374151;font-size:.75rem;font-weight:500;line-height:1;padding:.3125rem .4375rem;position:absolute;right:.375rem;transition:color .15s,background-color .15s,border-color .15s;z-index:16}#autoBtn:hover{color:#111827}#autoBtn[aria-pressed=true]{background:#1a73ff;border-color:#1a73ff;color:#fff}#autoBtn:focus-visible{box-shadow:0 0 0 2px rgba(26,115,255,.35);outline:none}#autoBtn.hidden{display:none}
 #mainContainer:fullscreen{height:100vh}
 /* One text style for every panel, with the sizes and greys of decodejar.com: 14px headings, 12px text */
-#modelPanel,#settingsMenu,#aboutPanel,#readout,#snapshotMenu{-webkit-backdrop-filter:blur(8px) saturate(1.4);backdrop-filter:blur(8px) saturate(1.4);background:rgb(250 250 250/var(--panel-opacity,.8))}#modelPanel,#settingsMenu,#aboutPanel,#readout{color:#6b7280;font-size:.75rem;font-weight:500}#aboutPanel h2{color:#111827;font-size:.875rem;font-weight:600;letter-spacing:-.02em;line-height:1.25rem}#modelPanel [hidden]{display:none}#modelData{flex-direction:row;gap:.75rem;justify-content:space-between}#modelData>div{display:flex;flex-direction:column;gap:0}#modelPrices{border-bottom:1px solid #e5e7eb;margin-bottom:.375rem;padding-bottom:.375rem}#modelPanel table{border-collapse:collapse;font-variant-numeric:tabular-nums;width:100%}#modelPanel th,#modelPanel td{font-weight:500;padding:0;text-align:right}#modelPanel th{color:#6b7280}#modelPanel td{color:#111827}#modelPanel tr>:first-child{text-align:left}#modelPanel tr>:not(:first-child){padding-left:.5rem}@media (max-width:359px){#percentilesData tr>:not(:first-child){padding-left:.25rem}}#modelData>div:empty{display:none}#modelData>div>span{color:#111827;font-variant-numeric:tabular-nums}#modelData .status-dot{height:8px;margin-right:.375rem;width:8px}#modelPanelTop{border-bottom:1px solid #e5e7eb;display:flex}#modelPanelMove{align-items:center;color:#9ca3af;display:flex;margin-left:auto;padding-right:.75rem}#modelPanelMove svg{height:.875rem;width:.875rem}#metricsTabs{display:flex;gap:.75rem;padding:0 .75rem}#metricsTabs button{border-bottom:2px solid transparent;color:#6b7280;font-size:.875rem;font-weight:500;line-height:1.25rem;margin-bottom:-1px;padding:.5rem 0 .375rem;position:relative}#metricsTabs button:hover{color:#111827}#metricsTabs button[aria-pressed=true]{border-color:#1a73ff;color:#111827;font-weight:600}#metricsTabs button:focus,#metricsDates button:focus{outline:none}#metricsTabs button:focus-visible,#metricsDates button:focus-visible{border-radius:.375rem;box-shadow:0 0 0 2px rgba(26,115,255,.35)}#modelPanelBody{font-size:.875rem;line-height:1.375rem;padding-top:.375rem}#metricsDates{background:rgba(255,255,255,.5);border:1px solid #d1d5db;border-radius:.5rem;display:flex;gap:2px;margin:.125rem 0 .375rem;padding:2px}#metricsDates button{border:1px solid transparent;border-radius:.375rem;color:#374151;flex:1 1 0;font-size:.8125rem;font-weight:500;line-height:1.375rem;position:relative;text-align:center;transition:color .15s,background-color .15s,border-color .15s}#metricsDates button[aria-pressed=true]{background:rgba(26,115,255,.12);border-color:#1a73ff;color:#1557c0}#aboutPanel p{font-weight:400;line-height:1.625}.set-values>div>span:last-child{color:#111827;font-variant-numeric:tabular-nums}
+#modelPanel,#settingsMenu,#aboutPanel,#readout,#snapshotMenu{-webkit-backdrop-filter:blur(calc(var(--panel-opacity,.8)*10px)) saturate(calc(1 + var(--panel-opacity,.8)*.5));backdrop-filter:blur(calc(var(--panel-opacity,.8)*10px)) saturate(calc(1 + var(--panel-opacity,.8)*.5));background:rgb(250 250 250/var(--panel-opacity,.8))}#modelPanel,#settingsMenu,#aboutPanel,#readout{color:#6b7280;font-size:.75rem;font-weight:500}#aboutPanel h2{color:#111827;font-size:.875rem;font-weight:600;letter-spacing:-.02em;line-height:1.25rem}#modelPanel [hidden]{display:none}#modelData{flex-direction:row;gap:.75rem;justify-content:space-between}#modelData>div{display:flex;flex-direction:column;gap:0}#modelPrices{border-bottom:1px solid #e5e7eb;margin-bottom:.375rem;padding-bottom:.375rem}#modelPanel table{border-collapse:collapse;font-variant-numeric:tabular-nums;width:100%}#modelPanel th,#modelPanel td{font-weight:500;padding:0;text-align:right}#modelPanel th{color:#6b7280}#modelPanel td{color:#111827}#modelPanel tr>:first-child{text-align:left}#modelPanel tr>:not(:first-child){padding-left:.5rem}@media (max-width:359px){#percentilesData tr>:not(:first-child){padding-left:.25rem}}#modelData>div:empty{display:none}#modelData>div>span{color:#111827;font-variant-numeric:tabular-nums}#modelData .status-dot{height:8px;margin-right:.375rem;width:8px}#modelPanelTop{border-bottom:1px solid #e5e7eb;display:flex}#modelPanelMove{align-items:center;color:#9ca3af;display:flex;margin-left:auto;padding-right:.75rem}#modelPanelMove svg{height:.875rem;width:.875rem}#metricsTabs{display:flex;gap:.75rem;padding:0 .75rem}#metricsTabs button{border-bottom:2px solid transparent;color:#6b7280;font-size:.875rem;font-weight:500;line-height:1.25rem;margin-bottom:-1px;padding:.5rem 0 .375rem;position:relative}#metricsTabs button:hover{color:#111827}#metricsTabs button[aria-pressed=true]{border-color:#1a73ff;color:#111827;font-weight:600}#metricsTabs button:focus,#metricsDates button:focus{outline:none}#metricsTabs button:focus-visible,#metricsDates button:focus-visible{border-radius:.375rem;box-shadow:0 0 0 2px rgba(26,115,255,.35)}#modelPanelBody{font-size:.875rem;line-height:1.375rem;padding-top:.375rem}#metricsDates{background:rgba(255,255,255,.5);border:1px solid #d1d5db;border-radius:.5rem;display:flex;gap:2px;margin:.125rem 0 .375rem;padding:2px}#metricsDates button{border:1px solid transparent;border-radius:.375rem;color:#374151;flex:1 1 0;font-size:.8125rem;font-weight:500;line-height:1.375rem;position:relative;text-align:center;transition:color .15s,background-color .15s,border-color .15s}#metricsDates button[aria-pressed=true]{background:rgba(26,115,255,.12);border-color:#1a73ff;color:#1557c0}#aboutPanel p{font-weight:400;line-height:1.625}.set-values>div>span:last-child{color:#111827;font-variant-numeric:tabular-nums}
 .notice-card{background:#fafafa;border:1px solid #e5e7eb;border-radius:.5rem;box-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);color:#6b7280;font-size:.875rem;line-height:1.625;max-height:100%;overflow-y:auto;padding:1.25rem 1.5rem;text-align:center;width:min(22rem,100%)}#rotateOverlay .notice-card{width:min(16rem,100%)}.notice-card h2{color:#111827;font-size:1rem;font-weight:700;letter-spacing:-.025em;line-height:1.5rem}.notice-card p{margin-top:.5rem}.notice-card svg{color:#6b7280;height:2rem;margin:0 auto .625rem;width:2rem}.notice-btn{border:1px solid #e5e7eb;border-radius:.5rem;color:#374151;font-size:.875rem;font-weight:500;line-height:1;margin-top:1rem;padding:.625rem 1rem;transition:color .15s,background-color .15s,border-color .15s}.notice-btn:hover{color:#1a73ff}.notice-btn:focus{outline:none}.notice-btn:focus-visible{box-shadow:0 0 0 2px rgba(26,115,255,.35)}.notice-main,.notice-main:hover{background:#1a73ff;border-color:#1a73ff;color:#fff}#loader p{color:#6b7280;font-size:.875rem;font-weight:500}#loader .loader{border-width:2px;height:1.75rem;width:1.75rem}
 @media (min-width:768px){#topBar{flex-wrap:nowrap;padding:.5rem 1.25rem}.tb-rule{display:block}#topStatusBar{margin-left:.5rem;order:0}.tb-switches{order:0}.tb-tools{margin-left:0}.tb-title h1{font-size:1.125rem}#chartCard{padding:0 .75rem .375rem}}
 @media (min-width:768px) and (max-width:1023px){#topBar{column-gap:.5rem;padding:.5rem .75rem}.tb-tools button{margin-right:0;padding:.375rem}#topStatusBar{gap:.5rem;margin-left:0;position:relative;top:1.75px}.tb-switches{position:relative;top:1px}.tb-switches label>span{padding-bottom:6.25px;padding-top:7.75px}}
@@ -180,7 +189,7 @@
 /* Any device with a touch screen, laptops included: bigger tap areas, about 44px high. In the top bar they are invisible, so nothing looks different */
 @media (any-pointer:coarse){.tb-model button::before{content:"";height:44px;left:0;position:absolute;right:0;top:calc(50% - 22px)}.tb-tools>button,.tb-snap>button,.set-row .seg button{position:relative}.tb-tools>button::before,.tb-snap>button::before,.set-row .seg button::before{content:"";height:44px;left:0;position:absolute;right:0;top:calc(50% - 22px)}.tb-switches label::after{bottom:-10px;content:"";left:-1.5px;position:absolute;right:-1.5px;top:-2px}#snapshotMenu button{height:2.75rem}.set-row{height:2.875rem}.set-range input{height:2.75rem}.set-row .seg button{height:2.25rem}.theme-switch button{width:2.75rem}.theme-switch svg{height:1rem;width:1rem}.linear-switch button{width:3.25rem}.offset-switch button{padding:0 .625rem}#autoBtn::before{content:"";inset:-11px -7px;position:absolute}#metricsTabs button::before{content:"";inset:-4px -8px;position:absolute}#metricsDates button::before{content:"";inset:-8px -2px -10px;position:absolute}footer a{position:relative}footer a::before{content:"";inset:-14px -6px;position:absolute}@media (max-width:429px){footer span a::before{bottom:-2px}footer div>a::before{top:-2px}}#disclaimer a::before{inset:-8px -6px -20px}}
 @media (any-pointer:coarse) and (min-width:768px){.tb-switches label::after{top:-8px}}
-.dark .tb-wordmark.wordmark-light,.tb-wordmark.wordmark-dark{display:none}@media (min-width:1024px){.dark .tb-wordmark.wordmark-dark{display:block}}
+.dark .tb-wordmark.wordmark-light,.tb-wordmark.wordmark-dark{display:none}@media (min-width:500px) and (max-width:1023px){html:not(.dark) #mainContainer:not(.mobile-fullscreen-landscape) .wordmark-light,.dark #mainContainer:not(.mobile-fullscreen-landscape) .wordmark-dark{display:block}#mainContainer:not(.mobile-fullscreen-landscape) .tb-brand{margin-right:.375rem}}@media (min-width:1024px){.dark .tb-wordmark.wordmark-dark{display:block}}
 :where(.dark) body{background-color:#0a0a0a}:where(.dark) body:has(#mainContainer:fullscreen){background:#0a0a0a}:where(.dark) #mainContainer:fullscreen,:where(.dark) #mainContainer.fake-fullscreen{background:#0a0a0a}
 :where(.dark) .bg-neutral-50{background-color:#0a0a0a}:where(.dark) .bg-neutral-50\/80{background-color:rgba(10,10,10,.8)}:where(.dark) .bg-neutral-50\/95{background-color:rgba(10,10,10,.95)}:where(.dark) .bg-slate-50{background-color:#111}:where(.dark) .bg-slate-800{background-color:#262626}
 :where(.dark) .text-slate-800{color:#fafafa}:where(.dark) .text-slate-700{color:#d4d4d4}:where(.dark) .text-slate-600{color:#d4d4d4}:where(.dark) .text-slate-500{color:#a3a3a3}:where(.dark) .text-slate-400{color:#8f8f8f}:where(.dark) .border-slate-200{border-color:#2e2e2e}:where(.dark) .border-slate-300{border-color:#454545}:where(.dark) .hover\:bg-slate-50:hover,:where(.dark) .hover\:bg-slate-100:hover{background-color:#1f1f1f}
@@ -215,7 +224,7 @@
         <!-- Top Bar: brand, price, switches and tools in one row (two on small screens) -->
         <header id="topBar">
             <a href="https://decodejar.com" target="_blank" rel="noopener noreferrer" class="tb-brand">
-                <img src="/decode.png" alt="Decode logo" width="32" height="32" class="w-8 h-8 rounded-full bg-slate-200" onerror="this.style.display='none'">
+                <img src="/decode-logo.png" alt="Decode logo" width="32" height="32" class="w-8 h-8 rounded-full bg-slate-200" onerror="this.style.display='none'">
                 <img src="/decode-wordmark.png" alt="Decode" width="81" height="18" class="tb-wordmark wordmark-light">
                 <img src="/decode-wordmark-dark.png" alt="Decode" width="81" height="18" class="tb-wordmark wordmark-dark">
             </a>
@@ -233,7 +242,7 @@
                 <label><input type="checkbox" id="metricsCheckbox" class="sr-only"><span>Metrics</span></label>
                 <i class="tb-split" aria-hidden="true"></i>
                 <label><input type="checkbox" id="percentilesCheckbox" class="sr-only"><span>Percentiles</span></label>
-                <label id="showBandsContainer" class="hidden"><input type="checkbox" id="showBandsCheckbox" class="sr-only"><span>Bands</span></label>
+                <label><input type="checkbox" id="showBandsCheckbox" class="sr-only"><span>Bands</span></label>
             </div>
             <div class="tb-tools">
                 <!-- About Button -->
@@ -261,7 +270,7 @@
                         </div>
                     </div>
                     <div class="set-row"><label for="panelOpacity">Panel opacity</label>
-                        <span class="set-range"><input type="range" id="panelOpacity" min="0" max="100" value="80" autocomplete="off"><output for="panelOpacity">80%</output></span>
+                        <span class="set-range"><input type="range" id="panelOpacity" min="40" max="100" value="80" autocomplete="off"></span>
                     </div>
                     <div class="set-row seg-row"><span>Time scale</span>
                         <div class="seg linear-switch" role="group" aria-label="Time scale">
@@ -525,7 +534,6 @@
         const priceZoneDiv = document.getElementById('priceZoneDiv');
         const ctx = document.getElementById('powerLawChart').getContext('2d');
         const modelParamDiv = document.getElementById('modelParamDiv');
-        const showBandsContainer = document.getElementById('showBandsContainer');
         const showBandsCheckbox = document.getElementById('showBandsCheckbox');
         const modelPanel = document.getElementById('modelPanel');
         const projectionData = document.getElementById('projectionData');
@@ -745,13 +753,29 @@
 
         // The Percentiles switch writes each line's name along the line itself, on the right where there is no price
         // history. Zoomed or moved, a name slides left to where its line is in view.
+        let namesShown = 0; // how far the names have faded in, from 0 to 1
+        let namesFrame = 0;
+        const lessMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+        function fadeLineNames() {
+            cancelAnimationFrame(namesFrame);
+            const goal = percentilesCheckbox.checked ? 1 : 0;
+            let last = performance.now();
+            const step = now => {
+                const change = lessMotion() ? 1 : Math.max(0, now - last) / 300; // 0.3 seconds each way
+                last = now;
+                namesShown = goal ? Math.min(1, namesShown + change) : Math.max(0, namesShown - change);
+                if (chart) chart.draw();
+                if (namesShown !== goal) namesFrame = requestAnimationFrame(step);
+            };
+            namesFrame = requestAnimationFrame(step);
+        }
         const lineNamesPlugin = {
             id: 'lineNames',
             afterDatasetsDraw: chart => {
                 const { slope, p1Intercept, p20Intercept, medianIntercept, p80Intercept, p99Intercept } = activeModelParams;
-                if (!percentilesCheckbox.checked || p1Intercept === undefined) return;
+                if (!namesShown || p1Intercept === undefined) return;
                 const { ctx, chartArea: { left, right, top, bottom }, scales: { x: xAxis, y: yAxis } } = chart;
-                const word = right - left < 760 ? '' : ' percentile'; // just the number on narrow charts, which clears the metrics box and the price line
+                const edge = right - left < 760 ? 42 : 56; // room for the price figures
                 ctx.save();
                 ctx.font = "500 12px Inter, sans-serif";
                 ctx.fillStyle = ink().legend;
@@ -760,21 +784,22 @@
                 ctx.lineJoin = 'round';
                 ctx.textAlign = 'center';
                 ctx.textBaseline = 'alphabetic';
-                [['50th', medianIntercept], ['1st', p1Intercept], ['99th', p99Intercept], ['20th', p20Intercept], ['80th', p80Intercept]].forEach(([rank, intercept], i) => {
+                [['50th', medianIntercept], ['1st', p1Intercept], ['99th', p99Intercept], ['20th', p20Intercept], ['80th', p80Intercept]].forEach(([text, intercept], i) => {
                     if (!chart.isDatasetVisible(6 + i) && !chart.isDatasetVisible(11 + i)) return; // the same line, plain or with bands
-                    const text = rank + word;
+                    const withBands = i > 2 && bandFade ? (bandFade.target ? fadedIn : fadedOut)(bandFade.progress) : 1; // the 20th and 80th come and go with Bands
+                    ctx.globalAlpha = namesShown * withBands;
                     const half = ctx.measureText(text).width / 2;
                     const lineY = px => yAxis.getPixelForValue(Math.pow(10, slope * Math.log10(modelX(xAxis.getValueForPixel(px))) + intercept));
                     if (bitcoinModel) { // these lines stop at the latest price, so the names sit level, just after the end
                         const end = xAxis.getPixelForValue(priceData[priceData.length - 1].x);
-                        const x = Math.min(end + 8, right - (word ? 56 : 42) - half * 2);
+                        const x = Math.min(end + 8, right - edge - half * 2);
                         const y = lineY(Math.min(end, x)) + 4;
                         if (x < left || !(y > top + 12 && y < bottom)) return;
                         ctx.strokeText(text, x + half, y);
                         ctx.fillText(text, x + half, y);
                         return;
                     }
-                    for (let px = right - (word ? 56 : 42) - half; px > left + half; px -= 4) { // clears the price figures, and on narrow charts the end of the price line
+                    for (let px = right - edge - half; px > left + half; px -= 4) { // clears the price figures, and on narrow charts the end of the price line
                         const start = lineY(px - half), end = lineY(px + half);
                         if (!(Math.min(start, end) > top + 20 && Math.max(start, end) < bottom)) continue;
                         ctx.translate(px, (start + end) / 2);
@@ -796,10 +821,7 @@
         async function loadPriceData() {
             try {
                 // In a production environment, this path might need adjustment based on where 'price_data.json' is hosted.
-                const [response, bitcoin] = await Promise.all([
-                    fetch(`./price_data.json?t=${new Date().getTime()}`),
-                    fetch(`./bitcoin_price_data.json?t=${new Date().getTime()}`).then(r => r.ok ? r.json() : []).catch(() => []) // without it, only the power law is offered
-                ]);
+                const [response, bitcoin] = await (pricesLoading || fetchPrices());
                 if (!response.ok) throw new Error(`Failed to load data file: ${response.statusText}`);
                 const data = await response.json();
                 if (!Array.isArray(data)) throw new Error("Invalid data format in JSON file");
@@ -819,8 +841,16 @@
                 dataStatusDiv.innerHTML = `<span class="status-dot bg-red-500"></span><span>Data not loaded</span>`;
                 loader.style.display = 'none';
                 return null;
+            } finally {
+                pricesLoading = null; // another try would fetch them again
             }
         }
+
+        // The chart's font, or a second and a half if it is slow, so the labels are not first drawn in another one
+        const chartFont = () => Promise.race([
+            Promise.all([400, 500, 600].map(weight => document.fonts.load(`${weight} 12px Inter`))).catch(() => {}),
+            new Promise(done => setTimeout(done, 1500))
+        ]);
 
         // What the model compares TAO with at a point on the time axis: the day count for the power law, or
         // Bitcoin's price that day, which is only known up to the latest price.
@@ -950,29 +980,33 @@
 
         // --- SECTION: CORE APPLICATION LOGIC ---
 
-        // Switching model fades the old chart out as the new one fades in, over the same 0.6 seconds as Bands
+        // Switching the model, time scale or offset fades the old chart out, then the new one in, over the same 0.6 seconds as Bands
         let oldChart = null; // a copy of the chart on its way out
-        function fadeToModel() {
-            if (oldChart) oldChart.remove();
-            oldChart = null;
-            if (!chart || matchMedia('(prefers-reduced-motion: reduce)').matches) return createOrUpdateChart('none');
+        function fadeToChart() {
+            // While the old chart is still fading out, the new one is hidden, so it can simply be redrawn
+            if (!chart || oldChart || lessMotion()) return createOrUpdateChart();
             const canvas = chart.canvas;
+            const seen = getComputedStyle(canvas).opacity; // less than 1 if it was still fading in
             const copy = oldChart = document.createElement('canvas');
             copy.width = canvas.width;
             copy.height = canvas.height;
             copy.getContext('2d').drawImage(canvas, 0, 0);
             copy.style.cssText = `position:absolute;left:${canvas.offsetLeft}px;top:${canvas.offsetTop}px;width:${canvas.offsetWidth}px;height:${canvas.offsetHeight}px;opacity:0;pointer-events:none`;
             canvas.after(copy);
-            createOrUpdateChart('none');
-            canvas.animate([{ opacity: 0 }, { opacity: 1 }], 600);
-            copy.animate([{ opacity: 1 }, { opacity: 0 }], 600).onfinish = () => copy.remove();
+            createOrUpdateChart();
+            canvas.getAnimations().forEach(fade => fade.cancel());
+            canvas.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: 300, fill: 'backwards' });
+            copy.animate([{ opacity: seen }, { opacity: 0 }], 300).finished.then(() => { copy.remove(); oldChart = null; });
         }
 
-        async function createOrUpdateChart(mode) {
+        let firstLoad = null; // the prices on their way, if any
+        async function createOrUpdateChart() {
             loader.style.display = 'flex';
 
             if (baseData.length === 0) {
-                await loadPriceData();
+                // A tap before the prices arrive waits for the same load, not a second one
+                firstLoad = firstLoad || Promise.all([loadPriceData(), chartFont()]).finally(() => { firstLoad = null; });
+                await firstLoad;
             }
 
             if (!baseData || baseData.length === 0) {
@@ -983,7 +1017,6 @@
                 lastPriceDiv.classList.remove('hidden');
                 priceZoneDiv.innerHTML = `<span class="status-dot bg-slate-300"></span><span class="font-medium font-sans text-slate-600">N/A</span>`;
                 priceZoneDiv.classList.remove('hidden');
-                showBandsContainer.classList.remove('hidden');
                 showBandsCheckbox.disabled = true;
 
                 growthExponentDiv.innerHTML = 'Exponent<span>N/A</span>';
@@ -1415,10 +1448,10 @@
                 chart.options.scales.y.max = extendedMaxPrice;
                 chart.options.scales.x.afterBuildTicks = xAxisAfterBuildTicks;
                 chart.options.scales.y.afterBuildTicks = yAxisAfterBuildTicks;
-                if (mode === 'none') chart.stop(); // anything still moving would carry on over the new chart
-                chart.update(mode);
+                chart.update();
 
             } else {
+                if (!lessMotion()) ctx.canvas.animate([{ opacity: 0 }, { opacity: 1 }], 300);
                 chart = new Chart(ctx, {
                     type: 'line',
                     data: {
@@ -1475,6 +1508,7 @@
                     },
                     options: {
                         responsive: true, maintainAspectRatio: false,
+                        animation: false, // setting up a slide for every point freezes the page; charts fade instead
                         plugins: {
                             // The lines carry their own names instead (lineNamesPlugin).
                             legend: { display: false },
@@ -1602,15 +1636,11 @@
                 });
             }
 
-            showBandsContainer.classList.remove('hidden');
-            showBandsCheckbox.removeEventListener('change', handleBandToggle);
-            showBandsCheckbox.addEventListener('change', handleBandToggle);
-
             linearButtons.forEach(button => button.addEventListener('click', () => {
                 if (linearTime === (button.value === 'on')) return;
                 linearTime = !linearTime;
                 linearButtons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
-                createOrUpdateChart();
+                fadeToChart();
             }));
 
             applyBandVisibility(showBandsCheckbox.checked);
@@ -1628,8 +1658,6 @@
         }
 
         function handleBandToggle() {
-             if (!chart || !bandsSection) return;
-
              const showBands = showBandsCheckbox.checked;
 
              metricsSwitched('bands', showBands);
@@ -1639,11 +1667,13 @@
         }
 
         let bandFade = null; // the fade in progress, if any
+        const fadedOut = progress => Math.max(0, 1 - progress * 2); // opacity of what is leaving, gone by halfway
+        const fadedIn = progress => Math.max(0, progress * 2 - 1); // opacity of what is arriving, from halfway
 
         function animateBandTransition(targetShowBands) {
              if (!chart || (bandFade && bandFade.target === targetShowBands)) return;
 
-             const duration = 600; // 0.6 seconds (Faster)
+             const duration = 600; // 0.3 seconds out, then 0.3 in
              // A second tap during a fade turns that fade around from where it had got to
              const interrupted = bandFade;
              if (interrupted) cancelAnimationFrame(interrupted.frame);
@@ -1692,30 +1722,19 @@
                  const progress = Math.max(0, Math.min(elapsed / duration, 1));
                  fade.progress = progress;
 
-                 // Linear interpolation
-                 const ease = progress;
+                 const paint = (idx, opacity) => {
+                     const ds = datasets[idx], line = chart.getDatasetMeta(idx).dataset;
+                     ds.borderColor = ColorUtils.setAlpha(ds._origBorder, opacity);
+                     ds.backgroundColor = ColorUtils.setAlpha(ds._origBackground, opacity);
+                     if (line && line.options) Object.assign(line.options, { borderColor: ds.borderColor, backgroundColor: ds.backgroundColor });
+                 };
+                 enteringIndices.forEach(idx => paint(idx, fadedIn(progress)));
+                 exitingIndices.forEach(idx => paint(idx, fadedOut(progress)));
 
-                 // Fade In
-                 enteringIndices.forEach(idx => {
-                     const ds = datasets[idx];
-                     const origBorder = ds._origBorder;
-                     const origBg = ds._origBackground;
-
-                     ds.borderColor = ColorUtils.setAlpha(origBorder, ease);
-                     ds.backgroundColor = ColorUtils.setAlpha(origBg, ease);
-                 });
-
-                 // Fade Out
-                 exitingIndices.forEach(idx => {
-                     const ds = datasets[idx];
-                     const origBorder = ds._origBorder;
-                     const origBg = ds._origBackground;
-
-                     ds.borderColor = ColorUtils.setAlpha(origBorder, 1 - ease);
-                     ds.backgroundColor = ColorUtils.setAlpha(origBg, 1 - ease);
-                 });
-
-                 chart.update('none'); // Efficient update without recalculating scales
+                 // Only the first step works out the chart, to bring in the new lines. The rest just redraw it in the new colours.
+                 if (fade.started) chart.draw();
+                 else chart.update('none');
+                 fade.started = true;
 
                  if (progress < 1) {
                      fade.frame = requestAnimationFrame(frame);
@@ -1855,19 +1874,21 @@
         // --- NEW: COPY TO CLIPBOARD ---
 
         // Blurs what is already drawn in a box, as backdrop-filter does on the page
-        function blurBehind(ctx, x, y, width, height, radius) {
+        function blurBehind(ctx, x, y, width, height, scale) {
+            const solid = document.getElementById('panelOpacity').value / 100; // the same sums as the panels' own style
+            const radius = solid * 10 * scale;
             const { e, f } = ctx.getTransform();
             const edge = Math.ceil(radius * 3); // extra all round, so the edges blur evenly
             const w = Math.ceil(width) + edge * 2, h = Math.ceil(height) + edge * 2;
             const filters = 'filter' in ctx;
-            const step = filters ? 1 : radius; // without filters (older Safari), shrinking and stretching the picture blurs it
+            const step = filters ? 1 : Math.max(1, radius); // without filters (older Safari), shrinking and stretching the picture blurs it
             const copy = document.createElement('canvas');
             copy.width = Math.ceil(w / step);
             copy.height = Math.ceil(h / step);
             const small = copy.getContext('2d');
             small.imageSmoothingQuality = ctx.imageSmoothingQuality = 'high';
             small.drawImage(ctx.canvas, x - edge + e, y - edge + f, w, h, 0, 0, copy.width, copy.height);
-            if (filters) ctx.filter = `blur(${radius}px) saturate(1.4)`;
+            if (filters) ctx.filter = `blur(${radius}px) saturate(${1 + solid * 0.5})`;
             ctx.drawImage(copy, x - edge, y - edge, w, h);
             if (filters) ctx.filter = 'none';
         }
@@ -1891,7 +1912,7 @@
             else ctx.rect(px, py, pRect.width * scale, pRect.height * scale);
             ctx.save();
             ctx.clip();
-            blurBehind(ctx, px, py, pRect.width * scale, pRect.height * scale, 8 * scale);
+            blurBehind(ctx, px, py, pRect.width * scale, pRect.height * scale, scale);
             ctx.restore();
             ctx.fillStyle = getComputedStyle(panel).backgroundColor;
             ctx.fill();
@@ -2141,7 +2162,7 @@
         // Decode logo and wordmark for the copied picture, from the images already loaded in the page header. Returns where they end.
         function drawSnapshotBrand(ctx, midY, x) {
             const ready = img => img && img.complete && img.naturalWidth > 0;
-            const logo = document.querySelector('header img[src="/decode.png"]');
+            const logo = document.querySelector('header img[src="/decode-logo.png"]');
             const wordmark = document.querySelector(document.documentElement.classList.contains('dark') ? '.wordmark-dark' : '.wordmark-light');
             ctx.save();
             ctx.imageSmoothingQuality = 'high';
@@ -2824,29 +2845,28 @@
          }
 
         // Initial load
-        window.onload = () => {
+        {
             // Bind click listeners using variables
             offsetButtons.forEach(button => button.addEventListener('click', () => {
                 if (button.value === currentOffsetMode) return;
                 currentOffsetMode = button.value;
                 offsetButtons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
-                createOrUpdateChart();
+                fadeToChart();
             }));
             modelButtons.forEach(button => button.addEventListener('click', () => {
                 const change = bitcoinModel !== (button.value === 'B');
                 setModel(button.value);
                 try { sessionStorage.setItem('model', button.value); } catch (e) {}
                 if (!change) return;
-                fadeToModel();
+                fadeToChart();
                 gtag('event', button.value === 'B' ? 'model_bitcoin_ratio' : 'model_power_law'); // counts switches in Google Analytics
             }));
             metricsTabs.forEach(button => button.addEventListener('click', () => showMetricsTab(button.value)));
-            // How solid the panels are: 0 is clear glass, 100 is solid
+            // How solid the panels are, and how much they blur what is behind. It stops at 40, where the text is still easy to read
             const opacity = document.getElementById('panelOpacity');
             opacity.addEventListener('input', () => {
                 document.documentElement.style.setProperty('--panel-opacity', opacity.value / 100);
-                opacity.style.setProperty('--fill', opacity.value / 100);
-                opacity.nextElementSibling.textContent = `${opacity.value}%`;
+                opacity.style.setProperty('--fill', (opacity.value - opacity.min) / (opacity.max - opacity.min));
             });
             [...metricsDates.children].forEach((button, i) => button.addEventListener('click', () => {
                 metricsYear = i;
@@ -2859,8 +2879,13 @@
                 metricsCheckbox.addEventListener('change', applyMetricsVisibility);
             }
             if (percentilesCheckbox) {
-                percentilesCheckbox.addEventListener('change', () => { metricsSwitched('percentiles', percentilesCheckbox.checked); if (chart) chart.draw(); });
+                percentilesCheckbox.addEventListener('change', () => { metricsSwitched('percentiles', percentilesCheckbox.checked); fadeLineNames(); });
             }
+
+            showBandsCheckbox.addEventListener('change', handleBandToggle);
+
+            // The likely model is lit up at once. The prices settle it: the best fit, unless the visitor picked one.
+            modelButtons.forEach(b => b.setAttribute('aria-pressed', String(b.value === (keptModel === 'P' ? 'P' : 'B'))));
 
             applyMetricsVisibility();
 
