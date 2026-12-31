@@ -136,6 +136,8 @@
 #modelPanel{transition:opacity .25s,display .25s allow-discrete}#modelPanel.metrics-off{display:none;opacity:0;pointer-events:none}@starting-style{#modelPanel:not(.metrics-off){opacity:0}}@media (prefers-reduced-motion:reduce){#modelPanel{transition:none}}
 /* The footer Disclaimer link glides down to the text and back, because the chart takes swipes and the wheel */
 #disclaimer{padding-bottom:1.5rem;padding-top:1.5rem;scroll-margin-bottom:1rem}#disclaimerLink svg{display:inline-block;height:.625rem;margin-left:.1875rem;transition:transform .2s;width:.625rem}#disclaimerLink.is-down svg{transform:rotate(180deg)}@media (max-width:339px){#disclaimerLink svg{display:none}}@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+/* The page only moves between the chart and the small print. Screens too short to show the links row can still scroll to it, but no further */
+@supports (height:100dvh){@media (min-height:480px){html{scroll-snap-type:y mandatory;scrollbar-width:none}#mainContainer{scroll-snap-align:start}footer{scroll-snap-align:end}body.text-closed{overflow:hidden}}@media (max-height:479px){body.text-closed #disclaimer{display:none}}}
 /* Slim layout */
 #mainContainer{flex:none;height:calc(100vh - 2.5rem);height:calc(100dvh - 2.5rem);min-height:420px}@media (max-width:319px){#mainContainer{height:calc(100vh - 3.75rem);height:calc(100dvh - 3.75rem)}}
 #topBar{align-items:center;background:#fafafa;border-bottom:1px solid #e5e7eb;column-gap:.75rem;display:flex;flex-wrap:wrap;padding:.5rem .75rem;position:relative;row-gap:.375rem;z-index:50}
@@ -459,18 +461,26 @@
     </footer>
 
     <script>
-        // The Disclaimer link slides down to the text, then back up to the chart when it is already showing
+        // The page stays at the chart until the Disclaimer link is tapped, so a stray swipe cannot slide it.
+        // The link goes down to the text, then back up to the chart when the text is already showing
         (function () {
-            const link = document.getElementById('disclaimerLink');
+            const link = document.getElementById('disclaimerLink'), body = document.body.classList;
+            const tall = window.matchMedia('(min-height: 480px)');
+            if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; // a reload starts at the chart
             const isDown = () => {
                 const room = document.documentElement.scrollHeight - window.innerHeight;
-                return room > 0 && window.scrollY > room / 2;
+                return !body.contains('text-closed') && room > 0 && window.scrollY > room / 2;
             };
-            const mark = () => link.classList.toggle('is-down', isDown());
+            const mark = () => {
+                if (window.scrollY <= 0) body.add('text-closed');
+                else if (tall.matches) body.remove('text-closed'); // also when the Tab key or a search on the page gets there
+                link.classList.toggle('is-down', isDown());
+            };
             link.addEventListener('click', e => {
                 e.preventDefault();
-                if (isDown()) window.scrollTo(0, 0);
-                else document.getElementById('disclaimer').scrollIntoView({ block: 'end' });
+                if (isDown()) { window.scrollTo(0, 0); return; }
+                body.remove('text-closed');
+                document.getElementById('disclaimer').scrollIntoView({ block: 'end' });
             });
             window.addEventListener('scroll', mark, { passive: true });
             window.addEventListener('resize', mark);
