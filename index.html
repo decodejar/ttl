@@ -1770,11 +1770,9 @@
             const columns = (bitcoinModel ? [0] : [0, 1, 2, 3]).map(pricesIn);
             const ranks = ['99th', '80th', '50th', '20th', '1st'];
             const edge = row => row === 1 || row === 3 ? ' class="band-edge"' : ''; // the 80th and 20th are on the chart only with the bands
-            const cell = (prices, row, attr = '') => `<td${attr}>${prices ? '$' + Math.round(prices[row]).toLocaleString('en-US') : 'N/A'}</td>`; // whole dollars, so every date fits
-            percentilesData.innerHTML = bitcoinModel // one date only, so the percentiles run across
-                ? `<tr>${ranks.map((rank, row) => `<th scope="col"${edge(row)}>${rank}</th>`).join('')}</tr><tr>${ranks.map((_, row) => cell(columns[0], row, edge(row))).join('')}</tr>`
-                : `<tr><td></td>${columns.map((_, i) => `<th scope="col">${i ? currentYear + i : 'Today'}</th>`).join('')}</tr>` +
-                    ranks.map((rank, row) => `<tr${edge(row)}><th scope="row">${rank}</th>${columns.map(prices => cell(prices, row)).join('')}</tr>`).join('');
+            const cell = (prices, row) => `<td>${prices ? '$' + Math.round(prices[row]).toLocaleString('en-US') : 'N/A'}</td>`; // whole dollars, so every date fits
+            percentilesData.innerHTML = `<tr><td></td>${columns.map((_, i) => `<th scope="col">${i ? currentYear + i : 'Today'}</th>`).join('')}</tr>` +
+                ranks.map((rank, row) => `<tr${edge(row)}><th scope="row">${rank}</th>${columns.map(prices => cell(prices, row)).join('')}</tr>`).join('');
 
             const bubbleEl = document.querySelector('#bandsSection #bandLevelBubble > span:last-child');
             const expensiveEl = document.querySelector('#bandsSection #bandLevelExpensive > span:last-child');
