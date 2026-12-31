@@ -1767,19 +1767,19 @@
                 return [p99Intercept, p80Intercept, medianIntercept, p20Intercept, p1Intercept].map(intercept => Math.pow(10, slope * logX + intercept));
             };
 
-            const columns = (bitcoinModel ? [0] : [0, 1, 2, 3]).map(pricesIn);
+            const dates = (bitcoinModel ? [0] : [0, 1, 2, 3]).map(pricesIn);
             const ranks = ['99th', '80th', '50th', '20th', '1st'];
-            const edge = row => row === 1 || row === 3 ? ' class="band-edge"' : ''; // the 80th and 20th are on the chart only with the bands
-            const cell = (prices, row) => `<td>${prices ? '$' + Math.round(prices[row]).toLocaleString('en-US') : 'N/A'}</td>`; // whole dollars, so every date fits
-            percentilesData.innerHTML = `<tr><td></td>${columns.map((_, i) => `<th scope="col">${i ? currentYear + i : 'Today'}</th>`).join('')}</tr>` +
-                ranks.map((rank, row) => `<tr${edge(row)}><th scope="row">${rank}</th>${columns.map(prices => cell(prices, row)).join('')}</tr>`).join('');
+            const edge = i => i === 1 || i === 3 ? ' class="band-edge"' : ''; // the 80th and 20th are on the chart only with the bands
+            const price = value => '$' + Math.round(value).toLocaleString('en-US'); // whole dollars, so every percentile fits
+            percentilesData.innerHTML = `<tr><td></td>${ranks.map((rank, i) => `<th scope="col"${edge(i)}>${rank}</th>`).join('')}</tr>` +
+                dates.map((prices, year) => `<tr><th scope="row">${year ? currentYear + year : 'Today'}</th>${ranks.map((_, i) => `<td${edge(i)}>${prices ? price(prices[i]) : 'N/A'}</td>`).join('')}</tr>`).join('');
 
             const bubbleEl = document.querySelector('#bandsSection #bandLevelBubble > span:last-child');
             const expensiveEl = document.querySelector('#bandsSection #bandLevelExpensive > span:last-child');
             const valueEl = document.querySelector('#bandsSection #bandLevelValue > span:last-child');
             const discountEl = document.querySelector('#bandsSection #bandLevelDiscount > span:last-child');
 
-            const prices = columns[bitcoinModel ? 0 : metricsYear];
+            const prices = dates[bitcoinModel ? 0 : metricsYear];
             [bubbleEl, expensiveEl, valueEl, discountEl].forEach((el, i) => { // each band runs between two neighbouring percentiles
                 if (el) el.textContent = prices ? `$${prices[i + 1].toFixed(2)} - $${prices[i].toFixed(2)}` : '$N/A';
             });
