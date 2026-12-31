@@ -135,7 +135,7 @@
 
 #modelPanel{transition:opacity .25s,display .25s allow-discrete}#modelPanel.metrics-off{display:none;opacity:0;pointer-events:none}@starting-style{#modelPanel:not(.metrics-off){opacity:0}}@media (prefers-reduced-motion:reduce){#modelPanel{transition:none}}
 /* The footer Disclaimer link glides down to the text and back, because the chart takes swipes and the wheel */
-#disclaimer{padding-bottom:2.25rem;padding-top:1.5rem;scroll-margin-bottom:1rem}#disclaimer p+p{margin-top:.75rem}#disclaimerLink svg{display:inline-block;height:.625rem;margin-left:.1875rem;transition:transform .2s;width:.625rem}#disclaimerLink.is-down svg{transform:rotate(180deg)}@media (max-width:339px){#disclaimerLink svg{display:none}}@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+#disclaimer{padding-bottom:2.25rem;padding-top:1.5rem;scroll-margin-bottom:1rem}#disclaimer p+p{font-size:.875rem;line-height:1.25rem;margin-top:.75rem}#disclaimerLink svg{display:inline-block;height:.625rem;margin-left:.1875rem;transition:transform .2s;width:.625rem}#disclaimerLink.is-down svg{transform:rotate(180deg)}@media (max-width:339px){#disclaimerLink svg{display:none}}@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 /* The page only moves between the chart and the small print. Screens too short to show the links row can still scroll to it, but no further */
 @supports (height:100dvh){@media (min-height:480px){html{scroll-snap-type:y mandatory;scrollbar-width:none}#mainContainer{scroll-snap-align:start}footer{scroll-snap-align:end}body.text-closed{overflow:hidden}}@media (max-height:479px){body.text-closed #disclaimer{display:none}}}
 /* Slim layout */
