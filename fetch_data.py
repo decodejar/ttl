@@ -1,4 +1,5 @@
 import os
+import math
 import requests
 import json
 from datetime import datetime, timezone
@@ -115,6 +116,11 @@ def fetch_and_save_data(coin_id, filename):
 
             # FILTER 2: Skip if we already have data for this Date
             if entry_date_str in existing_dates:
+                continue
+
+            # FILTER 3: Skip a blank or impossible price. The next run asks for that day again.
+            if not isinstance(price, (int, float)) or not math.isfinite(price) or price <= 0:
+                print(f"Skipped {entry_date_str}: no usable price ({price}).")
                 continue
 
             # If passed filters, append and mark date as seen

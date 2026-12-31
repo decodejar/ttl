@@ -11,6 +11,10 @@ on:
   # Allows you to run this workflow manually from the Actions tab on GitHub.
   workflow_dispatch:
 
+# The job may change files in this repository and nothing else.
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -22,7 +26,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.10'
+          python-version: '3.14'
 
       - name: Install dependencies
         run: |
@@ -41,7 +45,8 @@ jobs:
           ls -R
 
       - name: Commit and push if data changed
-        uses: stefanzweifel/git-auto-commit-action@v5
+        # Locked to one exact version (v5.2.0), so it cannot change on its own.
+        uses: stefanzweifel/git-auto-commit-action@b863ae1933cb653a53c021fe36dbb774e1fb9403
         with:
           commit_message: "Automated update of price data"
           file_pattern: "price_data.json bitcoin_price_data.json"

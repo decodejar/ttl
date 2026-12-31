@@ -6,7 +6,7 @@
     <title>TAO Tensor Law | Bittensor Price Models | Decode</title>
 
     <!-- ===== SEO / SOCIAL ===== -->
-    <meta name="description" content="Interactive chart of Bittensor (TAO) price history against a power-law regression. An experimental research and educational tool by the author of the Decode Newsletter.">
+    <meta name="description" content="Interactive chart of Bittensor (TAO) price history against two models, a power law and a Bitcoin ratio, with percentiles and bands. An experimental research and educational tool.">
     <meta name="robots" content="index, follow">
     <meta name="theme-color" content="#fafafa">
     <link rel="canonical" href="https://taotensorlaw.com/">
@@ -15,7 +15,7 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="TAO Tensor Law">
     <meta property="og:title" content="TAO Tensor Law | Bittensor Price Models | Decode">
-    <meta property="og:description" content="Interactive chart of Bittensor (TAO) price history against a power-law regression. An experimental research and educational tool by the author of the Decode Newsletter.">
+    <meta property="og:description" content="Interactive chart of Bittensor (TAO) price history against two models, a power law and a Bitcoin ratio, with percentiles and bands. An experimental research and educational tool.">
     <meta property="og:url" content="https://taotensorlaw.com/">
     <meta property="og:image" content="https://taotensorlaw.com/decode-share.jpg">
     <meta property="og:image:width" content="1200">
@@ -27,7 +27,7 @@
     <meta name="twitter:site" content="@decodejar">
     <meta name="twitter:creator" content="@decodejar">
     <meta name="twitter:title" content="TAO Tensor Law | Bittensor Price Models | Decode">
-    <meta name="twitter:description" content="Interactive chart of Bittensor (TAO) price history against a power-law regression. An experimental research and educational tool by the author of the Decode Newsletter.">
+    <meta name="twitter:description" content="Interactive chart of Bittensor (TAO) price history against two models, a power law and a Bitcoin ratio, with percentiles and bands. An experimental research and educational tool.">
     <meta name="twitter:image" content="https://taotensorlaw.com/decode-share.jpg">
     <meta name="twitter:image:alt" content="Decode, Data Over Narrative">
     <!-- ===== END SEO / SOCIAL ===== -->
@@ -47,7 +47,7 @@
           "@id": "https://taotensorlaw.com/#software",
           "name": "TAO Tensor Law",
           "url": "https://taotensorlaw.com/",
-          "description": "Interactive chart of Bittensor (TAO) price history against a power-law regression. An experimental research and educational tool by the author of the Decode Newsletter.",
+          "description": "Interactive chart of Bittensor (TAO) price history against two models, a power law and a Bitcoin ratio, with percentiles and bands. An experimental research and educational tool.",
           "applicationCategory": "FinanceApplication",
           "operatingSystem": "Any",
           "isAccessibleForFree": true
@@ -57,23 +57,26 @@
           "@id": "https://taotensorlaw.com/#website",
           "url": "https://taotensorlaw.com/",
           "name": "TAO Tensor Law",
-          "description": "Interactive chart of Bittensor (TAO) price history against a power-law regression. An experimental research and educational tool by the author of the Decode Newsletter."
+          "description": "Interactive chart of Bittensor (TAO) price history against two models, a power law and a Bitcoin ratio, with percentiles and bands. An experimental research and educational tool."
         }
       ]
     }
     </script>
 
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-EXV4MXZNHJ"></script>
+    <!-- Google Analytics. Nothing loads, and no cookies are set, until "I understand" has been pressed. -->
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
       gtag('config', 'G-EXV4MXZNHJ');
+      function startAnalytics() {
+        const tag = document.createElement('script');
+        tag.async = true;
+        tag.src = 'https://www.googletagmanager.com/gtag/js?id=G-EXV4MXZNHJ';
+        document.head.append(tag);
+      }
     </script>
 
-    <!-- External Libraries -->
-    <!-- Chart.js pinned to v4 with Subresource Integrity. chartjs-adapter-date-fns removed (no time scale is used). -->
     <!-- The prices start loading here, before the rest of the page. Without Bitcoin's, only the power law is offered. -->
     <script>
       const fetchPrices = () => Promise.all([
@@ -83,7 +86,8 @@
       let pricesLoading = fetchPrices();
       pricesLoading.catch(() => {}); // loadPriceData reports it
     </script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" integrity="sha384-vsrfeLOOY6KuIYKDlmVH5UiBmgIdB1oEf7p01YgWHuqmOHfZr374+odEv96n9tNC" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <!-- Chart.js, kept on this site so the chart does not depend on anyone else's server. The version is in the file name. -->
+    <script src="/chart-4.6.4.min.js"></script>
     <!-- Light or dark: follows the device (A) unless the visitor picks dark (D) or light (L) -->
     <script>
     (function () {
@@ -120,23 +124,23 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@32,701&text=TAO%20Tensor%20Law&display=swap" rel="stylesheet">
 
 
-    <!-- Compiled Tailwind + app styles (generated by build/ - do not hand-edit) -->
+    <!-- Compiled Tailwind styles. There is no build step, so add or remove rules here by hand. -->
     <style>
-*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{border:0 solid #e5e7eb;box-sizing:border-box}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;font-family:Inter,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-tap-highlight-color:transparent}body{line-height:inherit;margin:0}hr{border-top-width:1px;color:inherit;height:0}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:monospace;font-feature-settings:normal;font-size:1em;font-variation-settings:normal}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{border-collapse:collapse;border-color:inherit;text-indent:0}button,input,optgroup,select,textarea{color:inherit;font-family:inherit;font-feature-settings:inherit;font-size:100%;font-variation-settings:inherit;font-weight:inherit;letter-spacing:inherit;line-height:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{color:#9ca3af;opacity:1}input::placeholder,textarea::placeholder{color:#9ca3af;opacity:1}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{height:auto;max-width:100%}[hidden]:where(:not([hidden=until-found])){display:none}.container{width:100%}@media (min-width:640px){.container{max-width:640px}}@media (min-width:800px){.container{max-width:800px}}@media (min-width:1024px){.container{max-width:1024px}}@media (min-width:1280px){.container{max-width:1280px}}@media (min-width:1536px){.container{max-width:1536px}}.sr-only{height:1px;margin:-1px;overflow:hidden;padding:0;position:absolute;width:1px;clip:rect(0,0,0,0);border-width:0;white-space:nowrap}.pointer-events-none{pointer-events:none}.visible{visibility:visible}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}.left-1{left:.25rem}.left-1\/2{left:50%}.left-\[3px\]{left:3px}.top-1{top:.25rem}.top-1\/2{top:50%}.top-\[3px\]{top:3px}.z-30{z-index:30}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-2{margin-bottom:.5rem}.mb-4{margin-bottom:1rem}.ml-1{margin-left:.25rem}.mr-1{margin-right:.25rem}.mr-2{margin-right:.5rem}.mr-3{margin-right:.75rem}.mt-6{margin-top:1.5rem}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-14{height:3.5rem}.h-16{height:4rem}.h-2{height:.5rem}.h-3\.5{height:.875rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-8{height:2rem}.h-full{height:100%}.h-screen{height:100vh}.max-h-\[1080px\]{max-height:1080px}.min-h-0{min-height:0}.min-h-\[600px\]{min-height:600px}.w-10{width:2.5rem}.w-16{width:4rem}.w-2{width:.5rem}.w-3\.5{width:.875rem}.w-5{width:1.25rem}.w-8{width:2rem}.w-9{width:2.25rem}.w-full{width:100%}.max-w-\[1920px\]{max-width:1920px}.flex-1{flex:1 1 0%}.flex-grow{flex-grow:1}.-translate-x-1\/2{--tw-translate-x:-50%}.-translate-x-1\/2,.-translate-y-1\/2{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-y-1\/2{--tw-translate-y:-50%}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(.4,0,.6,1) infinite}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.resize{resize:both}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-2{gap:.5rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.gap-x-4{-moz-column-gap:1rem;column-gap:1rem}.gap-x-3{-moz-column-gap:.75rem;column-gap:.75rem}.gap-x-6{-moz-column-gap:1.5rem;column-gap:1.5rem}.gap-y-1{row-gap:.25rem}.gap-y-2{row-gap:.5rem}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-bottom:calc(.25rem*var(--tw-space-y-reverse));margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.whitespace-nowrap{white-space:nowrap}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-slate-100{--tw-border-opacity:1;border-color:rgb(243 244 246/var(--tw-border-opacity,1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(229 231 235/var(--tw-border-opacity,1))}.border-slate-300{--tw-border-opacity:1;border-color:rgb(209 213 219/var(--tw-border-opacity,1))}.border-white{--tw-border-opacity:1;border-color:rgb(255 255 255/var(--tw-border-opacity,1))}.border-white\/50{border-color:hsla(0,0%,100%,.5)}.bg-blue-400{--tw-bg-opacity:1;background-color:rgb(96 165 250/var(--tw-bg-opacity,1))}.bg-green-500{--tw-bg-opacity:1;background-color:rgb(34 197 94/var(--tw-bg-opacity,1))}.bg-red-400{--tw-bg-opacity:1;background-color:rgb(248 113 113/var(--tw-bg-opacity,1))}.bg-red-500{--tw-bg-opacity:1;background-color:rgb(239 68 68/var(--tw-bg-opacity,1))}.bg-slate-200{--tw-bg-opacity:1;background-color:rgb(229 231 235/var(--tw-bg-opacity,1))}.bg-slate-300{--tw-bg-opacity:1;background-color:rgb(209 213 219/var(--tw-bg-opacity,1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(249 250 251/var(--tw-bg-opacity,1))}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(31 41 55/var(--tw-bg-opacity,1))}.bg-neutral-50{--tw-bg-opacity:1;background-color:rgb(250 250 250/var(--tw-bg-opacity,1))}.bg-neutral-50\/80{background-color:hsla(0,0%,98%,.8)}.bg-neutral-50\/95{background-color:hsla(0,0%,98%,.95)}.bg-yellow-400{--tw-bg-opacity:1;background-color:rgb(250 204 21/var(--tw-bg-opacity,1))}.p-2{padding:.5rem}.p-3{padding:.75rem}.p-8{padding:2rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-4{padding-left:1rem;padding-right:1rem}.py-0\.5{padding-bottom:.125rem;padding-top:.125rem}.py-1{padding-bottom:.25rem;padding-top:.25rem}.py-1\.5{padding-bottom:.375rem;padding-top:.375rem}.py-2{padding-bottom:.5rem;padding-top:.5rem}.pb-0{padding-bottom:0}.pb-4{padding-bottom:1rem}.pt-1{padding-top:.25rem}.pt-3{padding-top:.75rem}.text-center{text-align:center}.font-sans{font-family:Inter,sans-serif}.text-2xl{font-size:1.5rem;line-height:2rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.tracking-tight{letter-spacing:-.025em}.tracking-widest{letter-spacing:.1em}.text-black{--tw-text-opacity:1;color:rgb(0 0 0/var(--tw-text-opacity,1))}.text-blue-500{--tw-text-opacity:1;color:rgb(59 130 246/var(--tw-text-opacity,1))}.text-blue-500\/80{color:rgba(59,130,246,.8)}.text-blue-600{--tw-text-opacity:1;color:rgb(37 99 235/var(--tw-text-opacity,1))}.text-green-500{--tw-text-opacity:1;color:rgb(34 197 94/var(--tw-text-opacity,1))}.text-red-500{--tw-text-opacity:1;color:rgb(239 68 68/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(156 163 175/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(107 114 128/var(--tw-text-opacity,1))}.text-slate-600{--tw-text-opacity:1;color:rgb(75 85 99/var(--tw-text-opacity,1))}.text-slate-700{--tw-text-opacity:1;color:rgb(55 65 81/var(--tw-text-opacity,1))}.text-slate-800{--tw-text-opacity:1;color:rgb(31 41 55/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-2xl,.shadow-md{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color),0 2px 4px -2px var(--tw-shadow-color)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color)}.shadow-sm,.shadow-xl{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(0,0,0,.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color),0 8px 10px -6px var(--tw-shadow-color)}.shadow-slate-400\/30{--tw-shadow-color:rgba(148,163,184,.3);--tw-shadow:var(--tw-shadow-colored)}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px)}.backdrop-blur-sm,.backdrop-blur-xl{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-xl{--tw-backdrop-blur:blur(24px)}.transition-all{transition-duration:.15s;transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1)}.transition-colors{transition-duration:.15s;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1)}.transition-opacity{transition-duration:.15s;transition-property:opacity;transition-timing-function:cubic-bezier(.4,0,.2,1)}.transition-transform{transition-duration:.15s;transition-property:transform;transition-timing-function:cubic-bezier(.4,0,.2,1)}.duration-300{transition-duration:.3s}body{background-color:#f3f4f6;background-image:radial-gradient(at 0 0,rgba(27,36,50,0) 0,transparent 50%),radial-gradient(at 50% 0,rgba(47,62,106,0) 0,transparent 50%),radial-gradient(at 100% 0,rgba(32,74,96,0) 0,transparent 50%);font-family:Inter,sans-serif}.loader{animation:spin 1s linear infinite;border:2px solid #e5e7eb;border-radius:50%;border-top-color:#1a73ff;height:2rem;width:2rem}#loader{animation:appear .25s .15s backwards}@keyframes appear{0%{opacity:0}}@media (prefers-reduced-motion:reduce){#loader,.loader{animation:none}}@keyframes spin{to{transform:rotate(1turn)}}.status-dot{border-radius:50%;box-shadow:0 0 0 2px hsla(0,0%,100%,.5);display:inline-block;height:8px;margin-right:8px;width:8px}::-webkit-scrollbar{height:6px;width:6px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:#9ca3af;border-radius:3px}::-webkit-scrollbar-thumb:hover{background:#6b7280}body:has(#mainContainer:fullscreen){background:#fafafa;display:block}#mainContainer:fullscreen{background:#fafafa;border:none!important;border-radius:0!important;display:flex;flex-direction:column;height:100vh;max-width:none!important;min-height:0!important;padding:0!important;width:100vw}#mainContainer:fullscreen #chartCard{background:transparent!important;border:none!important;box-shadow:none!important;display:flex;flex-direction:column;flex-grow:1}#mainContainer:fullscreen #chartWrapper{flex-grow:1;height:100%!important}body:has(#mainContainer:fullscreen) footer{display:none}body.fake-fs-active{overflow:hidden}#mainContainer.fake-fullscreen{background:#fafafa;border:none!important;border-radius:0!important;display:flex;flex-direction:column;height:100vh;inset:0;max-height:none!important;max-width:none!important;min-height:0!important;padding:0!important;position:fixed;width:100vw;z-index:9999}#mainContainer.fake-fullscreen #chartCard{background:transparent!important;border:none!important;box-shadow:none!important;display:flex;flex-direction:column;flex-grow:1}#mainContainer.fake-fullscreen #chartWrapper{flex-grow:1;height:100%!important}body.fake-fs-active footer{display:none}@media (max-width:639px) and (orientation:portrait){#mainContainer:fullscreen #rotateOverlay{display:flex!important}#mainContainer:fullscreen #bottomModelBar,#mainContainer:fullscreen #chartCard,#mainContainer:fullscreen #fullscreenBtn,#mainContainer:fullscreen #topStatusBar,#mainContainer:fullscreen header{display:none!important}}#mainContainer.mobile-fullscreen-landscape{padding:0!important}#mainContainer.mobile-fullscreen-landscape #bottomModelBar{display:none!important}#mainContainer.mobile-fullscreen-landscape #chartCard{padding-bottom:.25rem!important;padding-top:0!important}#mainContainer.mobile-fullscreen-landscape header{height:2.5rem!important;margin-bottom:0!important}#mainContainer.mobile-fullscreen-landscape header h1{font-size:1.125rem!important}#mainContainer.mobile-fullscreen-landscape header img{height:1.75rem!important;width:1.75rem!important}#mainContainer.mobile-fullscreen-landscape #fullscreenBtn svg{height:1.25rem!important;width:1.25rem!important}#mainContainer.mobile-fullscreen-landscape #topStatusBar{padding-bottom:.4rem!important;padding-top:.4rem!important}#mainContainer.mobile-fullscreen-landscape #topStatusBar,#mainContainer.mobile-fullscreen-landscape #topStatusBar *{font-size:.75rem!important;line-height:1rem!important}#modelPanel{border:1px solid #e5e7eb;border-radius:.5rem;box-shadow:0 1px 2px 0 rgba(0,0,0,.05);color:#374151;font-size:.75rem;left:2%;line-height:1.4;position:absolute;top:8.5%;width:-moz-max-content;width:max-content;z-index:20}@media (min-width:800px){#modelPanel{left:6%;top:8.5%}}@media (min-width:800px){}#modelPanelBody{padding:0 .75rem .5rem}#powerLawChart{touch-action:none}#bandsData>div{display:flex;gap:1.5rem;justify-content:space-between}#bandsData>div span:first-child{color:#6b7280;font-weight:500}#bandsData>div span:last-child{color:#111827;font-variant-numeric:tabular-nums;font-weight:500}#bandsData>div span:last-child{text-align:right}.hover\:bg-slate-100:hover{--tw-bg-opacity:1;background-color:rgb(243 244 246/var(--tw-bg-opacity,1))}.hover\:bg-slate-50:hover{--tw-bg-opacity:1;background-color:rgb(249 250 251/var(--tw-bg-opacity,1))}.hover\:text-blue-500:hover{--tw-text-opacity:1;color:rgb(59 130 246/var(--tw-text-opacity,1))}.hover\:text-blue-600:hover{--tw-text-opacity:1;color:rgb(37 99 235/var(--tw-text-opacity,1))}.focus\:text-blue-500:focus{--tw-text-opacity:1;color:rgb(59 130 246/var(--tw-text-opacity,1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.focus\:ring-blue-300:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(147 197 253/var(--tw-ring-opacity,1))}.active\:scale-\[1\.02\]:active{--tw-scale-x:1.02;--tw-scale-y:1.02;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:scale-105{--tw-scale-x:1.05;--tw-scale-y:1.05;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:text-blue-600{--tw-text-opacity:1;color:rgb(37 99 235/var(--tw-text-opacity,1))}.peer:checked~.peer-checked\:translate-x-4{--tw-translate-x:1rem;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.peer:checked~.peer-checked\:border-blue-500{--tw-border-opacity:1;border-color:rgb(59 130 246/var(--tw-border-opacity,1))}.peer:checked~.peer-checked\:bg-blue-500{--tw-bg-opacity:1;background-color:rgb(59 130 246/var(--tw-bg-opacity,1))}.peer:checked~.peer-checked\:bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.peer:focus~.peer-focus\:outline-none{outline:2px solid transparent;outline-offset:2px}.peer:focus~.peer-focus\:ring-2{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.peer:focus~.peer-focus\:ring-blue-300{--tw-ring-opacity:1;--tw-ring-color:rgb(147 197 253/var(--tw-ring-opacity,1))}.peer:disabled~.peer-disabled\:cursor-not-allowed{cursor:not-allowed}.peer:disabled~.peer-disabled\:opacity-50{opacity:.5}@media (min-width:640px){.sm\:block{display:block}.sm\:inline{display:inline}.sm\:flex{display:flex}.sm\:h-16{height:4rem}.sm\:justify-between{justify-content:space-between}.sm\:p-4{padding:1rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width:1024px){.lg\:block{display:block}}@media (min-width:800px){.md\:px-6{padding-left:1.5rem;padding-right:1.5rem}.md\:py-2{padding-bottom:.5rem;padding-top:.5rem}.md\:py-2\.5{padding-bottom:.625rem;padding-top:.625rem}.md\:py-3{padding-bottom:.75rem;padding-top:.75rem}.md\:pb-2{padding-bottom:.5rem}.md\:pt-4{padding-top:1rem}.md\:pt-6{padding-top:1.5rem}.md\:text-2xl{font-size:1.5rem;line-height:2rem}.md\:text-lg{font-size:1.125rem;line-height:1.75rem}}
+*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{border:0 solid #e5e7eb;box-sizing:border-box}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;font-family:Inter,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-tap-highlight-color:transparent}body{line-height:inherit;margin:0}hr{border-top-width:1px;color:inherit;height:0}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:monospace;font-feature-settings:normal;font-size:1em;font-variation-settings:normal}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{border-collapse:collapse;border-color:inherit;text-indent:0}button,input,optgroup,select,textarea{color:inherit;font-family:inherit;font-feature-settings:inherit;font-size:100%;font-variation-settings:inherit;font-weight:inherit;letter-spacing:inherit;line-height:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{color:#9ca3af;opacity:1}input::placeholder,textarea::placeholder{color:#9ca3af;opacity:1}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{height:auto;max-width:100%}[hidden]:where(:not([hidden=until-found])){display:none}.container{width:100%}@media (min-width:640px){.container{max-width:640px}}@media (min-width:800px){.container{max-width:800px}}@media (min-width:1024px){.container{max-width:1024px}}@media (min-width:1280px){.container{max-width:1280px}}@media (min-width:1536px){.container{max-width:1536px}}.sr-only{height:1px;margin:-1px;overflow:hidden;padding:0;position:absolute;width:1px;clip:rect(0,0,0,0);border-width:0;white-space:nowrap}.visible{visibility:visible}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}.z-30{z-index:30}.z-50{z-index:50}.mr-1{margin-right:.25rem}.mr-2{margin-right:.5rem}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-2{height:.5rem}.h-5{height:1.25rem}.h-8{height:2rem}.h-full{height:100%}.h-screen{height:100vh}.min-h-0{min-height:0}.min-h-\[600px\]{min-height:600px}.w-2{width:.5rem}.w-5{width:1.25rem}.w-8{width:2rem}.w-full{width:100%}.flex-1{flex:1 1 0%}.flex-grow{flex-grow:1}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(.4,0,.6,1) infinite}.resize{resize:both}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.justify-center{justify-content:center}.gap-3{gap:.75rem}.gap-x-3{-moz-column-gap:.75rem;column-gap:.75rem}.gap-y-1{row-gap:.25rem}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-bottom:calc(.25rem*var(--tw-space-y-reverse));margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.whitespace-nowrap{white-space:nowrap}.rounded{border-radius:.25rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.border{border-width:1px}.border-t{border-top-width:1px}.border-slate-200{--tw-border-opacity:1;border-color:rgb(229 231 235/var(--tw-border-opacity,1))}.bg-blue-400{--tw-bg-opacity:1;background-color:rgb(96 165 250/var(--tw-bg-opacity,1))}.bg-green-500{--tw-bg-opacity:1;background-color:rgb(34 197 94/var(--tw-bg-opacity,1))}.bg-red-400{--tw-bg-opacity:1;background-color:rgb(248 113 113/var(--tw-bg-opacity,1))}.bg-red-500{--tw-bg-opacity:1;background-color:rgb(239 68 68/var(--tw-bg-opacity,1))}.bg-slate-200{--tw-bg-opacity:1;background-color:rgb(229 231 235/var(--tw-bg-opacity,1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(249 250 251/var(--tw-bg-opacity,1))}.bg-neutral-50{--tw-bg-opacity:1;background-color:rgb(250 250 250/var(--tw-bg-opacity,1))}.bg-neutral-50\/80{background-color:hsla(0,0%,98%,.8)}.bg-yellow-400{--tw-bg-opacity:1;background-color:rgb(250 204 21/var(--tw-bg-opacity,1))}.p-2{padding:.5rem}.p-3{padding:.75rem}.p-8{padding:2rem}.px-4{padding-left:1rem;padding-right:1rem}.py-2{padding-bottom:.5rem;padding-top:.5rem}.pb-4{padding-bottom:1rem}.pt-3{padding-top:.75rem}.font-sans{font-family:Inter,sans-serif}.text-xs{font-size:.75rem;line-height:1rem}.font-medium{font-weight:500}.leading-relaxed{line-height:1.625}.text-green-500{--tw-text-opacity:1;color:rgb(34 197 94/var(--tw-text-opacity,1))}.text-red-500{--tw-text-opacity:1;color:rgb(239 68 68/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(156 163 175/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(107 114 128/var(--tw-text-opacity,1))}.text-slate-700{--tw-text-opacity:1;color:rgb(55 65 81/var(--tw-text-opacity,1))}.text-slate-800{--tw-text-opacity:1;color:rgb(31 41 55/var(--tw-text-opacity,1))}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color)}.shadow-sm{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px)}.backdrop-blur-sm{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-all{transition-duration:.15s;transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1)}.transition-colors{transition-duration:.15s;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1)}.duration-300{transition-duration:.3s}body{background-color:#f3f4f6;background-image:radial-gradient(at 0 0,rgba(27,36,50,0) 0,transparent 50%),radial-gradient(at 50% 0,rgba(47,62,106,0) 0,transparent 50%),radial-gradient(at 100% 0,rgba(32,74,96,0) 0,transparent 50%);font-family:Inter,sans-serif}.loader{animation:spin 1s linear infinite;border:2px solid #e5e7eb;border-radius:50%;border-top-color:#1a73ff;height:2rem;width:2rem}#loader{animation:appear .25s .15s backwards}@keyframes appear{0%{opacity:0}}@media (prefers-reduced-motion:reduce){#loader,.loader{animation:none}}@keyframes spin{to{transform:rotate(1turn)}}.status-dot{border-radius:50%;box-shadow:0 0 0 2px hsla(0,0%,100%,.5);display:inline-block;height:8px;margin-right:8px;width:8px}::-webkit-scrollbar{height:6px;width:6px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:#9ca3af;border-radius:3px}::-webkit-scrollbar-thumb:hover{background:#6b7280}body:has(#mainContainer:fullscreen){background:#fafafa;display:block}#mainContainer:fullscreen{background:#fafafa;border:none!important;border-radius:0!important;display:flex;flex-direction:column;height:100vh;max-width:none!important;min-height:0!important;padding:0!important;width:100vw}#mainContainer:fullscreen #chartCard{background:transparent!important;border:none!important;box-shadow:none!important;display:flex;flex-direction:column;flex-grow:1}#mainContainer:fullscreen #chartWrapper{flex-grow:1;height:100%!important}body:has(#mainContainer:fullscreen) footer{display:none}body.fake-fs-active{overflow:hidden}#mainContainer.fake-fullscreen{background:#fafafa;border:none!important;border-radius:0!important;display:flex;flex-direction:column;height:100vh;inset:0;max-height:none!important;max-width:none!important;min-height:0!important;padding:0!important;position:fixed;width:100vw;z-index:9999}#mainContainer.fake-fullscreen #chartCard{background:transparent!important;border:none!important;box-shadow:none!important;display:flex;flex-direction:column;flex-grow:1}#mainContainer.fake-fullscreen #chartWrapper{flex-grow:1;height:100%!important}body.fake-fs-active footer{display:none}@media (max-width:639px) and (orientation:portrait){#mainContainer:fullscreen #rotateOverlay{display:flex!important}#mainContainer:fullscreen #chartCard,#mainContainer:fullscreen #fullscreenBtn,#mainContainer:fullscreen #topStatusBar,#mainContainer:fullscreen header{display:none!important}}#mainContainer.mobile-fullscreen-landscape{padding:0!important}#mainContainer.mobile-fullscreen-landscape #chartCard{padding-bottom:.25rem!important;padding-top:0!important}#mainContainer.mobile-fullscreen-landscape header{height:2.5rem!important;margin-bottom:0!important}#mainContainer.mobile-fullscreen-landscape header h1{font-size:1.125rem!important}#mainContainer.mobile-fullscreen-landscape header img{height:1.75rem!important;width:1.75rem!important}#mainContainer.mobile-fullscreen-landscape #fullscreenBtn svg{height:1.25rem!important;width:1.25rem!important}#mainContainer.mobile-fullscreen-landscape #topStatusBar{padding-bottom:.4rem!important;padding-top:.4rem!important}#mainContainer.mobile-fullscreen-landscape #topStatusBar,#mainContainer.mobile-fullscreen-landscape #topStatusBar *{font-size:.75rem!important;line-height:1rem!important}#modelPanel{border:1px solid #e5e7eb;border-radius:.5rem;box-shadow:0 1px 2px 0 rgba(0,0,0,.05);color:#374151;font-size:.75rem;left:2%;line-height:1.4;position:absolute;top:8.5%;width:-moz-max-content;width:max-content;z-index:20}@media (min-width:800px){#modelPanel{left:6%;top:8.5%}}#modelPanelBody{padding:0 .75rem .5rem}#powerLawChart{touch-action:none}#bandsData>div{display:flex;gap:1.5rem;justify-content:space-between}#bandsData>div span:first-child{color:#6b7280;font-weight:500}#bandsData>div span:last-child{color:#111827;font-variant-numeric:tabular-nums;font-weight:500}#bandsData>div span:last-child{text-align:right}.hover\:bg-slate-50:hover{--tw-bg-opacity:1;background-color:rgb(249 250 251/var(--tw-bg-opacity,1))}@media (min-width:640px){.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}}@media (min-width:800px){.md\:py-3{padding-bottom:.75rem;padding-top:.75rem}.md\:pt-4{padding-top:1rem}}
     </style>
 
     <!-- Decode brand accents (hand-written; layered over the compiled styles above) -->
     <style>
-.text-brand-blue{color:#1a73ff}.text-brand-blue\/80{color:rgba(26,115,255,.8)}.hover\:text-brand-blue:hover,.focus\:text-brand-blue:focus,.group:hover .group-hover\:text-brand-blue{color:#1a73ff}.focus\:ring-brand-blue\/30:focus,.peer:focus~.peer-focus\:ring-brand-blue\/30{--tw-ring-color:rgba(26,115,255,.3)}.peer:checked~.peer-checked\:bg-brand-blue{background-color:#1a73ff}.peer:checked~.peer-checked\:border-brand-blue{border-color:#1a73ff}
+.text-brand-blue{color:#1a73ff}.hover\:text-brand-blue:hover{color:#1a73ff}
 /* Footer data credit */
 .underline{text-decoration-line:underline}
 /* Header title */
-.w-px{width:1px}@media (min-width:800px){.md\:text-base{font-size:1rem;line-height:1.5rem}}
+
 #modelPanel{transition:opacity .25s,display .25s allow-discrete}#modelPanel.metrics-off{display:none;opacity:0;pointer-events:none}@starting-style{#modelPanel:not(.metrics-off){opacity:0}}@media (prefers-reduced-motion:reduce){#modelPanel{transition:none}}
 /* The footer Disclaimer link glides down to the text and back, because the chart takes swipes and the wheel */
 #disclaimer{padding-bottom:1.5rem;padding-top:1.5rem;scroll-margin-bottom:1rem}#disclaimerLink svg{display:inline-block;height:.625rem;margin-left:.1875rem;transition:transform .2s;width:.625rem}#disclaimerLink.is-down svg{transform:rotate(180deg)}@media (max-width:339px){#disclaimerLink svg{display:none}}@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 /* Slim layout */
-#mainContainer{flex:none;height:calc(100vh - 2.5rem);height:calc(100dvh - 2.5rem);min-height:420px}@media (max-width:429px){#mainContainer{height:calc(100vh - 3.75rem);height:calc(100dvh - 3.75rem)}}
+#mainContainer{flex:none;height:calc(100vh - 2.5rem);height:calc(100dvh - 2.5rem);min-height:420px}@media (max-width:319px){#mainContainer{height:calc(100vh - 3.75rem);height:calc(100dvh - 3.75rem)}}
 #topBar{align-items:center;background:#fafafa;border-bottom:1px solid #e5e7eb;column-gap:.75rem;display:flex;flex-wrap:wrap;padding:.5rem .75rem;position:relative;row-gap:.375rem;z-index:50}
 .tb-brand{align-items:center;display:flex;flex-shrink:0;gap:.625rem}.tb-wordmark,.tb-rule{display:none}.tb-rule{background:#d1d5db;height:1.25rem;width:1px}
 .tb-title{display:flex;flex-direction:column}.tb-title h1{color:#111827;font-size:1.0625rem;font-weight:701;letter-spacing:0;line-height:1.1;white-space:nowrap}.tb-model{background:#fff;border:1px solid #d1d5db;border-radius:.5rem;display:flex;flex-shrink:0;gap:2px;padding:2px}.tb-model button{border-radius:.375rem;color:#374151;font-size:.875rem;font-weight:500;line-height:1;padding:.375rem .625rem;position:relative;transition:color .15s,background-color .15s;white-space:nowrap}.tb-model button:hover{color:#111827}.tb-model button[aria-pressed=true]{background:#1a73ff;color:#fff}.tb-model button:focus{outline:none}.tb-model button:focus-visible{box-shadow:0 0 0 2px rgba(26,115,255,.35)}.tb-model button:disabled{opacity:.5}
@@ -144,7 +148,7 @@
 #dataStatusDiv:has(.bg-green-500:not(.animate-pulse)){display:none}
 .tb-switches{background:#fff;border-radius:.5rem;box-shadow:inset 0 0 0 1px #d1d5db;display:flex;margin-left:auto;order:6;padding:0 2px}.tb-split{align-self:center;background:#d1d5db;flex:none;height:1rem;margin:0 2px;width:1px}.tb-switches .hidden{display:none}.tb-switches label{cursor:pointer;position:relative;-webkit-user-select:none;user-select:none}.tb-switches label>span{border:1px solid transparent;color:#374151;display:block;font-size:.8125rem;font-weight:500;line-height:1;padding:.4375rem .625rem;position:relative;transition:color .15s;z-index:0}.tb-switches label>span::before{border-radius:.375rem;content:"";inset:2px 0;position:absolute;transition:background-color .15s,box-shadow .15s;z-index:-1}.tb-switches label:hover>span{color:#111827}.tb-switches input:checked+span{color:#1557c0}.tb-switches input:checked+span::before{background:rgba(26,115,255,.12);box-shadow:inset 0 0 0 1px #1a73ff}.tb-switches #metricsCheckbox:checked+span{color:#fff}.tb-switches #metricsCheckbox:checked+span::before{background:#1a73ff}.tb-switches input:focus-visible+span::before{box-shadow:0 0 0 2px rgba(26,115,255,.35)}
 .tb-tools{align-items:center;display:flex;margin-left:auto;position:relative}.tb-tools #snapshotBtn{margin-right:0}.tb-tools>button,.tb-snap>button{color:#4b5563}
-#aboutPanel{max-height:calc(100vh - 4rem);max-width:calc(100vw - 1rem);overflow-y:auto;padding:.75rem .875rem;width:20rem}#aboutPanel h2{color:#111827;font-weight:600;margin-bottom:.375rem}#aboutPanel p{line-height:1.55}#aboutPanel p+p{margin-top:.625rem}@media (max-width:499px){#aboutPanel{max-height:calc(100dvh - 10rem)}}#settingsMenu,#aboutPanel{border:1px solid #e5e7eb;border-radius:.5rem;box-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);color:#4b5563;font-size:.8125rem;position:absolute;right:0;top:calc(100% + .25rem);z-index:60}#settingsMenu{padding:.375rem .875rem .5rem;width:17rem}@media (max-width:359px){.tb-tools{position:static}#settingsMenu,#aboutPanel{right:.5rem}}#settingsMenu.hidden,#aboutPanel.hidden{display:none}
+#aboutPanel{max-height:calc(100vh - 4rem);max-width:calc(100vw - 1rem);overflow-y:auto;padding:.75rem .875rem;width:20rem}#aboutPanel h2{color:#111827;font-weight:600;margin-bottom:.375rem}#aboutPanel p{line-height:1.55}#aboutPanel p+p{margin-top:.625rem}@media (max-width:499px){#aboutPanel{max-height:calc(100dvh - 6rem)}}#settingsMenu,#aboutPanel{border:1px solid #e5e7eb;border-radius:.5rem;box-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);color:#4b5563;font-size:.8125rem;position:absolute;right:0;top:calc(100% + .25rem);z-index:60}#settingsMenu{padding:.375rem .875rem .5rem;width:17rem}@media (max-width:359px){.tb-tools{position:static}#settingsMenu,#aboutPanel{right:.5rem}}#settingsMenu.hidden,#aboutPanel.hidden{display:none}
 .set-row{align-items:center;display:flex;font-weight:500;height:2.125rem;justify-content:space-between;position:relative}
 .set-values{border-top:1px solid #e5e7eb;display:grid;gap:.375rem;margin-top:.375rem;padding:.625rem 0 .25rem}.set-values>div{align-items:center;display:flex}.set-values>div>span:last-child{margin-left:auto}.set-values>div:empty,.set-row.hidden{display:none}.set-range{align-items:center;display:flex;gap:.5rem}.set-range input{--track:#d1d5db;-webkit-appearance:none;appearance:none;background:linear-gradient(#1a73ff,#1a73ff) 0/calc(var(--fill,.6667)*(100% - 1rem) + .5rem) 4px no-repeat,linear-gradient(var(--track),var(--track)) 50%/100% 4px no-repeat;cursor:pointer;height:1.5rem;margin:0;width:6.5rem}.set-range input::-webkit-slider-thumb{-webkit-appearance:none;background:#1a73ff;border:0;border-radius:50%;height:1rem;width:1rem}.set-range input::-moz-range-thumb{background:#1a73ff;border:0;border-radius:50%;height:1rem;width:1rem}.set-range input::-moz-range-track{background:none}.set-range input:focus{outline:none}.set-range input:focus-visible{border-radius:.375rem;box-shadow:0 0 0 2px rgba(26,115,255,.35)}#settingsMenu{max-height:calc(100dvh - 4rem);overflow-y:auto}
 #chartCard{padding:0 .25rem .25rem}#modelPanel{border-color:#d1d5db;cursor:grab;left:.75rem;top:.75rem;touch-action:none;-webkit-user-select:none;user-select:none}#modelPanel.dragging,#modelPanel.dragging *{cursor:grabbing}
@@ -184,16 +188,16 @@
 @media (max-width:599px){#mainContainer.mobile-fullscreen-landscape .trend-gap{font-size:.625rem!important}#mainContainer.mobile-fullscreen-landscape #topBar{column-gap:.1875rem;padding:0 .25rem}#mainContainer.mobile-fullscreen-landscape .tb-tools button{padding:.125rem}}
 @media (max-width:639px){#mainContainer.mobile-fullscreen-landscape .tb-model{margin-left:0}#mainContainer.mobile-fullscreen-landscape .tb-model button,#mainContainer.mobile-fullscreen-landscape .tb-switches label>span{padding-left:.125rem;padding-right:.125rem}}
 /* Light and dark: :where() keeps each rule as weak as the one it replaces, so hovers still win */
-.seg{background:#fff;border:1px solid #e5e7eb;border-radius:.5rem;display:inline-flex;gap:1px;padding:2px}.seg button{border-radius:.375rem;color:#6b7280;font-size:.75rem;font-weight:500;height:2rem;line-height:1;width:1.625rem}.seg button:hover{color:#111827}.seg button[aria-pressed=true]{background:#f3f4f6;color:#111827}.seg button:focus-visible{box-shadow:0 0 0 2px rgb(26 115 255 / 0.35);outline:none}
-.dark{color-scheme:dark}:where(.dark) .seg{background:#171717;border-color:#2e2e2e}:where(.dark) .seg button{color:#a3a3a3}:where(.dark) .seg button:hover{color:#fafafa}:where(.dark) .seg button[aria-pressed=true]{background:#303030;color:#fafafa}
+.seg{background:#fff;border:1px solid #e5e7eb;border-radius:.5rem;display:inline-flex;gap:1px;padding:2px}.seg button{border-radius:.375rem;color:#6b7280;font-size:.75rem;font-weight:500;height:2rem;line-height:1;width:1.625rem}.seg button:hover{color:#111827}.seg button[aria-pressed=true]{background:rgba(26,115,255,.12);box-shadow:inset 0 0 0 1px #1a73ff;color:#1557c0}.seg button:focus-visible{box-shadow:0 0 0 2px rgb(26 115 255 / 0.35);outline:none}
+.dark{color-scheme:dark}:where(.dark) .seg{background:#171717;border-color:#2e2e2e}:where(.dark) .seg button{color:#a3a3a3}:where(.dark) .seg button:hover{color:#fafafa}:where(.dark) .seg button[aria-pressed=true]{background:rgba(26,115,255,.25);color:#a8cbff}
 .seg-row{cursor:default}.seg button{height:1.375rem}.theme-switch button{align-items:center;display:inline-flex;justify-content:center;width:2rem}.theme-switch svg{height:.875rem;width:.875rem}.linear-switch button{width:2.75rem}.offset-switch button{padding:0 .4375rem;width:auto}.seg button:disabled{opacity:.5}.tb-snap{display:flex;position:relative}#snapshotMenu{flex-direction:column;gap:.375rem;padding:.375rem;box-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);left:50%;position:absolute;top:calc(100% + .25rem);transform:translateX(-50%);z-index:60}#snapshotMenu.hidden{display:none}#snapshotMenu button{align-items:center;display:flex;gap:.5rem;height:2.25rem;padding:0 .625rem;width:5rem}#snapshotMenu svg{flex:none;height:1.25rem;width:1.25rem}#snapshotMenu button{border:1px solid #d1d5db;border-radius:.5rem;color:#111827}:where(.dark) #snapshotMenu button{border-color:#454545;color:#fafafa}#snapshotMenu button:active{background:#f3f4f6}:where(.dark) #snapshotMenu button:active{background:#303030}@media (hover:hover){#snapshotMenu button:hover{background:#f3f4f6}:where(.dark) #snapshotMenu button:hover{background:#303030}}
 /* Any device with a touch screen, laptops included: bigger tap areas, about 44px high. In the top bar they are invisible, so nothing looks different */
-@media (any-pointer:coarse){.tb-model button::before{content:"";height:44px;left:0;position:absolute;right:0;top:calc(50% - 22px)}.tb-tools>button,.tb-snap>button,.set-row .seg button{position:relative}.tb-tools>button::before,.tb-snap>button::before,.set-row .seg button::before{content:"";height:44px;left:0;position:absolute;right:0;top:calc(50% - 22px)}.tb-switches label::after{bottom:-10px;content:"";left:-1.5px;position:absolute;right:-1.5px;top:-2px}#snapshotMenu button{height:2.75rem}.set-row{height:2.875rem}.set-range input{height:2.75rem}.set-row .seg button{height:2.25rem}.theme-switch button{width:2.75rem}.theme-switch svg{height:1rem;width:1rem}.linear-switch button{width:3.25rem}.offset-switch button{padding:0 .625rem}#autoBtn::before{content:"";inset:-11px -7px;position:absolute}#metricsTabs button::before{content:"";inset:-4px -8px;position:absolute}#metricsDates button::before{content:"";inset:-8px -2px -10px;position:absolute}footer a{position:relative}footer a::before{content:"";inset:-14px -6px;position:absolute}@media (max-width:429px){footer span a::before{bottom:-2px}footer div>a::before{top:-2px}}#disclaimer a::before{inset:-8px -6px -20px}}
+@media (any-pointer:coarse){.tb-model button::before{content:"";height:44px;left:0;position:absolute;right:0;top:calc(50% - 22px)}.tb-tools>button,.tb-snap>button,.set-row .seg button{position:relative}.tb-tools>button::before,.tb-snap>button::before,.set-row .seg button::before{content:"";height:44px;left:0;position:absolute;right:0;top:calc(50% - 22px)}.tb-switches label::after{bottom:-10px;content:"";left:-1.5px;position:absolute;right:-1.5px;top:-2px}#snapshotMenu button{height:2.75rem}.set-row{height:2.875rem}.set-range input{height:2.75rem}.set-row .seg button{height:2.25rem}.theme-switch button{width:2.75rem}.theme-switch svg{height:1rem;width:1rem}.linear-switch button{width:3.25rem}.offset-switch button{padding:0 .625rem}#autoBtn::before{content:"";inset:-11px -7px;position:absolute}#metricsTabs button::before{content:"";inset:-4px -8px;position:absolute}#metricsDates button::before{content:"";inset:-8px -2px -10px;position:absolute}#aboutPanel a{position:relative}#aboutPanel a::before{content:"";inset:-18px -6px -12px;position:absolute}footer a{position:relative}footer a::before{content:"";inset:-14px -6px;position:absolute}@media (max-width:319px){footer span a::before{bottom:-2px}footer div>a::before{top:-2px}}#disclaimer a::before{inset:-8px -6px -20px}}
 @media (any-pointer:coarse) and (min-width:768px){.tb-switches label::after{top:-8px}}
 .dark .tb-wordmark.wordmark-light,.tb-wordmark.wordmark-dark{display:none}@media (min-width:500px) and (max-width:1023px){html:not(.dark) #mainContainer:not(.mobile-fullscreen-landscape) .wordmark-light,.dark #mainContainer:not(.mobile-fullscreen-landscape) .wordmark-dark{display:block}#mainContainer:not(.mobile-fullscreen-landscape) .tb-brand{margin-right:.375rem}}@media (min-width:1024px){.dark .tb-wordmark.wordmark-dark{display:block}}
 :where(.dark) body{background-color:#0a0a0a}:where(.dark) body:has(#mainContainer:fullscreen){background:#0a0a0a}:where(.dark) #mainContainer:fullscreen,:where(.dark) #mainContainer.fake-fullscreen{background:#0a0a0a}
-:where(.dark) .bg-neutral-50{background-color:#0a0a0a}:where(.dark) .bg-neutral-50\/80{background-color:rgba(10,10,10,.8)}:where(.dark) .bg-neutral-50\/95{background-color:rgba(10,10,10,.95)}:where(.dark) .bg-slate-50{background-color:#111}:where(.dark) .bg-slate-800{background-color:#262626}
-:where(.dark) .text-slate-800{color:#fafafa}:where(.dark) .text-slate-700{color:#d4d4d4}:where(.dark) .text-slate-600{color:#d4d4d4}:where(.dark) .text-slate-500{color:#a3a3a3}:where(.dark) .text-slate-400{color:#8f8f8f}:where(.dark) .border-slate-200{border-color:#2e2e2e}:where(.dark) .border-slate-300{border-color:#454545}:where(.dark) .hover\:bg-slate-50:hover,:where(.dark) .hover\:bg-slate-100:hover{background-color:#1f1f1f}
+:where(.dark) .bg-neutral-50{background-color:#0a0a0a}:where(.dark) .bg-neutral-50\/80{background-color:rgba(10,10,10,.8)}:where(.dark) .bg-slate-50{background-color:#111}
+:where(.dark) .text-slate-800{color:#fafafa}:where(.dark) .text-slate-700{color:#d4d4d4}:where(.dark) .text-slate-500{color:#a3a3a3}:where(.dark) .text-slate-400{color:#8f8f8f}:where(.dark) .border-slate-200{border-color:#2e2e2e}:where(.dark) .hover\:bg-slate-50:hover{background-color:#1f1f1f}
 :where(.dark) .status-dot{box-shadow:none}:where(.dark) #topBar{background:#0a0a0a;border-color:#262626}:where(.dark) .tb-rule{background:#404040}:where(.dark) .tb-title h1,:where(.dark) #topStatusBar #lastPriceDiv span{color:#fafafa}:where(.dark) #topStatusBar{color:#a3a3a3}:where(.dark) .tb-model{background:#171717;border-color:#454545}:where(.dark) .tb-model button{color:#d4d4d4}:where(.dark) .tb-model button:hover{color:#fafafa}
 :where(.dark) .tb-switches{background:#171717;box-shadow:inset 0 0 0 1px #454545}:where(.dark) .tb-split{background:#454545}:where(.dark) .tb-switches label>span{color:#d4d4d4}:where(.dark) .tb-tools>button,:where(.dark) .tb-snap>button{color:#d4d4d4}:where(.dark) .tb-switches label:hover>span{color:#fafafa}:where(.dark) .tb-switches input:checked+span{color:#a8cbff}:where(.dark) .tb-switches input:checked+span::before{background:rgba(26,115,255,.25)}:where(.dark) .tb-switches #metricsCheckbox:checked+span{color:#fff}:where(.dark) .tb-switches #metricsCheckbox:checked+span::before{background:#1a73ff}
 :where(.dark) #aboutPanel h2,:where(.dark) .notice-card h2,:where(.dark) #retry h2{color:#fafafa}:where(.dark) .notice-card{background:#171717;border-color:#2e2e2e;color:#a3a3a3}:where(.dark) .notice-card svg,:where(.dark) #retry svg,:where(.dark) #loader p{color:#a3a3a3}:where(.dark) .loader{border-color:#1a73ff #2e2e2e #2e2e2e}:where(.dark) .notice-btn{border-color:#454545;color:#d4d4d4}:where(.dark) .notice-btn:hover{color:#1a73ff}:where(.dark) .notice-main,:where(.dark) .notice-main:hover{border-color:#1a73ff;color:#fff}:where(.dark) #settingsMenu,:where(.dark) #aboutPanel,:where(.dark) #modelPanel,:where(.dark) #readout,:where(.dark) #snapshotMenu{background:rgb(23 23 23/var(--panel-opacity,.8));border-color:#2e2e2e}:where(.dark) #autoBtn{background:#171717;border-color:#454545}:where(.dark) #settingsMenu,:where(.dark) #aboutPanel,:where(.dark) #modelPanel{color:#a3a3a3}:where(.dark) #autoBtn{color:#d4d4d4}:where(.dark) .set-values>div>span:last-child{color:#fafafa}:where(.dark) #autoBtn:hover{color:#fafafa}:where(.dark) #autoBtn[aria-pressed=true]{background:#182e51;border-color:#1a73ff;color:#a8cbff}:where(.dark) .set-values{border-color:#2e2e2e}
@@ -205,7 +209,7 @@
 
     <!-- SEO text -->
     <div class="sr-only">
-        TAO Tensor Law is an experimental research tool. It compares TAO's price history with a trend, using one of two models. The bands show how far price has been from that trend. In the power law model, the trend is a logarithmic power-law regression over time (Price = C * (Time + Offset)^α). By default, time is counted from the launch of Bittensor's Nakamoto network in November 2021. The settings also offer the Finney launch in March 2023, or Auto, which picks the offset with the best fit. Extending the trend beyond the present shows only what the fitted line implies and is not a prediction of future price. The Bitcoin ratio model compares the current TAO/BTC ratio with its 200-week median. The bands are a description of past behaviour, not a valuation, a forecast or a signal to buy or sell. Created by the author of the Decode Newsletter (decodejar.com, x.com/decodejar).
+        TAO Tensor Law is an experimental research tool. It compares TAO's price history with a trend, using one of two models. The bands show how far price has been from that trend. In the power law model, the trend is a logarithmic power-law regression over time (Price = C * (Time + Offset)^α). By default, time is counted from the launch of Bittensor's Nakamoto network in November 2021. The settings also offer the Finney launch in March 2023, or Auto, which picks the offset with the best fit. Extending the trend beyond the present shows only what the fitted line implies and is not a prediction of future price. The trend is worked out again each day, so the prices shown for later years move around and can change a lot. The Bitcoin ratio model compares the current TAO/BTC ratio with its 200-week median. In both models, the floor is the 1st percentile. Price has been below it on about 1% of days, and can go below it again. R² shows how closely the model has matched past prices, where 1 would be a perfect match. The bands are a description of past behaviour, not a valuation, a forecast or a signal to buy or sell. Created by the author of the Decode Newsletter. decodejar.com
     </div>
 
     <!-- Main application container -->
@@ -226,8 +230,8 @@
         <header id="topBar">
             <a href="https://decodejar.com" target="_blank" rel="noopener noreferrer" class="tb-brand">
                 <img src="/decode-logo.png" alt="Decode logo" width="32" height="32" class="w-8 h-8 rounded-full bg-slate-200" onerror="this.style.display='none'">
-                <img src="/decode-wordmark.png" alt="Decode" width="81" height="18" class="tb-wordmark wordmark-light">
-                <img src="/decode-wordmark-dark.png" alt="Decode" width="81" height="18" class="tb-wordmark wordmark-dark">
+                <img src="/decode-wordmark.png" alt="Decode" width="81" height="18" loading="lazy" class="tb-wordmark wordmark-light">
+                <img src="/decode-wordmark-dark.png" alt="Decode" width="81" height="18" loading="lazy" class="tb-wordmark wordmark-dark">
             </a>
             <span class="tb-rule" aria-hidden="true"></span>
             <div class="tb-title">
@@ -253,10 +257,11 @@
                 <div id="aboutPanel" class="hidden" role="region" aria-label="About the TAO Tensor Law model">
                     <h2>About TAO Tensor Law</h2>
                     <p>TAO Tensor Law is an experimental research tool. It compares TAO's price history with a trend, using one of two models. The bands show how far price has been from that trend.</p>
-                    <p>In the power law model, the trend is a logarithmic power-law regression over time (Price = C * (Time + Offset)^α). By default, time is counted from the launch of Bittensor's Nakamoto network in November 2021. The settings also offer the Finney launch in March 2023, or Auto, which picks the offset with the best fit. Extending the trend beyond the present shows only what the fitted line implies and is not a prediction of future price.</p>
+                    <p>In the power law model, the trend is a logarithmic power-law regression over time (Price = C * (Time + Offset)^α). By default, time is counted from the launch of Bittensor's Nakamoto network in November 2021. The settings also offer the Finney launch in March 2023, or Auto, which picks the offset with the best fit. Extending the trend beyond the present shows only what the fitted line implies and is not a prediction of future price. The trend is worked out again each day, so the prices shown for later years move around and can change a lot.</p>
                     <p>The Bitcoin ratio model compares the current TAO/BTC ratio with its 200-week median.</p>
                     <p>In both models, the floor is the 1st percentile. Price has been below it on about 1% of days, and can go below it again. R² shows how closely the model has matched past prices, where 1 would be a perfect match.</p>
-                    <p>The bands are a description of past behaviour, not a valuation, a forecast or a signal to buy or sell. Created by the author of the Decode Newsletter (decodejar.com, x.com/decodejar).</p>
+                    <p>The bands are a description of past behaviour, not a valuation, a forecast or a signal to buy or sell. Created by the author of the Decode Newsletter.</p>
+                    <p><a href="https://decodejar.com" target="_blank" rel="noopener noreferrer" class="text-slate-700 underline hover:text-brand-blue transition-colors">decodejar.com</a></p>
                 </div>
                 <!-- Settings Button -->
                 <button id="settingsBtn" type="button" onclick="togglePanel('settingsMenu')" aria-haspopup="true" aria-expanded="false" aria-controls="settingsMenu" class="text-slate-400 hover:text-brand-blue transition-colors p-2 rounded-lg hover:bg-slate-50" title="Settings">
@@ -387,7 +392,7 @@
 
 
                 <!-- The Canvas -->
-                <canvas id="powerLawChart"></canvas>
+                <canvas id="powerLawChart" role="img" aria-label="Chart of TAO's price history"></canvas>
 
                 <!-- On while the chart fits itself, off once an axis has been moved or stretched; a tap fits it again -->
                 <button id="autoBtn" type="button" class="hidden" aria-pressed="true" onclick="resetZoom()" title="Fit the whole chart">Auto</button>
@@ -420,7 +425,7 @@
             if (!overlay || !main) return;
             var accepted = false;
             try { accepted = sessionStorage.getItem(KEY) === '1'; } catch (e) {}
-            if (accepted) { overlay.remove(); return; }
+            if (accepted) { overlay.remove(); startAnalytics(); return; }
             // The overlay sits inside the chart card, so lock its siblings at every level up to
             // the container (inert on an ancestor would lock the overlay itself).
             var locked = [];
@@ -436,6 +441,7 @@
                 locked.forEach(function (el) { el.removeAttribute('inert'); });
                 if (panel) panel.style.display = '';
                 overlay.remove();
+                startAnalytics();
             });
             try { btn.focus({ preventScroll: true }); } catch (e) { btn.focus(); }
         })();
@@ -447,7 +453,6 @@
             <span class="flex gap-3 font-medium text-slate-700">
                 <a id="disclaimerLink" href="#disclaimer" class="hover:text-brand-blue transition-colors"><span class="underline">Disclaimer</span><svg fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></a>
                 <a href="https://decodejar.com/privacy" target="_blank" rel="noopener noreferrer" class="underline hover:text-brand-blue transition-colors">Privacy</a>
-                <a href="https://decodejar.com" target="_blank" rel="noopener noreferrer" class="underline hover:text-brand-blue transition-colors">decodejar.com</a>
             </span>
             <a href="https://www.coingecko.com/en/api/" target="_blank" rel="noopener noreferrer" class="whitespace-nowrap underline hover:text-brand-blue transition-colors">Powered by CoinGecko API</a>
         </div>
@@ -526,6 +531,9 @@
             }
         };
 
+        // A price in dollars and cents, written the same way for every visitor
+        const money = price => '$' + price.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
         // --- SECTION: GLOBAL ELEMENT REFERENCES ---
         const mainContainer = document.getElementById('mainContainer');
         const fsIconEnter = document.getElementById('fsIconEnter');
@@ -566,6 +574,7 @@
         const OFFSET_FINNEY = -18; // 20 March 2023, the date stamped on Finney's first block
         const MAX_OFFSET_SEARCH_LIMIT = 789;
         const X_AXIS_PROJECTION_PADDING = 0.25;
+        const PRICE_COLUMN = 48; // pixels
         const Y_AXIS_BOTTOM_PADDING = 0.1;
         const Y_AXIS_TOP_PADDING_MIN = 0.1;
         const Y_AXIS_TOP_PADDING_MAX = 0.25;
@@ -577,6 +586,7 @@
 
         let chart;
         let baseData = [];
+        let daysByIndex = []; // the row for each day number, or the one before it if that day is missing
         let priceData = [];
         let activeModelParams = {};
 
@@ -782,11 +792,11 @@
                 const { slope, p1Intercept, p20Intercept, medianIntercept, p80Intercept, p99Intercept } = activeModelParams;
                 if (!namesShown || p1Intercept === undefined) return;
                 const { ctx, chartArea: { left, right, top, bottom }, scales: { x: xAxis, y: yAxis } } = chart;
-                const edge = right - left < 760 ? 42 : 56; // room for the price figures
+                const edge = 6;
                 ctx.save();
                 ctx.font = "500 12px Inter, sans-serif";
                 ctx.fillStyle = ink().legend;
-                ctx.strokeStyle = ink().halo; // the same soft edge as the price figures
+                ctx.strokeStyle = ink().halo; // a soft edge, so the names read over the lines
                 ctx.lineWidth = 3;
                 ctx.lineJoin = 'round';
                 ctx.textAlign = 'center';
@@ -795,7 +805,7 @@
                     if (!chart.isDatasetVisible(6 + i) && !chart.isDatasetVisible(11 + i)) return; // the same line, plain or with bands
                     const withBands = i > 2 && bandFade ? (bandFade.target ? fadedIn : fadedOut)(bandFade.progress) : 1; // the 20th and 80th come and go with Bands
                     ctx.globalAlpha = namesShown * withBands;
-                    const words = right - left < 760 ? text.split(' ') : [text]; // two short lines on narrow charts, to stay clear of the price line
+                    const words = right - left < 712 ? text.split(' ') : [text]; // two short lines on narrow charts, to stay clear of the price line
                     const wide = Math.max(...words.map(word => ctx.measureText(word).width)), half = wide / 2;
                     const lineY = px => yAxis.getPixelForValue(Math.pow(10, slope * Math.log10(modelX(xAxis.getValueForPixel(px))) + intercept));
                     if (bitcoinModel) { // these lines stop at the latest price, so the names sit level, just after the end
@@ -809,7 +819,7 @@
                         });
                         return;
                     }
-                    for (let px = right - edge - half; px > left + half; px -= 4) { // clears the price figures, and on narrow charts the end of the price line
+                    for (let px = right - edge - half; px > left + half; px -= 4) {
                         const start = lineY(px - half), end = lineY(px + half);
                         if (!(Math.min(start, end) > top + 7 + words.length * 13 && Math.max(start, end) < bottom)) continue;
                         ctx.translate(px, (start + end) / 2);
@@ -878,25 +888,27 @@
 
         async function loadPriceData() {
             try {
-                // In a production environment, this path might need adjustment based on where 'price_data.json' is hosted.
                 const [response, bitcoin] = await (pricesLoading || fetchPrices());
                 if (!response.ok) throw new Error(`Failed to load data file: ${response.statusText}`);
                 const data = await response.json();
                 if (!Array.isArray(data)) throw new Error("Invalid data format in JSON file");
-                // Assuming data is in format [[timestamp_s, price], ...]
-                baseData = data.map((p, i) => ({ time: p[0] * 1000, dayIndex: i + 1, y: p[1] })).filter(p => p.y > 0);
-                // Each day also carries Bitcoin's price at the same moment, or the last one before it if a day is missing
+                // Each row is [time in seconds, price]. Days are numbered by date from the first row, so a missing day or a blank price does not move the others.
                 const dayOf = seconds => Math.floor(seconds / 86400);
-                const bitcoinByDay = new Map((Array.isArray(bitcoin) ? bitcoin : []).map(p => [dayOf(p[0]), p[1]]));
+                baseData = data.filter(p => p[1] > 0).map(p => ({ time: p[0] * 1000, dayIndex: dayOf(p[0]) - dayOf(data[0][0]) + 1, y: p[1] }));
+                // Each day also carries Bitcoin's price at the same moment, or the last one before it if a day is missing
+                const bitcoinByDay = new Map((Array.isArray(bitcoin) ? bitcoin : []).filter(p => p[1] > 0).map(p => [dayOf(p[0]), p[1]]));
                 bitcoinLatest = Math.max(0, ...bitcoinByDay.keys()) * 86400000;
                 let latest;
                 baseData.forEach(p => { p.btc = latest = bitcoinByDay.get(dayOf(p.time / 1000)) || latest; });
+                daysByIndex = [];
+                baseData.forEach((p, i) => {
+                    const next = baseData[i + 1] ? baseData[i + 1].dayIndex : p.dayIndex + 1;
+                    for (let day = p.dayIndex; day < next; day++) daysByIndex[day] = p;
+                });
                 cachedOptimalOffset = null; // Invalidate memoized auto-fit search for the new dataset
                 return baseData;
             } catch (error) {
                 console.error("Error loading price data:", error);
-                // UPDATED: Status text for load failure
-                dataStatusDiv.innerHTML = `<span class="status-dot bg-red-500"></span><span>Prices not loaded</span>`;
                 loader.style.display = 'none';
                 return null;
             } finally {
@@ -914,7 +926,7 @@
         // Bitcoin's price that day, which is only known up to the latest price.
         function modelX(x) {
             if (!bitcoinModel) return x;
-            const day = baseData[Math.round(x - activeModelParams.activeDayOffset) - baseData[0].dayIndex];
+            const day = daysByIndex[Math.round(x - activeModelParams.activeDayOffset)];
             return day ? day.btc : NaN;
         }
 
@@ -1004,12 +1016,18 @@
 
             if (typeof maxOffset === 'undefined' || maxOffset < minOffset) maxOffset = baseData.length;
 
+            // The same sums as linearRegression and calculateRSquared, with every log worked out once
+            const n = baseData.length, logs = [], logY = baseData.map(p => Math.log10(p.y));
+            for (let x = 1; x <= baseData[n - 1].dayIndex + maxOffset; x++) logs[x] = Math.log10(x);
+            const sumY = logY.reduce((sum, y) => sum + y, 0), spreadY = n * logY.reduce((sum, y) => sum + y * y, 0) - sumY * sumY;
             for (let offset = minOffset; offset <= maxOffset; offset++) {
-                const offsetData = baseData.map(p => ({ x: p.dayIndex + offset, y: p.y }));
-                const { slope, intercept } = linearRegression(offsetData);
-                if (slope === 0 && intercept === 0 && offsetData.length > 1) continue;
-
-                const rSquared = calculateRSquared(offsetData, slope, intercept);
+                let sumX = 0, sumXY = 0, sumX2 = 0;
+                for (let i = 0; i < n; i++) {
+                    const x = logs[baseData[i].dayIndex + offset];
+                    sumX += x; sumXY += x * logY[i]; sumX2 += x * x;
+                }
+                const together = n * sumXY - sumX * sumY;
+                const rSquared = together * together / ((n * sumX2 - sumX * sumX) * spreadY);
                 if (rSquared > bestRSquared) {
                     bestRSquared = rSquared;
                     bestOffset = offset;
@@ -1069,9 +1087,7 @@
             }
 
             if (!baseData || baseData.length === 0) {
-                if (!dataStatusDiv.innerHTML.includes('Error') && !dataStatusDiv.innerHTML.includes('not loaded')) {
-                    dataStatusDiv.innerHTML = `<span class="status-dot bg-red-500"></span><span>Prices not loaded</span>`;
-                }
+                dataStatusDiv.innerHTML = `<span class="status-dot bg-red-500"></span><span>Prices not loaded</span>`;
                 showBandsCheckbox.disabled = true;
 
                 growthExponentDiv.innerHTML = 'Exponent<span>N/A</span>';
@@ -1155,7 +1171,7 @@
             document.getElementById('priceDates').innerHTML = [['TAO price', lastTimestamp], ['Bitcoin price', bitcoinLatest]].map(([name, time]) =>
                 `<div><span class="status-dot ${freshness(time)}"></span>${name}<span>${time ? showDate(time) : 'Not loaded'}</span></div>`).join('');
 
-            lastPriceDiv.innerHTML = `Price: <span>$${lastBaseDataPoint.y.toFixed(2)}</span>`;
+            lastPriceDiv.innerHTML = `Price: <span>${money(lastBaseDataPoint.y)}</span>`;
             lastPriceDiv.classList.remove('hidden');
 
             const chartPrices = priceData.map(p => p.y);
@@ -1224,6 +1240,8 @@
 
             priceZoneDiv.innerHTML = `${trendGapHtml(lastModelDataPoint.y, Math.pow(10, predictedLastLogY + medianResidual), Math.pow(10, predictedLastLogY + p1Residual))}<span class="band-now"><span class="status-dot ${priceZoneColor}"></span><span>${priceZone.replace(" band", "<span class=\"band-word\"> band</span>")}</span></span>`;
             priceZoneDiv.classList.remove('hidden');
+            const gapText = priceZoneDiv.querySelector('.trend-gap').textContent;
+            ctx.canvas.setAttribute('aria-label', `Chart of TAO's price history with the ${bitcoinModel ? 'Bitcoin Ratio' : 'Power Law'} model. Latest price ${money(lastModelDataPoint.y)}, ${gapText}, ${priceZone.toLowerCase()}.`);
 
             const medianIntercept = meanIntercept + medianResidual;
             const p1Intercept = meanIntercept + p1Residual;
@@ -1231,7 +1249,6 @@
             const p20Intercept = meanIntercept + p20Residual;
             const p80Intercept = meanIntercept + p80Residual;
 
-            // Updated: Add medianIntercept to params for use in calculateProjections
             activeModelParams.medianIntercept = medianIntercept;
 
             // Store the band intercepts so updateBandLevels can recompute for any selected date
@@ -1257,7 +1274,6 @@
             const startIndex = extendedMinDay;
             const endIndex = extendedMaxDay;
 
-            // Updated Line Calculation Logic for Curve support in Linear mode
             const calculateLinePoints = (intercept) => {
                  if (bitcoinModel) return priceData.map(p => ({ x: p.x, y: p.btc * Math.pow(10, intercept) }));
 
@@ -1432,71 +1448,47 @@
                 axis.ticks.push(...newTicks);
             }
 
-            const datasetDefaults = {
-                type: 'line', borderWidth: 1, pointRadius: 0, fill: false, pointStyle: 'line'
-            };
-            const fillDatasetDefaults = {
-                type: 'line', pointRadius: 0, borderWidth: 0, pointStyle: 'line'
-            };
+            const datasetDefaults = { type: 'line', borderWidth: 1, pointRadius: 0, fill: false };
+            const bandDefaults = { type: 'line', borderWidth: 0, pointRadius: 0, borderColor: 'transparent' };
+            const medianStyle = { ...datasetDefaults, ...orangeLineStyle };
+            const dashedStyle = { ...datasetDefaults, ...grayDashedLineStyle };
+            const fineStyle = { ...datasetDefaults, ...grayFineLineStyle };
+
+            // Every line, in the order the rest of the code counts them
+            const lines = [
+                // 0 to 4: the band colours, each filled down to the line before it
+                { ...bandDefaults, label: 'Boundary P1', data: p1LineData, fill: false },
+                { ...bandDefaults, label: 'Lowest band (P1-P20)', data: p20LineData, backgroundColor: blueFillColor, fill: 0 },
+                { ...bandDefaults, label: 'Lower band (P20-P50)', data: medianLineData, backgroundColor: greenFillColor, fill: 1 },
+                { ...bandDefaults, label: 'Upper band (P50-P80)', data: p80LineData, backgroundColor: yellowFillColor, fill: 2 },
+                { ...bandDefaults, label: 'Highest band (P80-P99)', data: p99LineData, backgroundColor: redFillColor, fill: 3 },
+
+                // 5: the price, always on
+                { ...datasetDefaults, label: 'Price', data: chartPriceDataPoints, borderColor: ink().price, borderWidth: 2, backgroundColor: 'rgba(0, 0, 0, 0)', pointHoverRadius: 0, pointHitRadius: 15 },
+
+                // 6 to 10: with Bands off, the trend in orange and the others dashed. The 20th and 80th stay hidden.
+                { ...medianStyle, label: '50th percentile', data: medianLineData },
+                { ...dashedStyle, label: '1st percentile', data: p1LineData },
+                { ...dashedStyle, label: '99th percentile', data: p99LineData },
+                { ...dashedStyle, label: '20th percentile', data: p20LineData },
+                { ...dashedStyle, label: '80th percentile', data: p80LineData },
+
+                // 11 to 15: with Bands on, fine grey lines
+                { ...fineStyle, label: '50th percentile', data: medianLineData },
+                { ...fineStyle, label: '1st percentile', data: p1LineData },
+                { ...fineStyle, label: '99th percentile', data: p99LineData },
+                { ...fineStyle, label: '20th percentile', data: p20LineData },
+                { ...fineStyle, label: '80th percentile', data: p80LineData },
+            ];
+            // The colours each line goes back to after a fade
+            lines.forEach(line => { line._origBorder = line.borderColor; line._origBackground = line.backgroundColor || 'transparent'; });
 
             if (chart) {
-                // 1. Update Data Arrays for Reused Datasets
-                const datasetsStruct = [
-                    // --- BOUNDARY/FILL LAYERS (0-4) ---
-                    { label: 'Boundary P1', data: p1LineData, borderColor: 'transparent', fill: false },
-                    { label: 'Lowest band (P1-P20)', data: p20LineData, borderColor: 'transparent', backgroundColor: blueFillColor, fill: 0 },
-                    { label: 'Lower band (P20-P50)', data: medianLineData, borderColor: 'transparent', backgroundColor: greenFillColor, fill: 1 },
-                    { label: 'Upper band (P50-P80)', data: p80LineData, borderColor: 'transparent', backgroundColor: yellowFillColor, fill: 2 },
-                    { label: 'Highest band (P80-P99)', data: p99LineData, borderColor: 'transparent', backgroundColor: redFillColor, fill: 3 },
-
-                    // --- VISUAL LINE LAYERS ---
-                    // 5: Price (Always on)
-                    { label: 'Price', data: chartPriceDataPoints, borderColor: ink().price, borderWidth: 2, backgroundColor: 'rgba(0, 0, 0, 0.0)' },
-
-                    // --- GROUP A: SIMPLE / CURVES (6-10) ---
-                    // Styled as: Median=Orange, Others=Dashed
-                    { ...datasetDefaults, ...orangeLineStyle, label: '50th Percentile', data: medianLineData },
-                    { ...datasetDefaults, ...grayDashedLineStyle, label: '1st Pctl', data: p1LineData },
-                    { ...datasetDefaults, ...grayDashedLineStyle, label: '99th Pctl', data: p99LineData },
-                    { ...datasetDefaults, ...grayDashedLineStyle, label: '20th Pctl', data: p20LineData },
-                    { ...datasetDefaults, ...grayDashedLineStyle, label: '80th Pctl', data: p80LineData },
-
-                    // --- GROUP B: BAND LINES (11-15) ---
-                    // Styled as: All Fine Grey
-                    { ...datasetDefaults, ...grayFineLineStyle, label: '50th Percentile', data: medianLineData },
-                    { ...datasetDefaults, ...grayFineLineStyle, label: '1st Pctl', data: p1LineData },
-                    { ...datasetDefaults, ...grayFineLineStyle, label: '99th Pctl', data: p99LineData },
-                    { ...datasetDefaults, ...grayFineLineStyle, label: '20th Pctl', data: p20LineData },
-                    { ...datasetDefaults, ...grayFineLineStyle, label: '80th Pctl', data: p80LineData },
-                ];
-
-                // Apply updates to existing chart datasets or push new ones
-                datasetsStruct.forEach((struct, i) => {
-                    if (chart.data.datasets[i]) {
-                         Object.assign(chart.data.datasets[i], struct);
-                    } else {
-                         chart.data.datasets.push({
-                             ...datasetDefaults,
-                             ...struct,
-                             hidden: false
-                         });
-                    }
-
-                    // Store original colors for animation reference
-                    const ds = chart.data.datasets[i];
-                    ds._origBorder = ds.borderColor || 'transparent';
-                    ds._origBackground = ds.backgroundColor || 'transparent';
-                });
-
-                if (chart.data.datasets.length > datasetsStruct.length) {
-                    chart.data.datasets.splice(datasetsStruct.length, chart.data.datasets.length - datasetsStruct.length);
-                }
-
+                lines.forEach((line, i) => Object.assign(chart.data.datasets[i], line));
                  applyBandVisibility(showBandsCheckbox.checked);
 
                 // Update X Axis type based on check
                 chart.options.scales.x.type = isLinearTime ? 'linear' : 'logarithmic';
-                chart.options.scales.x.title.text = isLinearTime ? 'Time (Linear Scale)' : 'Time (Log Scale)';
                 chart.options.scales.x.min = extendedMinDay;
                 chart.options.scales.x.max = extendedMaxDay;
 
@@ -1510,113 +1502,14 @@
                 if (!lessMotion()) ctx.canvas.animate([{ opacity: 0 }, { opacity: 1 }], FADE);
                 chart = new Chart(ctx, {
                     type: 'line',
-                    data: {
-                        datasets: [
-                            // 0: Boundary P1
-                            { ...fillDatasetDefaults, label: 'Boundary P1', data: p1LineData, borderColor: 'transparent', fill: false },
-                            // 1: Discount Band
-                            { ...fillDatasetDefaults, label: 'Lowest band (P1-P20)', data: p20LineData, borderColor: 'transparent', backgroundColor: blueFillColor, fill: 0 },
-                            // 2: Value Band
-                            { ...fillDatasetDefaults, label: 'Lower band (P20-P50)', data: medianLineData, borderColor: 'transparent', backgroundColor: greenFillColor, fill: 1 },
-                            // 3: Expensive Band
-                            { ...fillDatasetDefaults, label: 'Upper band (P50-P80)', data: p80LineData, borderColor: 'transparent', backgroundColor: yellowFillColor, fill: 2 },
-                            // 4: Bubble Band
-                            { ...fillDatasetDefaults, label: 'Highest band (P80-P99)', data: p99LineData, borderColor: 'transparent', backgroundColor: redFillColor, fill: 3 },
-
-                            // 5: Price
-                            {
-                                ...datasetDefaults,
-                                label: 'Price',
-                                data: chartPriceDataPoints,
-                                backgroundColor: 'rgba(0, 0, 0, 0.0)',
-                                borderColor: ink().price,
-                                borderWidth: 2,
-                                pointRadius: 0,
-                                pointHoverRadius: 0,
-                                pointHitRadius: 15
-                            },
-
-                            // --- GROUP A: SIMPLE (6-10) ---
-                            // 6: Median (P50) - Orange
-                            { ...datasetDefaults, ...orangeLineStyle, label: '50th Percentile', data: medianLineData },
-                            // 7: 1st - Dashed
-                            { ...datasetDefaults, ...grayDashedLineStyle, label: '1st Pctl', data: p1LineData },
-                            // 8: 99th - Dashed
-                            { ...datasetDefaults, ...grayDashedLineStyle, label: '99th Pctl', data: p99LineData },
-                            // 9: 20th - Dashed - HIDDEN DEFAULT IN SIMPLE MODE
-                            { ...datasetDefaults, ...grayDashedLineStyle, label: '20th Pctl', data: p20LineData, hidden: true },
-                            // 10: 80th - Dashed - HIDDEN DEFAULT IN SIMPLE MODE
-                            { ...datasetDefaults, ...grayDashedLineStyle, label: '80th Pctl', data: p80LineData, hidden: true },
-
-                            // --- GROUP B: BANDS (11-15) ---
-                            // 11: Median (P50) - Fine Grey
-                            { ...datasetDefaults, ...grayFineLineStyle, label: '50th Percentile', data: medianLineData },
-                            // 12: 1st - Fine Grey
-                            { ...datasetDefaults, ...grayFineLineStyle, label: '1st Pctl', data: p1LineData },
-                            // 13: 99th - Fine Grey
-                            { ...datasetDefaults, ...grayFineLineStyle, label: '99th Pctl', data: p99LineData },
-                            // 14: 20th - Fine Grey
-                            { ...datasetDefaults, ...grayFineLineStyle, label: '20th Pctl', data: p20LineData },
-                            // 15: 80th - Fine Grey
-                            { ...datasetDefaults, ...grayFineLineStyle, label: '80th Pctl', data: p80LineData },
-                        ]
-                    },
+                    data: { datasets: lines },
                     options: {
                         responsive: true, maintainAspectRatio: false,
                         animation: false, // setting up a slide for every point freezes the page; charts fade instead
                         plugins: {
                             // The lines carry their own names instead (lineNamesPlugin).
                             legend: { display: false },
-                            tooltip: {
-                                enabled: false, // the hover readout replaces it
-                                backgroundColor: 'rgba(15, 23, 42, 0.9)',
-                                titleColor: '#f8fafc',
-                                bodyColor: '#f8fafc', // Unified white color for price
-                                titleFont: { family: "'Inter', sans-serif", weight: 600 },
-                                bodyFont: { family: "'Inter', sans-serif", weight: 600 },
-                                borderColor: 'rgba(255,255,255,0.1)',
-                                borderWidth: 1,
-                                padding: 10,
-                                displayColors: false,
-                                filter: (item) => {
-                                    if (!chart) return item.datasetIndex >= 5;
-                                    return item.datasetIndex >= 5 && chart.isDatasetVisible(item.datasetIndex);
-                                },
-                                callbacks: {
-                                    title: (tooltipItems) => {
-                                        if (tooltipItems.length > 0) {
-                                            const item = tooltipItems[0];
-                                            const dayNumber = item.parsed.x;
-
-                                            const { activeDayOffset } = activeModelParams;
-                                            let targetDayIndex = dayNumber - activeDayOffset;
-
-                                            let dataPoint = baseData.find(p => p.dayIndex === Math.round(targetDayIndex));
-
-                                            if (!dataPoint) {
-                                                dataPoint = baseData.reduce((prev, curr) => {
-                                                        return (Math.abs(curr.dayIndex - targetDayIndex) < Math.abs(prev.dayIndex - targetDayIndex) ? curr : prev);
-                                                    });
-                                            }
-
-                                            if (dataPoint) {
-                                                const date = new Date(dataPoint.time);
-                                                return date.toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
-                                            }
-
-                                            return `Day ~${targetDayIndex.toFixed(0)}`;
-                                        }
-                                        return '';
-                                    },
-                                    label: (context) => {
-                                         if (context.datasetIndex < 5) return null;
-                                         return `$${context.parsed.y.toFixed(2)}`;
-                                    },
-                                    afterLabel: (context) => {
-                                        return null;
-                                    }
-                                }
-                            }
+                            tooltip: { enabled: false } // the hover readout replaces it
                         },
                            layout: { padding: { top: 10 } },
                            scales: {
@@ -1624,7 +1517,6 @@
                                // Dynamically switched between logarithmic and linear
                                type: isLinearTime ? 'linear' : 'logarithmic',
                                min: extendedMinDay, max: extendedMaxDay,
-                               title: { display: false, text: isLinearTime ? 'Time (Linear Scale)' : 'Time (Log Scale)', color: '#6b7280', font: { size: 11, family: 'Inter' } },
                                ticks: {
                                    color: () => ink().text, autoSkip: false, font: { family: "'Inter', sans-serif", size: 10 },
                                    callback: function(value) {
@@ -1638,11 +1530,11 @@
                            },
                            y: {
                                type: 'logarithmic', min: extendedMinPrice, max: extendedMaxPrice,
-                               // Labels sit inside the chart on the right, just above their gridlines
+                               // The prices have a column of their own on the right, always the same width, so the chart stays still as they change
                                position: 'right', border: { display: false },
+                               afterFit: axis => { axis.width = PRICE_COLUMN; },
                                ticks: {
-                                   mirror: true, z: 1, padding: -6, labelOffset: -7,
-                                   textStrokeColor: () => ink().halo, textStrokeWidth: 3,
+                                   padding: 6,
                                    color: () => ink().text, font: { family: "'Inter', sans-serif", size: 10 },
                                    callback: function(value, index, ticks) {
                                        if (value <= 0) return '';
@@ -1663,7 +1555,7 @@
                                        }
                                        // The lowest 34px belong to the Auto button
                                        const height = (logVal - Math.log10(this.min)) / decades * (this.chart.height - 36);
-                                       return show && height > 34 ? `$${value.toLocaleString()}` : '';
+                                       return show && height > 34 ? `$${value.toLocaleString('en-US')}` : '';
                                    }
                                },
                                afterBuildTicks: yAxisAfterBuildTicks,
@@ -1683,20 +1575,8 @@
                        }
                     }
                 });
-
-                // --- Store original colors for new chart ---
-                chart.data.datasets.forEach(ds => {
-                    ds._origBorder = ds.borderColor || 'transparent';
-                    ds._origBackground = ds.backgroundColor || 'transparent';
-                });
             }
 
-            linearButtons.forEach(button => button.addEventListener('click', () => {
-                if (linearTime === (button.value === 'on')) return;
-                linearTime = !linearTime;
-                linearButtons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
-                fadeToChart();
-            }));
 
             applyBandVisibility(showBandsCheckbox.checked);
             if(chart) chart.update('none');
@@ -1817,7 +1697,6 @@
         }
 
         function applyBandVisibility(showBands) {
-             // Chart now has 16 datasets (0-15)
              if (!chart || !chart.data || !chart.data.datasets || chart.data.datasets.length < 16) {
                  return;
              }
@@ -1891,7 +1770,7 @@
 
             const prices = dates[bitcoinModel ? 0 : metricsYear];
             [bubbleEl, expensiveEl, valueEl, discountEl].forEach((el, i) => { // each band runs between two neighbouring percentiles
-                if (el) el.textContent = prices ? `$${prices[i + 1].toFixed(2)} - $${prices[i].toFixed(2)}` : '$N/A';
+                if (el) el.textContent = prices ? `${money(prices[i + 1])} - ${money(prices[i])}` : '$N/A';
             });
         }
 
@@ -1901,7 +1780,6 @@
                 return;
             }
 
-            // Updated: Use medianIntercept for Model Trend calculation to align with chart/bands
             const { slope, medianIntercept, p1Intercept, activeDayOffset } = modelParams;
             const targetDates = bitcoinModel ? METRICS_DATES.slice(0, 1) : METRICS_DATES; // stops at the latest Bitcoin price
 
@@ -1917,7 +1795,7 @@
             targetDates.forEach(item => {
                 const cells = [medianIntercept, p1Intercept].map(intercept => {
                     const price = calculatePrice(metricsDay(item.years), intercept);
-                    return `<td>${isNaN(price) ? 'N/A' : '$' + price.toFixed(2)}</td>`;
+                    return `<td>${isNaN(price) ? 'N/A' : money(price)}</td>`;
                 });
                 rowsHtml += `<tr>${dateCell(`<th scope="row">${item.label}</th>`)}${cells.join('')}</tr>`;
             });
@@ -1926,7 +1804,7 @@
             if (modelPanel) modelPanel.classList.remove('hidden');
         }
 
-        // --- NEW: COPY TO CLIPBOARD ---
+        // --- COPY TO CLIPBOARD ---
 
         // Blurs what is already drawn in a box, as backdrop-filter does on the page
         function blurBehind(ctx, x, y, width, height, scale) {
@@ -2059,7 +1937,7 @@
         // How far a price is from the trend, and the trend itself, in words. The top bar, hover card and copied pictures all use it.
         function trendGap(price, trend) {
             const pct = Math.round((price / trend - 1) * 100);
-            const level = `$${trend.toFixed(2)} trend`;
+            const level = `${money(trend)} trend`;
             return pct === 0 ? `On ${level}` : `${Math.abs(pct)}% ${pct > 0 ? "above" : "below"} ${level}`;
         }
 
@@ -2083,9 +1961,10 @@
 
             const { slope, activeDayOffset, medianIntercept, p1Intercept, p20Intercept, p80Intercept } = activeModelParams;
             const last = baseData[baseData.length - 1];
-            const day = Math.max(priceData[0].dayIndex, Math.round(chart.scales.x.getValueForPixel(px) - activeDayOffset));
+            let day = Math.max(priceData[0].dayIndex, Math.round(chart.scales.x.getValueForPixel(px) - activeDayOffset));
             if (bitcoinModel && day > last.dayIndex) { hideReadout(); return; }
-            const point = day <= last.dayIndex ? baseData[day - baseData[0].dayIndex] : null;
+            const point = daysByIndex[day];
+            if (point) day = point.dayIndex;
             const date = new Date(point ? point.time : last.time + (day - last.dayIndex) * 86400000)
                 .toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
             const logX = Math.log10(modelX(day + activeDayOffset));
@@ -2102,9 +1981,9 @@
                 const [name, color] = residual > p80Intercept ? ['Highest band', 'bg-red-500']
                     : residual > medianIntercept ? ['Upper band', 'bg-yellow-400']
                     : residual > p20Intercept ? ['Lower band', 'bg-green-500'] : ['Lowest band', 'bg-blue-400'];
-                card.innerHTML = `${date}<b>$${value.toFixed(2)}</b>${trendGapHtml(value, trend, Math.pow(10, slope * logX + p1Intercept))}<div class="band-now"><span class="status-dot ${color}"></span>${name}</div>`;
+                card.innerHTML = `${date}<b>${money(value)}</b>${trendGapHtml(value, trend, Math.pow(10, slope * logX + p1Intercept))}<div class="band-now"><span class="status-dot ${color}"></span>${name}</div>`;
             } else {
-                card.innerHTML = `${date}<b>$${value.toFixed(2)}</b>Model trend`;
+                card.innerHTML = `${date}<b>${money(value)}</b>Model trend`;
             }
             [card, line, dot].forEach(el => el.classList.remove('hidden'));
             line.style.cssText = `left:${x}px;top:${top}px;height:${bottom - top}px`;
@@ -2214,11 +2093,18 @@
             ctx.restore();
         }
 
-        // Decode logo and wordmark for the copied picture, from the images already loaded in the page header. Returns where they end.
+        // The Decode wordmark for the theme in use. Phones do not show it, so it may still have to load.
+        const currentWordmark = () => document.querySelector(document.documentElement.classList.contains('dark') ? '.wordmark-dark' : '.wordmark-light');
+        const wordmarkReady = () => {
+            currentWordmark().loading = 'eager';
+            return currentWordmark().decode().catch(() => {}); // the picture is still made if it does not load
+        };
+
+        // Decode logo and wordmark for the copied picture, from the page header. Returns where they end.
         function drawSnapshotBrand(ctx, midY, x) {
             const ready = img => img && img.complete && img.naturalWidth > 0;
             const logo = document.querySelector('header img[src="/decode-logo.png"]');
-            const wordmark = document.querySelector(document.documentElement.classList.contains('dark') ? '.wordmark-dark' : '.wordmark-light');
+            const wordmark = currentWordmark();
             ctx.save();
             ctx.imageSmoothingQuality = 'high';
             if (ready(logo)) {
@@ -2290,7 +2176,7 @@
                 // Build the PNG blob inside a promise handed synchronously to ClipboardItem.
                 // Safari discards the user-activation token if clipboard.write() is first awaited
                 // inside the async toBlob callback, so the promise must be created up front.
-                const blobPromise = new Promise((resolve, reject) => {
+                const blobPromise = wordmarkReady().then(() => new Promise((resolve, reject) => {
                     const scale = SNAPSHOT_SCALE;
                     const [frameWidth, frameHeight] = SNAPSHOT_SIZES[size];
                     const pad = 24;
@@ -2340,7 +2226,7 @@
                     });
 
                     tempCanvas.toBlob((blob) => blob ? resolve(blob) : reject(new Error('toBlob returned null')), 'image/png');
-                });
+                }));
 
                 // This API requires a secure context (HTTPS or localhost).
                 await navigator.clipboard.write([new ClipboardItem({ 'image/png': blobPromise })]);
@@ -2402,7 +2288,7 @@
             }
         }
 
-        // UPDATED: Added auto-exit fullscreen logic on rotation from landscape to portrait
+        // Full screen closes itself when a phone is turned back upright
         let wasInLandscapeFullscreen = false;
 
         function updateLayout() {
@@ -2613,7 +2499,7 @@
             const rect = chart.canvas.getBoundingClientRect();
             const { right, bottom } = chart.chartArea;
             if (point.clientY - rect.top > bottom) return 'time';
-            return point.clientX - rect.left > right - 48 ? 'price' : 'chart';
+            return point.clientX - rect.left > right ? 'price' : 'chart';
         }
 
         const ZONE_CURSORS = { price: 'ns-resize', time: 'ew-resize', chart: 'crosshair' };
@@ -2901,7 +2787,12 @@
 
         // Initial load
         {
-            // Bind click listeners using variables
+            linearButtons.forEach(button => button.addEventListener('click', () => {
+                if (linearTime === (button.value === 'on')) return;
+                linearTime = !linearTime;
+                linearButtons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+                fadeToChart();
+            }));
             offsetButtons.forEach(button => button.addEventListener('click', () => {
                 if (button.value === currentOffsetMode) return;
                 currentOffsetMode = button.value;
