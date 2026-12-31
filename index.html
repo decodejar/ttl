@@ -2040,32 +2040,33 @@
             togglePanel();
         }
 
-        // Header for the copied picture: the brand, the chart name, then the same figures as the page's top bar. Drawn in CSS pixels.
+        // Header for the copied picture: the chart name, the same figures as the page's top bar, then the date of the latest price. Drawn in CSS pixels.
         function drawSnapshotHeader(ctx, height, pad, width, stacked) {
             const baseline = height / 2 + 8.75;
             const modelName = bitcoinModel ? 'Bitcoin Ratio' : 'Power Law';
-            let x = drawSnapshotBrand(ctx, height / 2, pad) + 14;
+            const date = dataStatusDiv.querySelector('.font-sans')?.textContent || '';
+            let x = pad;
             ctx.save();
-            ctx.fillStyle = ink().border;
-            ctx.fillRect(x, height / 2 - 10, 1, 20);
-            x += 15;
             ctx.textAlign = 'left';
             ctx.textBaseline = 'alphabetic';
-            ctx.font = '701 24px Inter, sans-serif'; // the size and cut of the Decode wordmark
+            ctx.font = '701 24px Inter, sans-serif'; // as in the page's top bar
             ctx.fillStyle = ink().title;
             ctx.fillText('TAO Tensor Law', x, stacked ? height / 2 + 0.25 : baseline);
             const titleWidth = ctx.measureText('TAO Tensor Law').width;
             ctx.fillStyle = ink().text;
             if (stacked) { // the upright picture is narrow, so the small text goes under the title, as on phones
                 ctx.font = '500 14px Inter, sans-serif';
-                ctx.fillText(modelName, x + 4.67, height / 2 + 17.25);
-                x += titleWidth + 24;
+                ctx.fillText(modelName, x, height / 2 + 17.25);
+                const dateAt = x + ctx.measureText(modelName).width + 12;
+                ctx.fillText(date, dateAt, height / 2 + 17.25);
+                x = Math.max(x + titleWidth, dateAt + ctx.measureText(date).width) + 24;
             }
             ctx.font = '500 18px Inter, sans-serif';
             if (!stacked) {
                 x += titleWidth + 14;
                 ctx.fillText(modelName, x, baseline);
                 x += ctx.measureText(modelName).width + 28;
+                ctx.fillText(date, width - pad - ctx.measureText(date).width, baseline);
             }
 
             // Price, distance from trend and, while Bands is on, the band, read from the page's top bar so the two always agree
@@ -2115,14 +2116,14 @@
             ctx.restore();
         }
 
-        // The Decode wordmark for the theme in use. Phones do not show it, so it may still have to load.
+        // The Decode wordmark for the theme in use. The page does not show it, so it may still have to load.
         const currentWordmark = () => document.querySelector(document.documentElement.classList.contains('dark') ? '.wordmark-dark' : '.wordmark-light');
         const wordmarkReady = () => {
             currentWordmark().loading = 'eager';
             return currentWordmark().decode().catch(() => {}); // the picture is still made if it does not load
         };
 
-        // Decode logo and wordmark for the copied picture, from the page header. Returns where they end.
+        // Decode logo and wordmark for the foot of the copied picture, from the page header
         function drawSnapshotBrand(ctx, midY, x) {
             const ready = img => img && img.complete && img.naturalWidth > 0;
             const logo = document.querySelector('header img[src="/decode-logo.png"]');
@@ -2140,10 +2141,8 @@
             }
             if (ready(wordmark)) {
                 ctx.drawImage(wordmark, x, midY - 9, 81, 18);
-                x += 81;
             }
             ctx.restore();
-            return x;
         }
 
         // The Model Metrics panel goes in the same place in the picture as on screen. The picture has its own
@@ -2204,7 +2203,7 @@
                     const pad = 24;
                     const padRight = 12; // the same small gap as on the page
                     const headerHeight = 64;
-                    const footerHeight = 38; // room under the chart for the date of the latest price
+                    const footerHeight = 56; // room under the chart for the Decode logo
 
                     const tempCanvas = document.createElement('canvas');
                     const tempCtx = tempCanvas.getContext('2d');
@@ -2221,17 +2220,13 @@
                     drawSnapshotHeader(tempCtx, headerHeight, pad, frameWidth, size === 'small');
                     tempCtx.fillStyle = ink().border;
                     tempCtx.fillRect(0, headerHeight, frameWidth, 1);
-                    const date = dataStatusDiv.querySelector('.font-sans');
-                    if (date) {
-                        tempCtx.font = '500 14px Inter, sans-serif';
-                        tempCtx.fillStyle = ink().text;
-                        tempCtx.fillText(date.textContent, pad, frameHeight - 16);
-                    }
+                    tempCtx.fillRect(0, frameHeight - footerHeight, frameWidth, 1);
+                    drawSnapshotBrand(tempCtx, frameHeight - footerHeight / 2 + 0.5, pad);
                     tempCtx.restore();
 
                     const panelRect = document.getElementById('modelPanel').getBoundingClientRect();
                     const panelShare = getPanelShare();
-                    withChartSize(frameWidth - pad - padRight, frameHeight - chartTop - footerHeight, scale, () => {
+                    withChartSize(frameWidth - pad - padRight, frameHeight - chartTop - footerHeight - 6, scale, () => {
                         tempCtx.save();
                         tempCtx.translate(pad * scale, chartTop * scale);
                         tempCtx.drawImage(originalCanvas, 0, 0);
