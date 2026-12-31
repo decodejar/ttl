@@ -1281,6 +1281,8 @@
             originalExtendedMinDay = extendedMinDay;
             originalExtendedMaxDay = extendedMaxDay;
             manualYRange = null;
+            cancelInertia(); // a zoom or glide still under way belongs to the old chart, and can leave the new one empty
+            pendingXRange = null;
             document.getElementById('autoBtn').classList.remove('hidden');
 
             const logMinPrice = Math.log10(minPrice);
@@ -1537,6 +1539,7 @@
                 chart.options.scales.x.afterBuildTicks = xAxisAfterBuildTicks;
                 chart.options.scales.y.afterBuildTicks = yAxisAfterBuildTicks;
                 chart.update();
+                updateAutoButton();
 
             } else {
                 if (!lessMotion()) ctx.canvas.animate([{ opacity: 0 }, { opacity: 1 }], FADE);
