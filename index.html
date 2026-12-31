@@ -784,28 +784,33 @@
                 ctx.lineJoin = 'round';
                 ctx.textAlign = 'center';
                 ctx.textBaseline = 'alphabetic';
-                [['50th', medianIntercept], ['1st', p1Intercept], ['99th', p99Intercept], ['20th', p20Intercept], ['80th', p80Intercept]].forEach(([text, intercept], i) => {
+                [['50th Pctl', medianIntercept], ['1st Pctl', p1Intercept], ['99th Pctl', p99Intercept], ['20th Pctl', p20Intercept], ['80th Pctl', p80Intercept]].forEach(([text, intercept], i) => {
                     if (!chart.isDatasetVisible(6 + i) && !chart.isDatasetVisible(11 + i)) return; // the same line, plain or with bands
                     const withBands = i > 2 && bandFade ? (bandFade.target ? fadedIn : fadedOut)(bandFade.progress) : 1; // the 20th and 80th come and go with Bands
                     ctx.globalAlpha = namesShown * withBands;
-                    const half = ctx.measureText(text).width / 2;
+                    const words = right - left < 760 ? text.split(' ') : [text]; // two short lines on narrow charts, to stay clear of the price line
+                    const wide = Math.max(...words.map(word => ctx.measureText(word).width)), half = wide / 2;
                     const lineY = px => yAxis.getPixelForValue(Math.pow(10, slope * Math.log10(modelX(xAxis.getValueForPixel(px))) + intercept));
                     if (bitcoinModel) { // these lines stop at the latest price, so the names sit level, just after the end
                         const end = xAxis.getPixelForValue(priceData[priceData.length - 1].x);
-                        const x = Math.min(end + 8, right - edge - half * 2);
-                        const y = lineY(Math.min(end, x)) + 4;
-                        if (x < left || !(y > top + 12 && y < bottom)) return;
-                        ctx.strokeText(text, x + half, y);
-                        ctx.fillText(text, x + half, y);
+                        const x = Math.min(end + 8, right - edge - wide);
+                        const y = lineY(Math.min(end, x)) + 4 - (words.length - 1) * 6.5;
+                        if (x < left || !(y > top + 12 && y < bottom - 13)) return;
+                        words.forEach((word, row) => {
+                            ctx.strokeText(word, x + half, y + row * 13);
+                            ctx.fillText(word, x + half, y + row * 13);
+                        });
                         return;
                     }
                     for (let px = right - edge - half; px > left + half; px -= 4) { // clears the price figures, and on narrow charts the end of the price line
                         const start = lineY(px - half), end = lineY(px + half);
-                        if (!(Math.min(start, end) > top + 20 && Math.max(start, end) < bottom)) continue;
+                        if (!(Math.min(start, end) > top + 7 + words.length * 13 && Math.max(start, end) < bottom)) continue;
                         ctx.translate(px, (start + end) / 2);
                         ctx.rotate(Math.atan2(end - start, half * 2));
-                        ctx.strokeText(text, 0, -5);
-                        ctx.fillText(text, 0, -5);
+                        words.forEach((word, row) => {
+                            ctx.strokeText(word, 0, -5 - (words.length - 1 - row) * 13);
+                            ctx.fillText(word, 0, -5 - (words.length - 1 - row) * 13);
+                        });
                         ctx.rotate(-Math.atan2(end - start, half * 2));
                         ctx.translate(-px, -(start + end) / 2);
                         break;
@@ -815,6 +820,52 @@
             }
         };
         Chart.register(lineNamesPlugin);
+
+        // --- DETAIL THAT FOLLOWS THE ZOOM ---
+        // The lines are drawn with only the days that show at the current zoom, so zooming in fills in more, down to every day.
+        // A day is left out only if the line passes within a pixel of it, so every visible high and low stays.
+        // Only the drawing uses this: the model, the metrics and the hover card always use every day.
+        const DETAIL = 1;
+        const drawnDays = new WeakMap(); // each full line, and the days last picked from it
+        function pickDays(points, across, up, linear) {
+            const last = points.length - 1, xs = new Float64Array(last + 1), ys = new Float64Array(last + 1), keep = new Uint8Array(last + 1);
+            points.forEach((p, i) => { xs[i] = (linear ? p.x : Math.log10(p.x)) * across; ys[i] = Math.log10(p.y) * up; });
+            keep[0] = keep[last] = 1;
+            const spans = [[0, last]];
+            while (spans.length) { // join the two ends, keep the day furthest from that line, then do the same on each side of it
+                const [a, b] = spans.pop(), dx = xs[b] - xs[a], dy = ys[b] - ys[a], length = dx * dx + dy * dy || 1;
+                let furthest = DETAIL * DETAIL, day = 0;
+                for (let i = a + 1; i < b; i++) {
+                    const along = Math.min(1, Math.max(0, ((xs[i] - xs[a]) * dx + (ys[i] - ys[a]) * dy) / length));
+                    const gapX = xs[i] - xs[a] - along * dx, gapY = ys[i] - ys[a] - along * dy, gap = gapX * gapX + gapY * gapY;
+                    if (gap > furthest) { furthest = gap; day = i; }
+                }
+                if (day) { keep[day] = 1; spans.push([a, day], [day, b]); }
+            }
+            return points.filter((p, i) => keep[i]);
+        }
+        Chart.register({
+            id: 'zoomDetail',
+            beforeUpdate: chart => {
+                const { x, y } = chart.options.scales, linear = x.type === 'linear';
+                const step = size => Math.pow(1.25, Math.ceil(Math.log(size) / Math.log(1.25))); // picks again only once the zoom has moved on a step
+                const across = step(chart.width / (linear ? x.max - x.min : Math.log10(x.max / x.min)));
+                const up = step(chart.height / Math.log10(y.max / y.min));
+                const zoom = `${linear} ${across} ${up}`;
+                chart.data.datasets.forEach(line => {
+                    if (line.data !== line._drawn) line._everyDay = line.data;
+                    const points = line._everyDay;
+                    if (points.length < 200) return; // the power law lines are already short
+                    let picked = drawnDays.get(points);
+                    if (!picked || picked.zoom !== zoom) drawnDays.set(points, picked = { zoom, days: pickDays(points, across, up, linear) });
+                    // Only what is in view, and one day more on each side
+                    let from = 0, to = picked.days.length;
+                    while (from + 2 < to && picked.days[from + 1].x < x.min) from++;
+                    while (to - 2 > from && picked.days[to - 2].x > x.max) to--;
+                    line.data = line._drawn = picked.days.slice(from, to);
+                });
+            }
+        });
 
         // --- SECTION: DATA & REGRESSION LOGIC ---
 
@@ -1380,7 +1431,7 @@
                 type: 'line', borderWidth: 1, pointRadius: 0, fill: false, pointStyle: 'line'
             };
             const fillDatasetDefaults = {
-                type: 'line', pointRadius: 0, borderWidth: 0, pointStyle: 'line', tension: 0.1
+                type: 'line', pointRadius: 0, borderWidth: 0, pointStyle: 'line'
             };
 
             if (chart) {
@@ -1475,7 +1526,6 @@
                                 backgroundColor: 'rgba(0, 0, 0, 0.0)',
                                 borderColor: ink().price,
                                 borderWidth: 2,
-                                tension: 0.1,
                                 pointRadius: 0,
                                 pointHoverRadius: 0,
                                 pointHitRadius: 15
