@@ -195,7 +195,7 @@
 /* From 1200px the title is 24px, centred on the logo, with the price beside it on the same baseline */
 @media (min-width:1199.02px){#mainContainer:not(.mobile-fullscreen-landscape) .tb-brand{margin-right:-.125rem}}
 /* What TAO is, before the price, left out only where it cannot fit */
-@media (max-width:666.98px){#mainContainer.mobile-fullscreen-landscape .coin-name{display:none}}
+@media (max-width:666.98px){#mainContainer.mobile-fullscreen-landscape .coin-name,#mainContainer.mobile-fullscreen-landscape .long-price .cents{display:none}#mainContainer.mobile-fullscreen-landscape #lastPriceDiv.long-price~#priceZoneDiv .trend-gap{font-size:.625rem!important;position:relative;top:.75px}}
 #topStatusBar .coin-name:has(+ .hidden){display:none}
 @media (min-width:360px) and (max-width:1199px){#mainContainer:not(.mobile-fullscreen-landscape) #topStatusBar,#mainContainer:not(.mobile-fullscreen-landscape) #topStatusBar #lastPriceDiv span{font-size:.875rem}}
 @media (min-width:360px) and (max-width:389px){#mainContainer:not(.mobile-fullscreen-landscape) #topStatusBar,#mainContainer:not(.mobile-fullscreen-landscape) #topStatusBar #lastPriceDiv span{font-size:.8125rem}}
@@ -1267,7 +1267,7 @@
             document.getElementById('priceDates').innerHTML = [['TAO price', lastTimestamp], ['Bitcoin price', bitcoinLatest]].map(([name, time]) =>
                 `<div><span class="status-dot ${freshness(time)}"></span>${name}<span>${time ? showDate(time) : 'Not loaded'}</span></div>`).join('');
 
-            lastPriceDiv.innerHTML = `Price: <span>${money(lastBaseDataPoint.y)}</span>`;
+            lastPriceDiv.innerHTML = `Price: <span>${money(lastBaseDataPoint.y).replace(/\.\d+$/, '<span class="cents">$&</span>')}</span>`;
             lastPriceDiv.classList.remove('hidden');
             lastPriceDiv.classList.toggle('long-price', lastBaseDataPoint.y >= 1000);
 
