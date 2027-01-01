@@ -350,8 +350,8 @@
                 <p>Loading model</p>
             </div>
 
-            <!-- Shown in place of the chart if the prices do not load -->
-            <div id="retry" class="hidden" role="alert"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 2.75 20h18.5zM12 10v4.5M12 17.25v.01"/></svg><h2>The prices did not load</h2><button type="button" class="notice-btn notice-main">Try again</button></div>
+            <!-- Shown in place of the chart if the prices do not load. Its words are only added then, so page readers do not report an error. -->
+            <div id="retry" class="hidden" role="alert"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 2.75 20h18.5zM12 10v4.5M12 17.25v.01"/></svg><h2></h2><button type="button" class="notice-btn notice-main"></button></div>
 
             <!-- Canvas Wrapper -->
             <div id="chartWrapper" class="relative w-full h-full bg-neutral-50">
@@ -1213,6 +1213,8 @@
                 offsetButtons.forEach(b => { b.disabled = true; });
                 modelButtons.forEach(b => { b.disabled = true; });
 
+                retry.querySelector('h2').textContent = 'The prices did not load';
+                retry.querySelector('button').textContent = 'Try again';
                 retry.classList.remove('hidden');
                 loader.style.display = 'none';
                 return;
