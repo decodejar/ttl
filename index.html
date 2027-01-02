@@ -821,14 +821,14 @@
                 ctx.save();
                 const text = 'taotensorlaw.com';
 
-                const baseFontSize = Math.max(30, Math.min(120, width / 12));
+                const baseFontSize = Math.max(30, Math.min(113, width / 14)); // the same letter size as on decodejar.com/global-liquidity
                 ctx.font = `600 ${baseFontSize.toFixed(0)}px Inter, sans-serif`; // 600, not 'bold': preserves the original rendered weight now that Inter 700 is loaded for the logo
                 ctx.fillStyle = ink().watermark;
                 ctx.textAlign = 'center';
                 ctx.textBaseline = 'middle';
 
                 const centerX = left + width / 2;
-                const centerY = chart.height * 0.5555; // 45% up from the bottom of a 1280 x 800 screen
+                const centerY = chart.height * 0.5842; // 42.5% up from the bottom of a 1280 x 800 screen
                 ctx.fillText(text, centerX, centerY);
 
                 ctx.restore();
