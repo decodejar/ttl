@@ -2085,11 +2085,14 @@
             togglePanel();
         }
 
-        // Header for the copied picture: the site name, the model, the same figures as the page's top bar, then the date of the latest price. Drawn in CSS pixels.
+        // Header for the copied picture: the site name, the model, the same figures as the page's top bar, then today's date, or the date of the latest price if prices are late. Drawn in CSS pixels.
         function drawSnapshotHeader(ctx, height, pad, width, stacked) {
             const baseline = height / 2 + 8.75;
             const modelName = bitcoinModel ? 'Bitcoin Ratio' : 'Power Law';
-            const date = dataStatusDiv.querySelector('.font-sans')?.textContent || '';
+            const now = new Date();
+            const date = dataStatusDiv.querySelector('.bg-green-500')
+                ? FULL_DATE.format(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()))
+                : dataStatusDiv.querySelector('.font-sans')?.textContent || '';
             let x = pad;
             ctx.save();
             ctx.textAlign = 'left';
