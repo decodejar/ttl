@@ -21,10 +21,10 @@ jobs:
     
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: '3.14'
 
@@ -45,8 +45,8 @@ jobs:
           ls -R
 
       - name: Commit and push if data changed
-        # Locked to one exact version (v5.2.0), so it cannot change on its own.
-        uses: stefanzweifel/git-auto-commit-action@b863ae1933cb653a53c021fe36dbb774e1fb9403
+        # Locked to one exact version (v7.3.1), so it cannot change on its own.
+        uses: stefanzweifel/git-auto-commit-action@ba8f12b1ba51822476f48735ae8e6308bd9f8be6
         with:
           commit_message: "Automated update of price data"
           file_pattern: "price_data.json bitcoin_price_data.json"
