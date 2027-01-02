@@ -138,6 +138,7 @@
 #disclaimerBar{align-items:baseline;display:flex;justify-content:space-between;padding-right:1rem}@media (min-width:640px){#disclaimerBar{padding-right:1.5rem}}#disclaimerBtn{align-items:center;color:#374151;display:flex;font-size:.8125rem;font-weight:500;gap:.5rem;height:calc(2.75rem - 1px);line-height:1;transition:color .15s}#disclaimerBtn:hover{color:#111827}#disclaimerBtn:focus{outline:none}#disclaimerBtn:focus-visible{box-shadow:inset 0 0 0 2px rgb(var(--blue)/.5)}#disclaimerBtn>span{align-items:center;background:#e5e7eb;border-radius:.375rem;display:flex;height:1.5rem;justify-content:center;transition:background-color .15s;width:1.5rem}#disclaimerBtn:hover>span{background:#d1d5db}#disclaimerBtn svg{height:1rem;transition:transform .2s;width:1rem}#disclaimerBtn[aria-expanded=true] svg{transform:rotate(180deg)}#disclaimerBar:has([aria-expanded=true])+#disclaimer{cursor:pointer}footer{-webkit-tap-highlight-color:transparent}#disclaimer{padding-bottom:3rem;padding-top:1.25rem;scroll-margin-bottom:1rem}#disclaimer p+p{font-size:.875rem;line-height:1.25rem;margin-top:.75rem}@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 /* The page only moves between the chart and the small print. Screens too short to show the Disclaimer button can still scroll to it, but no further */
 @supports (height:100dvh){@media (min-height:480px){html{scroll-snap-type:y mandatory;scrollbar-width:none}#mainContainer{scroll-snap-align:start}footer{scroll-snap-align:end}body.text-closed{overflow:hidden}}@media (max-height:479px){body.text-closed #disclaimer{display:none}}}
+body:not(.text-closed) #powerLawChart{touch-action:pan-y}
 /* Slim layout */
 #mainContainer{flex:none;height:calc(100vh - 2.75rem);height:calc(100dvh - 2.75rem);min-height:420px}
 #topBar{align-items:center;background:#fafafa;border-bottom:1px solid #e5e7eb;column-gap:.75rem;display:flex;flex-wrap:wrap;padding:.5rem .75rem;position:relative;row-gap:.375rem;z-index:50}
@@ -2563,9 +2564,17 @@
 
         const ZONE_CURSORS = { price: 'ns-resize', time: 'ew-resize', chart: 'crosshair' };
 
+        // While the disclaimer is open, scrolling and swiping up and down the chart move the page, as on decodejar.com/global-liquidity.
+        // The end of a scroll that brings the page back to the chart is the page's too, or it would zoom
+        const pageIsDown = () => window.scrollY > 0 && !isFullscreenActive();
+        let lastWheel = -1e4, wheelWasPages = false;
+        window.addEventListener('wheel', e => {
+            if (e.deltaY || e.deltaX) { lastWheel = e.timeStamp; wheelWasPages = !e.defaultPrevented; }
+        }, { passive: true });
+
         function handleWheelZoom(event) {
             if (!chart || !priceData || priceData.length === 0) return;
-            event.preventDefault();
+            if (!event.ctrlKey && (pageIsDown() || wheelWasPages && event.timeStamp - lastWheel < 250)) return;            event.preventDefault();
             cancelInertia();
 
             const chartArea = chart.chartArea;
@@ -2756,11 +2765,13 @@
             trackVelocity(panStartMinVal);
         }
 
+        let maybeScroll = false; // a finger on the chart while the disclaimer is open: up or down moves the page, sideways the chart
+
         function handleTouchStart(e) {
             if (!chart) return;
             cancelInertia();
-            if (e.cancelable) e.preventDefault();
-
+            maybeScroll = e.touches.length === 1 && pageIsDown() && zoneAt(e.touches[0]) === 'chart';
+            if (e.cancelable && !maybeScroll) e.preventDefault();
             if (e.touches.length === 1) {
                 touchMoved = false;
                 beginTouchPan(e.touches[0]);
@@ -2791,8 +2802,13 @@
 
         function handleTouchMove(e) {
             if (!chart || !touchMode) return;
+            if (maybeScroll) {
+                const across = Math.abs(e.touches[0].clientX - panStartX), along = Math.abs(e.touches[0].clientY - touchStartY);
+                if (Math.max(across, along) < 5) return;
+                maybeScroll = false;
+                if (along >= across) { touchMode = null; return; }
+            }
             e.preventDefault();
-
             if (touchMode === 'pinch' && e.touches.length >= 2) {
                 const dist = touchDist(e.touches);
                 if (pinchStartDist <= 0 || dist <= 0) return;
