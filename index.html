@@ -811,7 +811,7 @@ body.page-down #powerLawChart{touch-action:pan-y}
                 ctx.save();
                 const text = 'taotensorlaw.com';
 
-                const baseFontSize = Math.max(30, Math.min(113, width / (drawingPicture && height > width ? 9.5 : 14))); // the same letter size as on decodejar.com/global-liquidity. Bigger on the upright picture, where it runs close to the sides
+                const baseFontSize = height > width ? width / 9.5 : Math.max(30, Math.min(113, width / 14)); // the same letter size as on decodejar.com/global-liquidity. Bigger when the chart is taller than it is wide, so that it runs close to the sides
                 ctx.font = `600 ${baseFontSize.toFixed(0)}px Inter, sans-serif`; // 600, not 'bold': preserves the original rendered weight now that Inter 700 is loaded for the logo
                 ctx.fillStyle = ink().watermark;
                 ctx.textAlign = 'center';
