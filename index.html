@@ -2148,8 +2148,8 @@
             return currentWordmark().decode().catch(() => {}); // the picture is still made if it does not load
         };
 
-        // Decode logo and wordmark for the foot of the copied picture, from the page header
-        function drawSnapshotBrand(ctx, midY, x) {
+        // Decode logo and wordmark for the foot of the copied picture, from the page header, with the web address at the right
+        function drawSnapshotBrand(ctx, midY, x, right, stacked) {
             const ready = img => img && img.complete && img.naturalWidth > 0;
             const logo = document.querySelector('header img[src="/decode-logo.png"]');
             const wordmark = currentWordmark();
@@ -2167,6 +2167,11 @@
             if (ready(wordmark)) {
                 ctx.drawImage(wordmark, x, midY - 9, 81, 18);
             }
+            ctx.font = `500 ${stacked ? 14 : 18}px Inter, sans-serif`; // the same as the date
+            ctx.fillStyle = ink().text;
+            ctx.textAlign = 'right';
+            ctx.textBaseline = 'alphabetic';
+            ctx.fillText('taotensorlaw.com', right, midY + 8.5); // on the same line as the lettering
             ctx.restore();
         }
 
@@ -2251,7 +2256,7 @@
                     tempCtx.fillStyle = ink().border;
                     tempCtx.fillRect(0, headerHeight, frameWidth, 1);
                     tempCtx.fillRect(0, frameHeight - footerHeight, frameWidth, 1);
-                    drawSnapshotBrand(tempCtx, frameHeight - (footerHeight + footerSpace) / 2 + 0.5, pad);
+                    drawSnapshotBrand(tempCtx, frameHeight - (footerHeight + footerSpace) / 2 + 0.5, pad, frameWidth - pad, size === 'small');
                     tempCtx.restore();
 
                     const panelShare = getPanelShare();
